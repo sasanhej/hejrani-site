@@ -29,11 +29,13 @@ th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical
 code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
 pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
 blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .3rem;border:1px solid var(--rule);background:#dde1de}
+p:has(> img) + p em:only-child{color:var(--steel)}
 footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html" aria-current=page>Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html" aria-current=page>Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
 <main class="wrap">
 <h1 id="studies-and-rounds">Studies and rounds</h1>
 <p><em>Team only: this page names design details that participants learn only at the end of their last session. Facts come from the study files <code>Data/Studies/*.study.json</code>, the questionnaire file <code>Data/Questionnaires/questionnaires.json</code> (version 5), the data dictionary <code>Data/DATA_DICTIONARY.md</code> and the ethics drafts (v0.6 of 2 Dec 2026). If this page and a study file differ, the study file wins.</em></p>
@@ -56,6 +58,8 @@ A wrong box is never taken; the screen says so. Each round uses a different pick
 <strong>Safety cap:</strong> a round ends by itself after 7 minutes at most (S6 too). <strong>Participants are not told this in advance</strong> (a known limit would act as time pressure). Do not mention it to them; the full debrief explains it.
 </li></ul>
 <h2 id="s1-picking-support-also-pilot-p1">S1: picking support (also pilot P1)</h2>
+<p><img src="images/s1-path.jpg" alt="Scanner + floor path: cyan arrows lead to the next pallet" loading="lazy"> <em>Scanner + floor path: cyan arrows lead to the next pallet.</em></p>
+<p><img src="images/s1-light-near.jpg" alt="Scanner + shelf lights: the light marks the right pallet; the scanner shows the line" loading="lazy"> <em>Scanner + shelf lights: the light marks the right pallet; the scanner shows the line. All four aids: <a href="Picture-tour.html">Picture tour, S1</a>.</em></p>
 <p><strong>Practice (not analysed):</strong> 5 lines with the scanner (list 1), then 5 lines with the paper list (list 3).</p>
 <p><strong>Four measured rounds,</strong> 30 lines each, lists 101–104:</p>
 <table><thead><tr><th>Condition ID</th><th>Round</th><th>What the participant sees</th></tr></thead><tbody>
@@ -73,6 +77,8 @@ A wrong box is never taken; the screen says so. Each round uses a different pick
 </tbody></table>
 <p><strong>Main measure:</strong> time per order line, each aid against "scanner alone". Also errors (counted as distinct slips: a repeat click on the same wrong box within 2 s is not a new slip), detour (walked ÷ shortest distance), workload, usability.</p>
 <h2 id="s2-gamification-also-pilot-p2">S2: gamification (also pilot P2)</h2>
+<p><img src="images/s2-ghost.jpg" alt="Version C: points, the leaderboard (top right) and the glowing ghost of the best earlier player" loading="lazy"> <em>Version C: points, the leaderboard (top right) and the glowing ghost of the best earlier player.</em></p>
+<p><img src="images/s2-goal.jpg" alt="Version D: the participant sets their own goal" loading="lazy"> <em>Version D: the participant sets their own goal. All versions and their result screens: <a href="Picture-tour.html">Picture tour, S2</a>.</em></p>
 <p>All S2 rounds use the scanner. <strong>Practice:</strong> 5 lines in Version A (list 2). Then:</p>
 <table><thead><tr><th>Condition ID</th><th>Version</th><th>What is added</th></tr></thead><tbody>
 <tr><td><code>S2-B</code></td><td><strong>A: baseline</strong></td><td>Nothing: "just the order". Always the first measured round (list 105)</td></tr>
@@ -93,6 +99,7 @@ A wrong box is never taken; the screen says so. Each round uses a different pick
 <p><strong>Whose scores are on the leaderboard:</strong> in S2, a frozen set of real P2 pilot scores (codes only; no invented rivals; kept out of Git and copied only into the study build; a real S2 session does not start without it). In P2, the earlier P2 players (the first P2 player sees only their own score). Test codes use a separate test board.</p>
 <p><strong>Main measure:</strong> interest/enjoyment (IMI) per round; the main comparison is C against B (the leaderboard's own effect). Version A is always first, so it is a baseline, not a balanced condition.</p>
 <h2 id="s3-working-conditions">S3: working conditions</h2>
+<p><img src="images/s3-dim.jpg" alt="A dim round: every hall light at 30 %, the same camera exposure" loading="lazy"> <em>A dim round: every hall light at 30 %, the same camera exposure.</em></p>
 <p>All rounds use the scanner; no score. <strong>Practice (not analysed):</strong> two rounds of 5 lines, bright light and no music (lists 1 and 3).</p>
 <p><strong>Four measured rounds,</strong> 30 lines each, lists 110–113 by position. The card names the light and the music of the round.</p>
 <table><thead><tr><th>Condition ID</th><th>Round</th><th>What the participant sees and hears</th></tr></thead><tbody>
@@ -110,6 +117,7 @@ A wrong box is never taken; the screen says so. Each round uses a different pick
 </tbody></table>
 <p><strong>Main measures:</strong> as in S1 (time per line, errors, detour, workload) plus mood after each round.</p>
 <h2 id="s4-errors-and-attention">S4: errors and attention</h2>
+<p><img src="images/s4-scan-first.jpg" alt="A round with the scan check: the box must be scanned (right mouse button or Q) before it can be taken" loading="lazy"> <em>A round with the scan check: the box must be scanned (right mouse button or Q) before it can be taken.</em></p>
 <p>All rounds use the scanner, the usual light and the hall sound; no score. <strong>Practice (not analysed):</strong> two rounds of 5 lines with distinct labels, the first without and the second with the scan check (lists 1 and 3).</p>
 <p><strong>Four measured rounds,</strong> 30 lines each, lists 114–117 by position:</p>
 <table><thead><tr><th>Condition ID</th><th>Labels</th><th>Scan check</th></tr></thead><tbody>
@@ -175,6 +183,7 @@ No bonus round.
 </li></ul>
 <p><strong>Main measures:</strong> team time, the share of lines per player, conflicts and duplicate trips, distance walked per player, scores, the team questionnaire.</p>
 <h2 id="comfort-question-and-stop-offer">Comfort question and stop offer</h2>
+<p><img src="images/session-comfort.jpg" alt="The comfort rating after every round: 0 = no sickness at all, 20 = strong sickness" loading="lazy"> <em>The comfort rating after every round: 0 = no sickness at all, 20 = strong sickness.</em></p>
 <p>First thing after every round, the practice rounds and the bonus round included: "How sick do you feel right now?" 0 = no sickness at all … 20 = strong sickness. There is no Skip button.</p>
 <table><thead><tr><th>Rating</th><th>Game</th><th>Experimenter</th></tr></thead><tbody>
 <tr><td>0–7</td><td>Goes on</td><td>Nothing special</td></tr>

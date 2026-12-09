@@ -136,6 +136,17 @@ h2{
 
 .dl{display:inline-flex; align-items:center; gap:.5rem; font-family:var(--mono); font-size:.85rem; margin-top:1.1rem}
 
+.gallery{display:grid; gap:1.6rem 1.4rem; grid-template-columns:1fr}
+@media (min-width:700px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1000px){ .gallery{grid-template-columns:repeat(3,1fr)} }
+.gallery figure{margin:0}
+.gallery img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--rule); background:var(--steel)}
+.gallery figcaption{font-size:.9rem; color:var(--steel); margin-top:.5rem; line-height:1.45}
+.gallery figcaption b{font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); font-weight:500; display:block; margin-bottom:.15rem}
+.status{display:grid; gap:.6rem 2rem; grid-template-columns:1fr}
+@media (min-width:820px){ .status{grid-template-columns:repeat(2,1fr)} }
+.status p{margin:0; color:var(--steel); font-size:.97rem}
+.status b{color:var(--ink); font-weight:500}
 .contact{display:flex; flex-wrap:wrap; gap:.7rem 2rem; font-family:var(--mono); font-size:.92rem}
 
 footer{
@@ -166,7 +177,7 @@ footer{
     <span class="eyebrow">Bremen · EITIE lab · Octalysis gamification study</span>
   </div>
   <p class="thesis rise d2">A picking floor we can <b>rebuild every morning.</b></p>
-  <p class="sub rise d3">Pickology is a full-scale warehouse floor rebuilt inside a game engine, so we can hand the same order-picking task to a dozen different game designs before any of them touch a real shift.</p>
+  <p class="sub rise d3">Pickology is a full-scale warehouse floor rebuilt inside a game engine, so we can hand the same order-picking task to different picking aids, game designs and working conditions, and measure what each one changes, before any of them touch a real shift.</p>
   <p class="sub rise d3" style="margin-top:.8rem"><a href="wiki/" style="border-bottom:1px solid var(--rule)">Project wiki</a>: how the game is played, the six studies, the lab procedure and a glossary.</p>
 
   <div class="floor">
@@ -231,16 +242,43 @@ footer{
   <div class="grid">
     <div class="card">
       <h3>The floor</h3>
-      <p>A warehouse rebuilt in a game engine — racks, picking lists, travel paths — so a scenario can be run end to end before it ever reaches a real shift.</p>
+      <p>A distribution hall of about 60 × 60 m built in a game engine: almost a thousand storage places, a loading dock, a dispatch strip and six hall workers who follow a fixed timetable, so every participant sees the same hall at the same moment of a round.</p>
     </div>
     <div class="card">
       <h3>The scenarios</h3>
-      <p>Octalysis-scored gamification elements — points, missions, leaderboards, timers — built around the picker's actual workflow, not bolted on afterwards.</p>
+      <p>Six studies on one floor: four picking aids, game elements scored beforehand with Octalysis (points, a leaderboard with a ghost runner, goals, badges, meaning cards), light and music, look-alike labels and a scan check, a repeat weeks later, and teams of two.</p>
     </div>
     <div class="card">
       <h3>The measurement</h3>
-      <p>Every simulated shift logs to a database alongside the KPIs order-picking research already tracks: travel time, distance, waiting time, picking errors. EEG is next, once a scenario earns it.</p>
+      <p>Every session writes one event file on the lab PC (the master copy) and a live copy to the cloud as a backup: time per line, walking distance and detours, picking errors, questionnaires and a 0–20 comfort rating after every round. EEG markers are optional.</p>
     </div>
+  </div>
+</section>
+
+<section>
+  <h2>Inside the game</h2>
+  <div class="gallery">
+    <figure><img src="assets/shots/hall-overview.jpg" alt="The hall" loading="lazy" width="960" height="540"><figcaption><b>The hall</b>A distribution hall of about 60 × 60 m: six aisles of pallet racks, the blue dispatch strip, a receiving dock and a pack-and-ship area.</figcaption></figure>
+    <figure><img src="assets/shots/hall-start.jpg" alt="Where a round starts" loading="lazy" width="960" height="540"><figcaption><b>Where a round starts</b>Every round starts at the west end of the dispatch strip. The picker walks the aisles in first person.</figcaption></figure>
+    <figure><img src="assets/shots/session-aim.jpg" alt="Picking" loading="lazy" width="960" height="540"><figcaption><b>Picking</b>Crosshair on the pallet, its address above it, the current order line on the handheld scanner.</figcaption></figure>
+    <figure><img src="assets/shots/s1-path.jpg" alt="S1 · floor path" loading="lazy" width="960" height="540"><figcaption><b>S1 · floor path</b>One of four picking aids: arrows on the floor lead to the next pallet.</figcaption></figure>
+    <figure><img src="assets/shots/s1-light-near.jpg" alt="S1 · shelf light" loading="lazy" width="960" height="540"><figcaption><b>S1 · shelf light</b>A light marks the right pallet. A wrong box is named on the scanner in red.</figcaption></figure>
+    <figure><img src="assets/shots/s2-ghost.jpg" alt="S2 · leaderboard and ghost" loading="lazy" width="960" height="540"><figcaption><b>S2 · leaderboard and ghost</b>Points, a leaderboard of earlier players and a glowing ghost: the best earlier player on their own route.</figcaption></figure>
+    <figure><img src="assets/shots/s2-goal.jpg" alt="S2 · own goal" loading="lazy" width="960" height="540"><figcaption><b>S2 · own goal</b>In version D the picker sets their own goal, collects badges and sees who the order is for.</figcaption></figure>
+    <figure><img src="assets/shots/s3-dim.jpg" alt="S3 · dim light" loading="lazy" width="960" height="540"><figcaption><b>S3 · dim light</b>Light and music change between rounds; the camera exposure stays the same.</figcaption></figure>
+    <figure><img src="assets/shots/s4-scan-first.jpg" alt="S4 · scan check" loading="lazy" width="960" height="540"><figcaption><b>S4 · scan check</b>With the scan check every box is scanned before it is taken, so a wrong box cannot be picked.</figcaption></figure>
+    <figure><img src="assets/shots/work-lena-carry.jpg" alt="The people in the hall" loading="lazy" width="960" height="540"><figcaption><b>The people in the hall</b>Six workers follow a fixed timetable, so every participant sees the same hall at the same moment.</figcaption></figure>
+    <figure><img src="assets/shots/work-note-handover.jpg" alt="A scene at the dock" loading="lazy" width="960" height="540"><figcaption><b>A scene at the dock</b>A delivery note changes hands at the receiving dock while the picker works.</figcaption></figure>
+    <figure><img src="assets/shots/session-comfort.jpg" alt="Comfort first" loading="lazy" width="960" height="540"><figcaption><b>Comfort first</b>After every round the picker rates their comfort from 0 to 20; a high rating offers a break or a stop at once.</figcaption></figure>
+  </div>
+  <p class="dl"><a href="wiki/Picture-tour.html">→ The full picture tour: the hall, the people, one session step by step, each study</a></p>
+</section>
+
+<section>
+  <h2>Where it stands</h2>
+  <div class="status">
+    <p><b>Built.</b> All six studies and their pilots run in the game, tested end to end by test bots that play whole sessions like a person; the hall and its people are final (world freeze, December 2026).</p>
+    <p><b>Next.</b> The ethics application, then lab pilots on the two lab PCs, then the studies themselves. Dates follow from the approval.</p>
   </div>
 </section>
 
@@ -265,7 +303,7 @@ footer{
       <span class="pipe-n">03</span>
       <div>
         <h3>Run it and measure</h3>
-        <p>Simulated pickers work the floor. Real-world KPIs — and eventually EEG readings — show what the scenario actually changed, not just what it was designed to change.</p>
+        <p>Students play the game in the lab, one condition per round, in an order that is balanced across people. The order-picking KPIs, the questionnaires and, if a participant agrees, EEG markers show what each scenario actually changed, not just what it was designed to change.</p>
       </div>
     </li>
     <li class="pipe-item">
@@ -284,19 +322,19 @@ footer{
     <div class="person">
       <img class="person-photo" src="assets/team-sasan.jpg" alt="Portrait of Sasan Hejrani" loading="lazy">
       <h3>Sasan Hejrani</h3>
-      <p class="role">Experiment, warehouse &amp; process design · support tooling (MySQL)</p>
+      <p class="role">PhD researcher · study design, the game and the data</p>
       <a href="https://www.linkedin.com/in/sasy/" target="_blank" rel="noopener">linkedin.com/in/sasy</a>
     </div>
     <div class="person">
       <img class="person-photo" src="assets/team-michael.jpg" alt="Portrait of Michael Becker" loading="lazy">
       <h3>Michael Becker</h3>
-      <p class="role">Game-engine warehouse simulation design</p>
+      <p class="role">Built the first version of the warehouse game (until May 2026)</p>
       <a href="https://linkedin.com" target="_blank" rel="noopener">linkedin.com</a>
     </div>
     <div class="person">
       <img class="person-photo" src="assets/team-mohammadreza.jpg" alt="Portrait of Mohammadreza Rezaei" loading="lazy">
       <h3>Mohammadreza Rezaei</h3>
-      <p class="role">Experiment review</p>
+      <p class="role">Research associate · co-experimenter: tests the game and runs the lab sessions</p>
       <a href="https://www.linkedin.com/in/mohammadreza-rezaei-a1134a338/" target="_blank" rel="noopener">linkedin.com/in/mohammadreza-rezaei</a>
     </div>
   </div>
@@ -316,7 +354,7 @@ footer{
   <h2>The proposal</h2>
   <div class="prose">
     <p>The project behind Pickology is a PhD proposal in International Logistics: <em>Gamification applications in a warehouse order picking system using Octalysis method.</em> It starts from a simple industry problem — order picking has some of the highest staff turnover in warehousing — and asks whether a well-designed game changes that, and how to tell a well-designed game from a badly-designed one before it's built.</p>
-    <p>The full proposal covers the Octalysis framework, five candidate picking scenarios, the KPI and EEG methodology, and a quarter-by-quarter research timeline through 2025.</p>
+    <p>The full proposal covers the Octalysis framework, five candidate picking scenarios, the KPI and EEG methodology, and the original research timeline. The studies described on this page and in the <a href="wiki/">wiki</a> grew out of it.</p>
   </div>
   <p class="dl"><a href="assets/Sasan_Hejrani_Thesis_Proposal.pdf" download>↓ Download the thesis proposal (PDF)</a></p>
 </section>
@@ -326,7 +364,7 @@ footer{
   <div class="contact">
     <a href="mailto:shejrani@constructor.university">shejrani@constructor.university</a>
     <a href="mailto:morezaei@constructor.university">morezaei@constructor.university</a>
-    <a href="mailto:ofatahival@constructor.university">ofatahival@constructor.university</a>
+    <a href="mailto:ofatahivalilai@constructor.university">ofatahivalilai@constructor.university</a>
     <span style="color:var(--muted)">Bremen, Germany</span>
   </div>
 </section>

@@ -29,15 +29,18 @@ th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical
 code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
 pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
 blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .3rem;border:1px solid var(--rule);background:#dde1de}
+p:has(> img) + p em:only-child{color:var(--steel)}
 footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html" aria-current=page>Home</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html" aria-current=page>Home</a><a href="Picture-tour.html">Picture tour</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
 <main class="wrap">
 <h1 id="pickology">Pickology</h1>
 <p><em>The public pages of the project wiki of Pickology (internally "UW"), a research game in a PhD project at Constructor University, Bremen. They are generated from the team's wiki; access details, internal addresses and team members' details are left out. <strong>The pages describe the study design in full: if you might take part in one of the studies, please do not read on</strong> (the sign-up asks whether you have read them).</em></p>
 <h2 id="what-uw-is">What UW is</h2>
+<p><img src="images/hall-overview.jpg" alt="The hall from above: six aisles of pallet racks, the blue dispatch strip, the docks" loading="lazy"> <em>The hall from above: six aisles of pallet racks, the blue dispatch strip, the docks. More pictures: <a href="Picture-tour.html">Picture tour</a>.</em></p>
 <p>Pickology is a research game for Sasan Hejrani's PhD (International Logistics, Constructor University, Bremen). You walk through a virtual warehouse in first person, pick the items of an order from the shelves and bring them to a dispatch area. Between rounds the game changes the picking aid, the game elements, the light and sound, the labels or the team rules, and it records what happens.</p>
 <ul><li>
 A game engine (version 5.8), C++ with Slate screens. Windows, mouse and keyboard.
@@ -53,17 +56,17 @@ S6 is played by two people on the two lab PCs: one PC hosts, the other joins ove
 Data: one session file per session on the PC (the master copy), plus a live copy in the cloud (one database per study, in the EU). <strong>Codes only, never names.</strong>
 </li></ul>
 <h2 id="the-studies">The studies</h2>
-<table><thead><tr><th>Study</th><th>What it asks</th><th>Who</th><th>When (estimate)</th></tr></thead><tbody>
-<tr><td>P0 dry runs</td><td>Do flow, timing and data work? Do the two lab PCs reach each other (S6)?</td><td>Sasan, colleagues, the helper; <code>TEST-</code> codes</td><td>Jan 2027</td></tr>
-<tr><td>P1 (pilot of S1)</td><td>Round length, list balance, questionnaire time, comfort</td><td>8–10 students, <code>PIL-</code> codes</td><td>Early Feb 2027</td></tr>
-<tr><td><strong>S1 Picking support</strong></td><td>How do a scanner, shelf lights and a floor path change speed, errors, workload and detours, compared with a paper list?</td><td>~44 students</td><td>Mid-Feb to ~19 Mar 2027</td></tr>
+<table><thead><tr><th>Study</th><th>What it asks</th><th>Who</th><th>Order</th></tr></thead><tbody>
+<tr><td>P0 dry runs</td><td>Do flow, timing and data work? Do the two lab PCs reach each other (S6)?</td><td>Sasan, colleagues, the helper; <code>TEST-</code> codes</td><td>First, after the approval</td></tr>
+<tr><td>P1 (pilot of S1)</td><td>Round length, list balance, questionnaire time, comfort</td><td>8–10 students, <code>PIL-</code> codes</td><td>Before S1</td></tr>
+<tr><td><strong>S1 Picking support</strong></td><td>How do a scanner, shelf lights and a floor path change speed, errors, workload and detours, compared with a paper list?</td><td>~44 students</td><td>After P1</td></tr>
 <tr><td>P2 (pilot of S2)</td><td>Real scores for the S2 leaderboard, goal times, fixes</td><td>8–10 other students, <code>PIL-</code> codes</td><td>Alongside S1</td></tr>
-<tr><td><strong>S2 Gamification</strong></td><td>Do score, leaderboard, goals and badges change enjoyment, motivation and performance? What do they cost?</td><td>The S1 participants who return (36)</td><td>Apr to early May 2027</td></tr>
-<tr><td>S5 Persistence (optional)</td><td>Does the effect hold in a second gamified session? The S2 versions again, in the person's S2 order</td><td>S2 participants who return (~24–30)</td><td>May or Sep 2027</td></tr>
-<tr><td>Pilots of S3, S4, S6</td><td>S3: the dim light level. S4: the look-alike error rate. S6: team goal times</td><td>S3, S4: 4–6 new students each; S6: to confirm</td><td>After the approval; not scheduled yet</td></tr>
-<tr><td><strong>S3 Working conditions</strong></td><td>How do dim light and music change speed, errors, workload and mood?</td><td>28–32 new students</td><td>Not scheduled yet</td></tr>
-<tr><td><strong>S4 Errors and attention</strong></td><td>How do look-alike labels and a scan check change errors, speed and workload?</td><td>28–32 new students</td><td>Not scheduled yet</td></tr>
-<tr><td><strong>S6 Teams of 2</strong></td><td>When two pickers share one order list, how do they split the work, and how do a team score or an own score change team results, fairness and enjoyment?</td><td>12–20 pairs of new students (24–40)</td><td>Not scheduled yet</td></tr>
+<tr><td><strong>S2 Gamification</strong></td><td>Do score, leaderboard, goals and badges change enjoyment, motivation and performance? What do they cost?</td><td>The S1 participants who return (36)</td><td>After S1</td></tr>
+<tr><td>S5 Persistence (optional)</td><td>Does the effect hold in a second gamified session? The S2 versions again, in the person's S2 order</td><td>S2 participants who return (~24–30)</td><td>2–4 weeks after each person's S2</td></tr>
+<tr><td>Pilots of S3, S4, S6</td><td>S3: the dim light level. S4: the look-alike error rate. S6: team goal times</td><td>S3, S4: 4–6 new students each; S6: to confirm</td><td>Before each study</td></tr>
+<tr><td><strong>S3 Working conditions</strong></td><td>How do dim light and music change speed, errors, workload and mood?</td><td>28–32 new students</td><td>After its pilot</td></tr>
+<tr><td><strong>S4 Errors and attention</strong></td><td>How do look-alike labels and a scan check change errors, speed and workload?</td><td>28–32 new students</td><td>After its pilot</td></tr>
+<tr><td><strong>S6 Teams of 2</strong></td><td>When two pickers share one order list, how do they split the work, and how do a team score or an own score change team results, fairness and enjoyment?</td><td>12–20 pairs of new students (24–40)</td><td>After its pilot</td></tr>
 </tbody></table>
 <p>Dates follow from the ethics approval. Only S1 → S2 → S5 is a series of sessions; S3, S4 and S6 have one session each with new students. Details: <a href="Studies-and-rounds.html">Studies and rounds</a>.</p>
 <h2 id="status-5-dec-2026">Status (5 Dec 2026)</h2>
@@ -94,6 +97,8 @@ Data: one session file per session on the PC (the master copy), plus a live copy
 <p>Contact: see the project's main page.</p>
 <h2 id="pages">Pages</h2>
 <ul><li>
+<a href="Picture-tour.html">Picture tour</a>: the game in pictures: the hall, the people, one session step by step, each study
+</li><li>
 <a href="Play-the-game.html">Play the game</a>: start the test build (also S6 with two PCs), setup screen, controls, what is special in S3–S6, what happens in a session
 </li><li>
 <a href="Studies-and-rounds.html">Studies and rounds</a>: every round of S1–S6, comfort question, questionnaires
