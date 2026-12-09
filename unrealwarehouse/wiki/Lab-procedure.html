@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab procedure (short version) - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html" aria-current=page>Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="lab-procedure-short-version">Lab procedure (short version)</h1>
+<p><em>A summary of the draft lab protocol (ethics package Part 04, v0.6 of 2 Dec 2026, one application for S1–S6; not yet approved). The approved protocol wins. Two lab PCs, Sasan as lead experimenter and a co-experimenter (the helper). S1–S5: two participants at a time, one per PC. S6: one pair on both PCs, with both experimenters in the lab.</em></p>
+<h2 id="ground-rules">Ground rules</h2>
+<ol><li>
+<strong>Codes only.</strong> Never type a name into the game, a note, the day sheet or a file name.
+</li><li>
+<strong>No photos</strong> of participants or screens.
+</li><li>
+<strong>Neutral.</strong> Use the scripted sentences. No comments on speed, errors, points or rank (S6: or on how the two share the work). No help during measured rounds.
+</li><li>
+<strong>Never encourage</strong> anyone to go on after they want to stop or feel unwell.
+</li><li>
+<strong>Notes are technical only</strong> ("game restarted"). No names, no health details.
+</li><li>
+<strong>Real data stay where the protocol allows:</strong> the lab PCs, the encrypted backup and the live cloud copy. Never Google Drive, e-mail, messengers or AI tools.
+</li><li>
+<strong>The PIN and the cloud write key stay secret.</strong> Never say them aloud, write them down or type them where a participant can see. <strong>Ask Sasan for the PIN.</strong>
+</li><li>
+<strong>One person at a time</strong> for information, consent and debrief, out of earshot of the other participant. In S6 too: the pair plays together and may talk, but each person decides alone.
+</li></ol>
+<h2 id="install-once-per-study-build-on-both-lab-pcs">Install (once per study build, on both lab PCs)</h2>
+<ol><li>
+Copy the <strong>study build</strong> to a local folder outside any synced folder. There is no development freeze (D51, 1 Dec 2026): the study build is packaged from committed code right before data collection. Study builds have no Unreal console and no debug keys, and they lock the setup. They never go to Google Drive.
+</li><li>
+Set up the <strong>lab file</strong> <code>Saved/UWLab/lab_settings.txt</code> in the build's folder. It holds the cloud write key and the experimenter PIN of that PC, and <code>EegMarkers=1</code> on a PC used for EEG sessions. Sasan sets it up; the values are never in the repository, a document or on paper.
+</li><li>
+<strong>S6 start shortcuts</strong> (decided 2 Dec 2026, D59). Every build has two start files next to <code>UEWarehouse.exe</code>. On <strong>both</strong> PCs, put a desktop shortcut to each:
+<ul><li>
+<strong>UW team host</strong> (<code>UW team host.cmd</code>): this PC hosts the session (Player 1). It shows this PC's address.
+</li><li>
+<strong>UW team join</strong> (<code>UW team join.cmd</code>): this PC joins the host PC (Player 2). The first time it asks for the host PC's address and stores it in the lab file (line <code>TeamHost=…</code>); to change it, edit or delete that line.
+</li><li>
+The firewall must allow <code>UEWarehouse.exe</code> on the lab network (UDP port 7777). To confirm with the university IT; checked in P0.
+</li></ul>
+</li><li>
+Check on each PC:
+<ul><li>
+the game starts on a neutral screen ("Please wait for the experimenter");
+</li><li>
+Ctrl+Shift+E asks for the PIN; the right PIN opens the setup, a wrong one does not;
+</li><li>
+a short <code>TEST-…</code> session shows up on the status page as "sending", then "finished";
+</li><li>
+the sound level: the same headphones and the same Windows volume on both PCs, recorded in the lab log. The level is the same for every study (not changed for S3);
+</li><li>
+<strong>S3 light and music check</strong> (in P0 and before the first S3 day): in a short S3 test session the dim rounds look darker than the bright ones, and addresses and labels can still be read at 100 % text size; the music is clearly audible but quiet and comfortable, as if from the hall's loudspeakers. If not, the music's own level in the game is changed for everyone, never for one person. Screen brightness and room light stay the same for every S3 session;
+</li><li>
+<strong>S4:</strong> the mouse's right button works (it scans);
+</li><li>
+<strong>Frame rate with the six hall workers</strong> (in P0, on the slower lab PC): a short test session stays smooth; the session file's <code>perf</code> lines show about 60 fps and almost no frames over 33 ms;
+</li><li>
+<strong>S6 team test</strong> (also before the first pair of every S6 day): a short S6 session with <code>TEST-</code> codes, started on the host PC first, then on the joining PC. Each PC shows the other player's figure, a line taken on one PC shows as taken on the other, and both test files pass the two-file check (<code>team_check.py</code>, see "End of the lab day").
+</li></ul>
+</li><li>
+Same screen, resolution and refresh rate on both PCs; disk encryption on; no cloud sync client; <code>Saved/UWSessions/</code> empty. Partition or separate desks, also in S6, so that nobody sees the other screen.
+</li></ol>
+<h2 id="one-session-step-by-step">One session, step by step</h2>
+<ol><li>
+<strong>Welcome and consent</strong> at the consent desk, away from the other PC (Sasan, or the helper when trained). Information sheet B and consent form C for S1, S2, S5; sheet H and form I for S3, S4, S6 (S6: one form for each person). Never write the code or the time on the consent form.
+</li><li>
+<strong>Code and number:</strong> the next code from the prepared list (<code>P017</code>; pilots <code>PIL-04</code>), the next number from the shared participant-number list. Returning people (S2, S5) bring their code card. <strong>S5:</strong> the person's S2 number. <strong>S3, S4, S6:</strong> always new codes (S6: one per person). <strong>S6:</strong> the next team number from the S6 team list, the same on both PCs. Day sheet: number, code, study, PC, date (S6: one row per person, with the team number and "host" or "joining"). No names.
+</li><li>
+<strong>Open the setup:</strong> the PC shows the neutral screen. Press <strong>Ctrl+Shift+E</strong>, type the PIN (nobody watching), and the setup opens. <strong>S6:</strong> first start each PC with its shortcut (host PC: "UW team host", the other: "UW team join"); a game started without one does not start S6.
+</li><li>
+<strong>Fill the setup:</strong> study, code, number; leave mouse 60 %, view 100° and text size 100 % (up to 150 % for someone who reads small text badly); record the consent choices under the code (S3, S4, S6: contact list "no"); then <strong>Start session</strong>. Never use a <code>TEST-</code> code with a real participant. A red line warns when the PC's drive has less than 5 GB free: free space before the session. <strong>S6:</strong> the team number and the "know each other" tick on both PCs, host PC first (section "S6 in the lab" below).
+</li><li>
+<strong>Check the status page:</strong> within about a minute the session shows as "sending" (S6: two sessions, one per PC).
+</li><li>
+<strong>Hand-over:</strong> chair, headphones at the recorded level, the standard instruction word for word (S6: to both together, with the S6 lines). <strong>EEG sessions:</strong> the game starts with the resting measurement, about 2.5 minutes with its instructions (1 minute looking at a cross, 1 minute with the eyes closed, a soft tone): keep the room quiet and do not talk to the participant; give a sign if the tone is not heard.
+</li><li>
+<strong>During the rounds:</strong> sit at the desk, do not watch the screen (especially in leaderboard rounds; in S6 neither screen), watch the status page. Go to the participant only if they raise a hand, choose Stop, look unwell, rate 12 or more, or something breaks. Between rounds the game offers a 1-minute break; the participant decides. EEG: <strong>Ctrl+Shift+M</strong> marks a moment that may disturb the EEG (cap touched, saline added, the person talked); nothing shows on screen.
+</li><li>
+<strong>Bonus round (S2, S5, P2):</strong> step away and do something else. If asked: "It's completely your choice. Both choices are fine."
+</li><li>
+<strong>End:</strong> the game shows "Thank you" and stays locked. Check that the status page says "finished" (S6: both sessions). Debrief: S3, S4 and S6 always get the full debrief at the end of their one session (S6: one person at a time). Hand over the code card (first session; S3, S4, S6: "You need it if you want your data deleted"), wipe mouse, keyboard and headphones.
+</li></ol>
+<h2 id="s3-and-s4-notes">S3 and S4 notes</h2>
+<ul><li>
+One session each, new students. Background questions at the start, two practice rounds of 5 lines, four measured rounds, open comments, full debrief. About 45–55 minutes.
+</li><li>
+<strong>S3:</strong> the light and the music are part of the round, as its card says. The sound level is never changed for one person.
+<ul><li>
+"It's so dark" / "Is the light broken?": "The light is part of this round, as the card said. If it bothers you, you can take a break after the round, or stop at any time."
+</li><li>
+Music too loud, too quiet or not liked: "The music is the same for everyone. If it bothers you, you can take a break after the round, or stop at any time." Note nothing about the person's view.
+</li></ul>
+</li><li>
+<strong>S4:</strong> never reveal the look-alike labels or which rounds have them.
+<ul><li>
+"The labels look so alike": "We explain the details of the study at the end of your session. Please just work as the instructions say."
+</li><li>
+The scan key does nothing: check from the side, without watching the task. In rounds with the scan check, aim at a box and press the right mouse button or Q; in the other rounds the key does nothing (the card says whether a round has the scan check).
+</li><li>
+In the practice round with the scan check, you may show how to scan.
+</li></ul>
+</li></ul>
+<h2 id="s6-in-the-lab-one-pair-on-two-pcs">S6 in the lab (one pair on two PCs)</h2>
+<ul><li>
+<strong>Both experimenters</strong> are in the lab for every S6 session (decided 2 Dec 2026, A22), so each person can be looked after if one stops or feels unwell.
+</li><li>
+<strong>Before the pair arrives:</strong> both PCs started with their shortcuts; the team test before the first pair of the day; two forms I, two code cards, two codes, the next team number.
+</li><li>
+<strong>Consent one at a time:</strong> each person reads the sheet and signs alone, out of earshot of the other; the other waits elsewhere. Say what form I-2 says: the other player sees your figure, the lines you take and, in the score rounds, your points, never your code or name; the two files are linked by a random team ID; talking is allowed and not recorded; a pause stops the game only for you; if either of you stops, the session ends for both, which is fine and not your responsibility.
+</li><li>
+<strong>Team number on both PCs</strong> (decided 2 Dec 2026, D56): both PCs get the same number, the next one on the S6 team list (1, 2, 3, …); each person keeps their own code. The number sets the order of the three rounds and who enters the team goal (Player 1 for odd numbers, Player 2 for even ones).
+</li><li>
+<strong>"S6: the two players know each other"</strong>: tick Yes or No on both PCs; the game does not start without it. How it is decided (and what to tick if the two answers differ) is still to confirm.
+</li><li>
+<strong>Start the host PC first,</strong> then the joining PC. "Start the session on the host PC first" or "still connecting to the host PC": wait a few seconds and press Start session again.
+</li><li>
+<strong>Instruction</strong> to both together, with the S6 lines: talking is allowed; a pause stops the game only for you; if either of you stops, the session ends for both, which is fine and nobody's fault. In the practice round you may explain the shared list (either player may take any open line; a line the other just took is greyed; a click on it is not a mistake) and that a round starts when both have pressed "Start round".
+</li><li>
+<strong>Pauses and breaks:</strong> a pause stops only that player; the team's clock runs. Go to the person who paused: their comfort comes first. A break makes the other player wait at the next card; if asked, say only: "The next round starts when you have both pressed Start round."
+</li><li>
+<strong>Comfort:</strong> the stop offer works on each PC for the person who plays there. Never let the other player's wish to go on weigh on the decision. To the person who rated 12 or more, quietly: "If you stop, the session simply ends for both of you. That is completely fine and not your responsibility."
+</li><li>
+Headphones in S6 and EEG in S6: still to confirm.
+</li></ul>
+<table><thead><tr><th>Situation</th><th>What happens and what to do</th></tr></thead><tbody>
+<tr><td><strong>One person stops</strong> (stop offer, Esc → Stop, or says so)</td><td>The session ends on both PCs: a running round ends, the host PC shows "The other player has left" and ends its session, the joining PC ends within about 15 seconds; both files end properly. One experimenter looks after the person who stopped; the other goes at once to the other player: "The session has ended, because the other player stopped. That is completely fine and nobody's fault. What you did up to now is kept, unless you would like it deleted." Full debrief for each, one at a time. Both persons' data are kept unless they ask for deletion</td></tr>
+<tr><td><strong>One PC crashes or the network link breaks</strong></td><td>The other PC ends its session too. Tell both what happened: "Sorry, the game stopped. It is not your fault." The crashed file keeps every line written before the crash. A restart of both PCs with "Start at" and the same team number is not tested (to confirm); until then the pair's session ends there and both get the full debrief. Day sheet: technical words only (e.g. "PC B crashed")</td></tr>
+<tr><td><strong>The joining PC cannot reach the host at the start</strong></td><td>Wait a few seconds and press Start session again; check that the host PC's session runs; check the network. If it cannot be fixed: "Sorry, the computers can't connect. Shall we find another time?"</td></tr>
+<tr><td><strong>The two do not get on</strong></td><td>The experimenter may end the session: Esc → "Stop the study" on one PC ends it on both. "Let's stop here. Thank you both for taking part." Full debrief for each. No note about the reason</td></tr>
+<tr><td><strong>One person of a pair does not come</strong></td><td>The game needs two players: no S6 session for one. Offer another slot (to confirm). Nothing is recorded except in the booking tool</td></tr>
+<tr><td>"Can we talk?"</td><td>"Yes, you may talk at any time. We don't record it."</td></tr>
+</tbody></table>
+<h2 id="the-status-page">The status page</h2>
+<p>Open it (address from Sasan) on the experimenter's laptop, phone or a second screen. It asks once for the write key (Sasan enters it) and refreshes every 30 seconds. One line per session (S6: one per PC): session ID with the code, lines received, last event, and:</p>
+<table><thead><tr><th>Mark</th><th>Meaning</th><th>What to do</th></tr></thead><tbody>
+<tr><td>sending</td><td>Lines arrive</td><td>Nothing</td></tr>
+<tr><td>quiet</td><td>No line for 2 minutes or more</td><td>Check from a distance that the game still runs. If it runs, do not interrupt; nothing is lost (the file on the PC is complete). Note "cloud quiet", PC and time on the day sheet</td></tr>
+<tr><td>finished</td><td>Session ended and fully sent</td><td>Mark it on the day sheet</td></tr>
+<tr><td><strong>check in</strong></td><td>Comfort rating 8–11, or 5+ above the last one</td><td>Quiet check-in at the next break: "How are you feeling? You can take a longer break or stop at any time."</td></tr>
+<tr><td><strong>stop offered</strong></td><td>Comfort rating 12 or more</td><td>Go to the participant at once. Offer stopping or a break; never persuade. At a second offer, recommend stopping</td></tr>
+</tbody></table>
+<p>If the cloud copy is off, or a session is "quiet": check in quietly with every participant at each break. Visible signs of sickness (pale, sweating, nausea): act at once, do not wait for a rating.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Feels unwell</td><td>Pause (Esc), look away from the screen, water, stay with the person; offer to stop. No cycling or driving until well. Severe or not better after 20–30 min: get help (emergency 112). The other experimenter looks after the other participant</td></tr>
+<tr><td>Wants to stop</td><td>Esc → "Stop the study". Ask whether to keep or delete the data. Deletion: delete the session file from the lab PC at once and note it in the deletion log (code, date, what, by whom; no name). Sasan deletes the cloud rows the same day. S6: the session ends for the other player too (see above)</td></tr>
+<tr><td>Game crashes (S1–S5)</td><td>Tell the person it is not their fault. Restart, Ctrl+Shift+E + PIN, the same study, code and number; in <strong>Start at</strong> the round they were in (number or condition ID) and in the reason box <code>game restarted</code>; Start (the game warns that the code was used: confirm). The session continues from that round with every later round and its questions; the game logs the override. Note "game restarted" on the day sheet. S6: see above</td></tr>
+<tr><td>A session must not be analysed (e.g. a protocol mistake)</td><td><strong>Ctrl+Shift+X</strong> during the session: logs "excluded" with no reason; nothing shows on screen. Never write down why</td></tr>
+<tr><td>"How did I do?"</td><td>"There is no good or bad result. We only look at group averages."</td></tr>
+<tr><td>"Is there a time limit?"</td><td>Say nothing false and do not reveal it: "I can explain how the rounds are set up only at the end of your last session."</td></tr>
+</tbody></table>
+<h2 id="end-of-the-lab-day">End of the lab day</h2>
+<ol><li>
+Close the game on both PCs: Ctrl+Shift+E + PIN, then <strong>Quit game</strong>.
+</li><li>
+Copy the day's session files from both PCs to the encrypted backup; check them with <code>session_check.py</code>.
+</li><li>
+<strong>After an S6 day: the two-file check.</strong> Check the two files of each team together with <code>team_check.py</code> (skill <code>uw-unreal-editing</code>, folder <code>scripts</code>): <code>python -I team_check.py &lt;host file&gt; &lt;joining file&gt;</code>. It checks that both files belong to the same team (the same random team ID, slots 1 and 2, the same plan), no line was picked twice, every pick arrived on the other PC, the scores agree, and the joining file has its clock offset to the host PC. Lab log: the team number and "check passed" or what failed; no names. (On which PC it runs and which folder it gets: to confirm, timed in P0.)
+</li><li>
+<strong>Cloud check:</strong> <code>python Tools/cloud_backfill.py --dry-run</code> lists any session not fully in the cloud. Run it again without <code>--dry-run</code> (plus <code>--boards</code> on P2 days), then <code>--dry-run</code> once more: everything must be complete.
+</li><li>
+Only then delete the files from the lab PCs (P2 days: the local board files stay).
+</li><li>
+Lab log: date, number of files, codes, result of the cloud check (and of the team checks). No names.
+</li><li>
+All paper with names goes to Sasan. The day sheet and the participant-number list (S6: the team list) go back into the lab folder. Lock the lab folder and the room.
+</li></ol>
+<h2 id="times">Times</h2>
+<table><thead><tr><th></th><th>Usual</th><th>At most</th></tr></thead><tbody>
+<tr><td>S1, P1</td><td>40–55 min</td><td>75 min</td></tr>
+<tr><td>S2</td><td>45–65 min</td><td>90 min</td></tr>
+<tr><td>P2</td><td>up to 70 min</td><td>90 min</td></tr>
+<tr><td>S3, S4</td><td>45–55 min</td><td>75 min</td></tr>
+<tr><td>S5</td><td>35–50 min</td><td>75 min</td></tr>
+<tr><td>S6 (one pair)</td><td>30–40 min plus waiting for the other player</td><td>75 min (to confirm)</td></tr>
+<tr><td>EEG (optional)</td><td>up to 30 min more for the fitting, plus about 2.5 min for the resting measurement</td><td>–</td></tr>
+<tr><td>Breaks</td><td>up to 1 min after each round, if chosen</td><td>–</td></tr>
+</tbody></table>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+</body>
+</html>

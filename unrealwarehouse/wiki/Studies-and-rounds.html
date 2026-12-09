@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studies and rounds - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html" aria-current=page>Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="studies-and-rounds">Studies and rounds</h1>
+<p><em>Team only: this page names design details that participants learn only at the end of their last session. Facts come from the study files <code>Data/Studies/*.study.json</code>, the questionnaire file <code>Data/Questionnaires/questionnaires.json</code> (version 5), the data dictionary <code>Data/DATA_DICTIONARY.md</code> and the ethics drafts (v0.6 of 2 Dec 2026). If this page and a study file differ, the study file wins.</em></p>
+<h2 id="same-in-every-round">Same in every round</h2>
+<ul><li>
+The same warehouse, hall, docks, lighting, pallets and product layout for everyone, and the same six hall workers doing the same things at the same round time (final since the world freeze of 9 Dec 2026). Sounds: a recorded warehouse hall, your footsteps, a soft cardboard "take" on every right pick (paper rounds too), soft ticks on buttons.
+</li><li>
+Only the studied factor changes between conditions: in S3 the light level and the sound (S3 has no hall sound), in S4 the labels and the scan check, in S6 the team rules. Nothing guides the picker except the aid of the round.
+</li><li>
+Addresses like <code>3-17</code>: aisle 3, place 17, floor level (the upper levels read <code>3-17-2</code> and so on, but they hold reserve pallets and are not picked from). Walking along an aisle, the place numbers rise: odd on the left, even on the right.
+</li><li>
+A round ends at the blue dispatch strip in front of the dock with a neutral scene: the cartons on the outbound pallet, "Delivered - round complete", Next after about 5 seconds. No praise in any condition; scores only where the S2/S5 versions and the S6 score rounds have them.
+</li><li>
+After each round's questions (not after the last round) the participant chooses <strong>Continue</strong> or a <strong>1-minute break</strong>.
+</li><li>
+EEG sessions (optional in every session; S6 to confirm) start with a resting measurement before the welcome: about 2.5 minutes with its instructions (1 minute eyes open on a cross, 1 minute eyes closed).
+</li><li>
+A wrong box is never taken; the screen says so. Each round uses a different pick list of equal difficulty (shortest routes differ by about 1–2 %). Every study has its own measured lists (only the 5-line practice lists 1–3 are shared), so nobody who takes part twice replays a measured list.
+</li><li>
+<strong>Safety cap:</strong> a round ends by itself after 7 minutes at most (S6 too). <strong>Participants are not told this in advance</strong> (a known limit would act as time pressure). Do not mention it to them; the full debrief explains it.
+</li></ul>
+<h2 id="s1-picking-support-also-pilot-p1">S1: picking support (also pilot P1)</h2>
+<p><strong>Practice (not analysed):</strong> 5 lines with the scanner (list 1), then 5 lines with the paper list (list 3).</p>
+<p><strong>Four measured rounds,</strong> 30 lines each, lists 101–104:</p>
+<table><thead><tr><th>Condition ID</th><th>Round</th><th>What the participant sees</th></tr></thead><tbody>
+<tr><td><code>S1-PAPER</code></td><td>Paper list</td><td>A clipboard at the bottom left with all lines; 12 lines visible; mouse wheel to scroll. Lines are ticked when picked, and the list moves down by itself. Lines can be picked in any order</td></tr>
+<tr><td><code>S1-SCAN</code></td><td>Scanner</td><td>A hand-held scanner at the bottom right shows one line at a time, in route order. Beep for a right box, buzz for a wrong one</td></tr>
+<tr><td><code>S1-PBL</code></td><td>Scanner + shelf lights (pick-by-light)</td><td>As the scanner, plus a green light module with the quantity at the right box, visible from about 8 m. Click the box or its light. A wrong box flashes red</td></tr>
+<tr><td><code>S1-PATH</code></td><td>Scanner + path</td><td>As the scanner, plus chevrons on the floor that lead to the foot of the right rack and end in a bar</td></tr>
+</tbody></table>
+<p>No score, no leaderboard in S1. The participant number picks one of 4 orders (lists always 101, 102, 103, 104 by position):</p>
+<table><thead><tr><th>Number</th><th>1st measured round</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody>
+<tr><td>1, 5, 9 …</td><td>Paper</td><td>Scanner</td><td>Scanner + path</td><td>Scanner + lights</td></tr>
+<tr><td>2, 6, 10 …</td><td>Scanner</td><td>Scanner + lights</td><td>Paper</td><td>Scanner + path</td></tr>
+<tr><td>3, 7, 11 …</td><td>Scanner + lights</td><td>Scanner + path</td><td>Scanner</td><td>Paper</td></tr>
+<tr><td>4, 8, 12 …</td><td>Scanner + path</td><td>Paper</td><td>Scanner + lights</td><td>Scanner</td></tr>
+</tbody></table>
+<p><strong>Main measure:</strong> time per order line, each aid against "scanner alone". Also errors (counted as distinct slips: a repeat click on the same wrong box within 2 s is not a new slip), detour (walked ÷ shortest distance), workload, usability.</p>
+<h2 id="s2-gamification-also-pilot-p2">S2: gamification (also pilot P2)</h2>
+<p>All S2 rounds use the scanner. <strong>Practice:</strong> 5 lines in Version A (list 2). Then:</p>
+<table><thead><tr><th>Condition ID</th><th>Version</th><th>What is added</th></tr></thead><tbody>
+<tr><td><code>S2-B</code></td><td><strong>A: baseline</strong></td><td>Nothing: "just the order". Always the first measured round (list 105)</td></tr>
+<tr><td><code>S2-V1</code></td><td><strong>B: score + instant feedback</strong></td><td>A live score. Each right item: 10 points plus a speed bonus of up to 10 (it shrinks by 1 every 2 s after your last item). A speed-bonus meter, a "10 item + N speed" pop-up, a green flash on the scanner, an amber × for a wrong box, a chime or low tone. Result screen: the score</td></tr>
+<tr><td><code>S2-V2</code></td><td><strong>C: B + leaderboard</strong></td><td>As B, plus a live top-10 board titled "TOP 10 after K of N items": earlier players' scores <strong>after the same number of items</strong>. Result screen: final scores and your place (no exact rank below the top 10). Your own code is never shown. A glowing figure labelled <code>LEADER k/N</code> (the "ghost") walks the best earlier player's run, on that player's own route, so it never shows where your boxes are</td></tr>
+<tr><td><code>S2-V3</code></td><td><strong>D: goal, badges, meaning</strong></td><td>Before the round you choose a goal: Relaxed (4:30), Steady (3:30) or Fast (2:45); the time left is shown. A progress bar and four badges: First ten, Halfway, Clean sweep (no wrong box), On target. A card says who the order is for (fictional: a school kitchen, a children's hospital kitchen, a food bank, a care home) and thanks you after. No score</td></tr>
+</tbody></table>
+<p>After Version A, versions B, C and D come in one of 6 orders (lists 106, 107, 108 by position):</p>
+<table><thead><tr><th>Number</th><th>2nd measured round</th><th>3rd</th><th>4th</th></tr></thead><tbody>
+<tr><td>1, 7, 13 …</td><td>B</td><td>C</td><td>D</td></tr>
+<tr><td>2, 8, 14 …</td><td>C</td><td>D</td><td>B</td></tr>
+<tr><td>3, 9, 15 …</td><td>D</td><td>B</td><td>C</td></tr>
+<tr><td>4, 10, 16 …</td><td>D</td><td>C</td><td>B</td></tr>
+<tr><td>5, 11, 17 …</td><td>B</td><td>D</td><td>C</td></tr>
+<tr><td>6, 12, 18 …</td><td>C</td><td>B</td><td>D</td></tr>
+</tbody></table>
+<p><strong>Bonus round</strong> (S2 and P2): after the last round's questions the game asks whether to play one more order (list 109) or finish, and if playing, which version (cards A–D in random order). The choice measures motivation; <strong>participants are not told this in advance.</strong> The experimenter steps away at this point.</p>
+<p><strong>Whose scores are on the leaderboard:</strong> in S2, a frozen set of real P2 pilot scores (codes only; no invented rivals; kept out of Git and copied only into the study build; a real S2 session does not start without it). In P2, the earlier P2 players (the first P2 player sees only their own score). Test codes use a separate test board.</p>
+<p><strong>Main measure:</strong> interest/enjoyment (IMI) per round; the main comparison is C against B (the leaderboard's own effect). Version A is always first, so it is a baseline, not a balanced condition.</p>
+<h2 id="s3-working-conditions">S3: working conditions</h2>
+<p>All rounds use the scanner; no score. <strong>Practice (not analysed):</strong> two rounds of 5 lines, bright light and no music (lists 1 and 3).</p>
+<p><strong>Four measured rounds,</strong> 30 lines each, lists 110–113 by position. The card names the light and the music of the round.</p>
+<table><thead><tr><th>Condition ID</th><th>Round</th><th>What the participant sees and hears</th></tr></thead><tbody>
+<tr><td><code>S3-HQ</code></td><td>Bright, no music</td><td>The usual light. No hall sound: only footsteps and the device sounds ("quiet")</td></tr>
+<tr><td><code>S3-HM</code></td><td>Bright, music</td><td>The usual light, plus music</td></tr>
+<tr><td><code>S3-LQ</code></td><td>Dim, no music</td><td>All hall lights at 30 %, with the same fixed exposure, so the picture really is darker. No hall sound</td></tr>
+<tr><td><code>S3-LM</code></td><td>Dim, music</td><td>Dim, plus music</td></tr>
+</tbody></table>
+<p>The music is the same for everyone: one calm instrumental track ("November Snow", CC0), looped, through a loudspeaker filter (as if it came from the hall's loudspeakers), at the level of the hall sound in the other studies. The dim level stays at 30 % until the S3 pilot calibrates it.</p>
+<table><thead><tr><th>Number</th><th>1st measured round</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody>
+<tr><td>1, 5, 9 …</td><td>Bright, no music</td><td>Bright, music</td><td>Dim, music</td><td>Dim, no music</td></tr>
+<tr><td>2, 6, 10 …</td><td>Bright, music</td><td>Dim, no music</td><td>Bright, no music</td><td>Dim, music</td></tr>
+<tr><td>3, 7, 11 …</td><td>Dim, no music</td><td>Dim, music</td><td>Bright, music</td><td>Bright, no music</td></tr>
+<tr><td>4, 8, 12 …</td><td>Dim, music</td><td>Bright, no music</td><td>Dim, no music</td><td>Bright, music</td></tr>
+</tbody></table>
+<p><strong>Main measures:</strong> as in S1 (time per line, errors, detour, workload) plus mood after each round.</p>
+<h2 id="s4-errors-and-attention">S4: errors and attention</h2>
+<p>All rounds use the scanner, the usual light and the hall sound; no score. <strong>Practice (not analysed):</strong> two rounds of 5 lines with distinct labels, the first without and the second with the scan check (lists 1 and 3).</p>
+<p><strong>Four measured rounds,</strong> 30 lines each, lists 114–117 by position:</p>
+<table><thead><tr><th>Condition ID</th><th>Labels</th><th>Scan check</th></tr></thead><tbody>
+<tr><td><code>S4-D</code></td><td>Distinct (as in S1–S3)</td><td>Off: one click takes the box</td></tr>
+<tr><td><code>S4-DS</code></td><td>Distinct</td><td>On</td></tr>
+<tr><td><code>S4-L</code></td><td>Look-alike</td><td>Off</td></tr>
+<tr><td><code>S4-LS</code></td><td>Look-alike</td><td>On</td></tr>
+</tbody></table>
+<ul><li>
+<strong>Scan check:</strong> aim at the box and press the right mouse button (or Q) to scan it: a beep for the right box, then a left click takes it. A wrong box: a buzz and "Wrong product", counted as a <strong>caught error</strong>, not a wrong pick; with the scan check a wrong box cannot be taken. A click without a scan: "Scan first: right mouse button (or Q)", not an error.
+</li><li>
+<strong>Look-alike labels:</strong> the two boxes of each pair of neighbouring places share one colour band and logo; only the printed name differs. The cards say only whether a round has the scan check, never which labels it uses. <strong>Participants are not told about the look-alike labels in advance;</strong> do not mention them.
+</li></ul>
+<table><thead><tr><th>Number</th><th>1st measured round</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody>
+<tr><td>1, 5, 9 …</td><td>Distinct</td><td>Distinct + scan</td><td>Look-alike + scan</td><td>Look-alike</td></tr>
+<tr><td>2, 6, 10 …</td><td>Distinct + scan</td><td>Look-alike</td><td>Distinct</td><td>Look-alike + scan</td></tr>
+<tr><td>3, 7, 11 …</td><td>Look-alike</td><td>Look-alike + scan</td><td>Distinct + scan</td><td>Distinct</td></tr>
+<tr><td>4, 8, 12 …</td><td>Look-alike + scan</td><td>Distinct</td><td>Look-alike</td><td>Distinct + scan</td></tr>
+</tbody></table>
+<p><strong>Main measures:</strong> wrong picks (errors not caught), caught errors (wrong scans, only with the scan check), time per line, workload.</p>
+<h2 id="s5-persistence-optional">S5: persistence (optional)</h2>
+<p>The S2 versions again, for S2 participants who return 2–4 weeks after their S2. The experimenter enters the person's <strong>S2 participant number</strong>, so the order is the same as in S2.</p>
+<ul><li>
+No questions at the start. <strong>Practice:</strong> 5 lines in Version A (list 2).
+</li><li>
+<code>S5-B</code> (Version A) first (list 118), then <code>S5-V1</code>, <code>S5-V2</code>, <code>S5-V3</code> (Versions B, C, D) in the person's S2 order (the S2 order table above; lists 119, 120, 121 by position). The versions are the same as in S2: the same goal times, and Version C shows the same frozen P2 leaderboard set.
+</li><li>
+<strong>Bonus round</strong> as in S2 (list 122).
+</li><li>
+New measured lists, not the S2 ones, so nobody replays a known order.
+</li></ul>
+<h2 id="s6-teams-of-2">S6: teams of 2</h2>
+<p>Two people on the two PCs (one hosts, one joins) pick one shared order together. Each player has their own code and their own session file. All rounds use the shared scanner list (no paper list), the usual light and the hall sound.</p>
+<p><strong>Practice (not analysed):</strong> 5 lines together on a shared list without a score (list 2).</p>
+<p><strong>Three measured rounds,</strong> one shared list of 40 lines each, lists 123, 124, 125 by position:</p>
+<table><thead><tr><th>Condition ID</th><th>Round</th><th>What is on screen</th></tr></thead><tbody>
+<tr><td><code>S6-FREE</code></td><td>Shared list</td><td>No score (scores are logged, not shown)</td></tr>
+<tr><td><code>S6-COOP</code></td><td>Team score</td><td>One team score, and the own and the other's points. A team goal: the two talk, then one enters it (Player 1 for odd team numbers, Player 2 for even ones; the other PC's card says who). Goal times Relaxed 3:20, Steady 2:40, Fast 2:05, provisional until the S6 pilot</td></tr>
+<tr><td><code>S6-COMP</code></td><td>Own score</td><td>Each player's own score, the other's, and "1st / 2nd / level"</td></tr>
+</tbody></table>
+<p>Scores follow the S2 rule (10 points per line plus a speed bonus of up to 10). The <strong>team number</strong>, the same on both PCs (the host PC's number counts), picks one of 6 orders:</p>
+<table><thead><tr><th>Team number</th><th>1st measured round</th><th>2nd</th><th>3rd</th></tr></thead><tbody>
+<tr><td>1, 7, 13 …</td><td>Shared list</td><td>Team score</td><td>Own score</td></tr>
+<tr><td>2, 8, 14 …</td><td>Team score</td><td>Own score</td><td>Shared list</td></tr>
+<tr><td>3, 9, 15 …</td><td>Own score</td><td>Shared list</td><td>Team score</td></tr>
+<tr><td>4, 10, 16 …</td><td>Own score</td><td>Team score</td><td>Shared list</td></tr>
+<tr><td>5, 11, 17 …</td><td>Shared list</td><td>Own score</td><td>Team score</td></tr>
+<tr><td>6, 12, 18 …</td><td>Team score</td><td>Shared list</td><td>Own score</td></tr>
+</tbody></table>
+<p><strong>How a team round works:</strong></p>
+<ul><li>
+The host PC keeps the shared list. Either player may take any open line; the first valid click wins. A click on a line the other player already took is <code>taken</code>, not an error. Two clicks on the same line at almost the same time: the second is a <strong>conflict</strong> (<code>claim_lost</code>).
+</li><li>
+The scanner shows the next five open lines along the route; a line the other player just took is greyed in their colour.
+</li><li>
+A round starts when both have pressed Start round. It ends when every line is picked and each player has brought their own cartons to DISPATCH. The next round starts when both have finished their questions.
+</li><li>
+Talking is allowed in every round and is not recorded.
+</li><li>
+A pause stops the game only for the player who pauses; the team's clock runs. If one player stops, or one PC leaves, the session ends on both PCs.
+</li><li>
+No bonus round.
+</li></ul>
+<p><strong>Main measures:</strong> team time, the share of lines per player, conflicts and duplicate trips, distance walked per player, scores, the team questionnaire.</p>
+<h2 id="comfort-question-and-stop-offer">Comfort question and stop offer</h2>
+<p>First thing after every round, the practice rounds and the bonus round included: "How sick do you feel right now?" 0 = no sickness at all … 20 = strong sickness. There is no Skip button.</p>
+<table><thead><tr><th>Rating</th><th>Game</th><th>Experimenter</th></tr></thead><tbody>
+<tr><td>0–7</td><td>Goes on</td><td>Nothing special</td></tr>
+<tr><td>8–11, or 5 or more above the last rating</td><td>Goes on; the status page marks "check in"</td><td>Quiet check-in at the next break</td></tr>
+<tr><td>12 or more</td><td><strong>Stop offer:</strong> Stop the session / Take a break first / Continue</td><td>Goes to the person at once. At a second offer in the same session, recommends stopping. The person always decides</td></tr>
+</tbody></table>
+<p>"Take a break first" pauses the game until someone resumes it. <strong>S6:</strong> the question and the stop offer work on each PC for the person who plays there; "Take a break first" pauses only that person (the other waits at the next card); if the person stops, the session ends for both.</p>
+<h2 id="questionnaires">Questionnaires</h2>
+<table><thead><tr><th>Questionnaire (ID)</th><th>Items</th><th>S1, P1</th><th>S2, P2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th></tr></thead><tbody>
+<tr><td>Background (<code>background</code>)</td><td>4</td><td>Start</td><td>Start (S2: new participants only)</td><td>Start</td><td>Start</td><td>–</td><td>Start</td></tr>
+<tr><td>HEXAD player types (<code>hexad</code>)</td><td>24</td><td>–</td><td>Start</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Comfort 0–20 (<code>comfort</code>)</td><td>1</td><td>Every round, first</td><td>Every round, first</td><td>Every round, first</td><td>Every round, first</td><td>Every round, first</td><td>Every round, first</td></tr>
+<tr><td>NASA-TLX, raw (<code>tlx</code>)</td><td>6</td><td>Each measured round</td><td>Each measured round</td><td>Each measured round</td><td>Each measured round</td><td>Each measured round</td><td>Each measured round</td></tr>
+<tr><td>System Usability Scale (<code>sus</code>)</td><td>10</td><td>Each measured round</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>IMI interest/enjoyment (<code>imi</code>)</td><td>7</td><td>–</td><td>Each measured round</td><td>–</td><td>–</td><td>Each measured round</td><td>–</td></tr>
+<tr><td>Octalysis core drives (<code>core_drives</code>)</td><td>8</td><td>–</td><td>Each measured round</td><td>–</td><td>–</td><td>Each measured round</td><td>–</td></tr>
+<tr><td>Mood (<code>mood</code>)</td><td>2</td><td>–</td><td>–</td><td>Each measured round</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>GEQ Social Presence Module (<code>geq_social</code>)</td><td>17</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Each measured round</td></tr>
+<tr><td>Sharing the work (<code>team_fairness</code>)</td><td>1</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Each measured round</td></tr>
+<tr><td>Ranking of versions A–D (<code>ranking</code>)</td><td>1 task</td><td>–</td><td>End</td><td>–</td><td>–</td><td>End</td><td>–</td></tr>
+<tr><td>Ranking of the three rounds (<code>team_ranking</code>)</td><td>1 task</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>End</td></tr>
+<tr><td>Player Experience Inventory (<code>pxi</code>)</td><td>15</td><td>–</td><td>End</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Open comments (<code>open_comments</code>)</td><td>1</td><td>End</td><td>End</td><td>End</td><td>End</td><td>End</td><td>End</td></tr>
+<tr><td>Pilot question (<code>pilot_feedback</code>)</td><td>1</td><td>P1 end</td><td>P2 end</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+</tbody></table>
+<p><strong>Per block, in the order on screen:</strong></p>
+<table><thead><tr><th>Study</th><th>Start</th><th>After practice</th><th>After each measured round</th><th>After the bonus round</th><th>End</th></tr></thead><tbody>
+<tr><td>S3</td><td>background</td><td>comfort</td><td>comfort, NASA-TLX, mood</td><td>–</td><td>open comments</td></tr>
+<tr><td>S4</td><td>background</td><td>comfort</td><td>comfort, NASA-TLX</td><td>–</td><td>open comments</td></tr>
+<tr><td>S5</td><td>–</td><td>comfort</td><td>comfort, NASA-TLX, IMI, core drives</td><td>comfort</td><td>ranking, open comments</td></tr>
+<tr><td>S6</td><td>background</td><td>comfort</td><td>comfort, NASA-TLX, GEQ Social Presence Module, sharing the work</td><td>–</td><td>ranking of the three rounds, open comments</td></tr>
+</tbody></table>
+<ul><li>
+<strong>Mood</strong> (S3): the two dimensions of the Self-Assessment Manikin, unhappy–happy and calm–excited, 1–9, with words instead of the pictures. Source check pending.
+</li><li>
+<strong>GEQ Social Presence Module</strong> (S6): 17 items about the other player, all on one screen, 0 = not at all … 4 = extremely, word for word from the Game Experience Questionnaire; about 1–1.5 minutes. A permission e-mail to the authors is drafted (Sasan sends it).
+</li><li>
+<strong>Sharing the work</strong> (S6): one self-written item, "The work was shared fairly between us.", 0–4.
+</li><li>
+Each S6 player answers on their own PC.
+</li></ul>
+<p>Each questionnaire is on one screen (HEXAD on three). Questionnaire time: about 12–17 minutes in S1, 22–26 minutes in S2. Texts: <code>Data/Questionnaires/questionnaires.json</code>.</p>
+<h2 id="round-numbers-in-the-data">Round numbers in the data</h2>
+<p>The session file counts practice rounds too: in S1 the practice rounds are rounds 1 and 2 and the measured rounds are 3–6; in S2 the practice is round 1, Version A round 2, the versions rounds 3–5 and the bonus round 6. S3 and S4 count as S1, S5 as S2. In S6 the practice is round 1 and the three measured rounds are 2–4. Each round's <code>round_start</code> line says its <code>kind</code> (<code>practice</code>, <code>baseline</code>, <code>main</code>, <code>bonus</code>) and <code>condition_id</code>.</p>
+<h2 id="what-the-game-records">What the game records</h2>
+<p>Positions 5 times a second, every click, picks and wrong picks, paper-list scrolling, comfort settings and text size, frame rate, every answer and the comfort ratings, breaks, the end-of-round scene, EEG markers and the resting measurement (EEG sessions). All under the code. Also: when the game window loses the front place (<code>window_focus</code>) and when the game takes the mouse back (<code>mouse_capture</code>).</p>
+<ul><li>
+<strong>S3:</strong> the light level and the sound of each round (<code>round_start</code>).
+</li><li>
+<strong>S4:</strong> every scan (<code>scan</code>), caught errors per round, and clicks without a scan.
+</li><li>
+<strong>S6:</strong> each PC writes its own file with the random team ID and the player slot (1 = host, 2 = joining PC). Team events: <code>team_join</code>, <code>team_round</code>, <code>teammate_pick</code>, <code>claim_lost</code>, <code>team_score</code>, <code>clock_sync</code> (joining PC only) and <code>team_left</code>.
+</li></ul>
+<p>Full list: <code>Data/DATA_DICTIONARY.md</code>.</p>
+<h2 id="ethics">Ethics</h2>
+<p>S1–S6 are in <strong>one ethics application</strong> (Sasan, 1 Dec 2026; drafts v0.6 of 2 Dec 2026). S3, S4 and S6 recruit new students for one session each and give them the full debrief at the end of that session. Only S1 → S2 → S5 is a series of sessions.</p>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+</body>
+</html>

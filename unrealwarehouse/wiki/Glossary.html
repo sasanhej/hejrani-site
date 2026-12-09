@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html" aria-current=page>Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="glossary">Glossary</h1>
+<h2 id="codes-and-numbers">Codes and numbers</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Participant code</td><td><code>P</code> + 3–4 digits, e.g. <code>P017</code>. The only identifier in the game and the data. A person keeps it across sessions (code card). In S6 each person of a pair has their own code</td></tr>
+<tr><td>Pilot code</td><td><code>PIL-</code> + 2 digits, e.g. <code>PIL-07</code>. Only in the pilots P1 and P2 (codes for the pilots of S3, S4, S6: to confirm)</td></tr>
+<tr><td>Test code</td><td><code>TEST-</code> + up to 24 letters, digits or hyphens, e.g. <code>TEST-AB-01</code>. Dry runs and tests only; never for a real participant. Test scores go to a separate test leaderboard</td></tr>
+<tr><td>Participant number</td><td>1, 2, 3 … in arrival order. Picks the order of the rounds (S1, S3, S4: 4 orders; S2, S5, S6: 6 orders). S5 uses the person's S2 number again, so the order is the same as in S2</td></tr>
+<tr><td>Team number</td><td>S6: one number per pair, from the S6 team list (1, 2, 3 … in the order the teams come), entered on <strong>both</strong> PCs as the participant number (decided 2 Dec 2026, D56). The host PC's number sets the order of the three rounds and who enters the team goal</td></tr>
+<tr><td>Code card</td><td>A card with the person's code, handed out in the first session; needed for later sessions and for a deletion request</td></tr>
+<tr><td>Day sheet</td><td>Paper list per lab day: number, code, study, PC, date. No names. S6: one row per person, with the team number and host or joining PC</td></tr>
+</tbody></table>
+<h2 id="studies">Studies</h2>
+<table><thead><tr><th>ID</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>P0</td><td>Dry runs with test codes before any participant; also checks that the two lab PCs reach each other (S6)</td></tr>
+<tr><td>P1</td><td>Pilot of S1</td></tr>
+<tr><td>S1</td><td>Picking support: paper list, scanner, shelf lights, floor path</td></tr>
+<tr><td>P2</td><td>Pilot of S2; its real scores become the S2 leaderboard</td></tr>
+<tr><td>S2</td><td>Gamification: Versions A–D and a bonus round</td></tr>
+<tr><td>S3</td><td>Working conditions: light bright / dim × no music / music (built 1 Dec 2026)</td></tr>
+<tr><td>S4</td><td>Errors and attention: labels distinct / look-alike × scan check off / on (built 1 Dec 2026)</td></tr>
+<tr><td>S5</td><td>Persistence: optional third session, the S2 versions again in the person's S2 order (built 1 Dec 2026)</td></tr>
+<tr><td>S6</td><td>Teams of 2 on two PCs: shared list, team score, own score (built 2 Dec 2026)</td></tr>
+<tr><td>Pilots of S3, S4, S6</td><td>Small pilots before each study (S3: the dim light level; S4: the look-alike error rate; S6: the team goal times). Their study files and codes are still to confirm</td></tr>
+<tr><td><code>slice</code>, <code>smoke</code></td><td>Technical test studies in the build; not for research</td></tr>
+</tbody></table>
+<h2 id="condition-ids">Condition IDs</h2>
+<table><thead><tr><th>ID</th><th>Name</th><th>Study</th></tr></thead><tbody>
+<tr><td><code>S1-PAPER</code></td><td>Paper list</td><td>S1, P1</td></tr>
+<tr><td><code>S1-SCAN</code></td><td>Scanner</td><td>S1, P1</td></tr>
+<tr><td><code>S1-PBL</code></td><td>Scanner + shelf lights (pick-by-light)</td><td>S1, P1</td></tr>
+<tr><td><code>S1-PATH</code></td><td>Scanner + floor path</td><td>S1, P1</td></tr>
+<tr><td><code>S2-B</code></td><td>Version A: baseline</td><td>S2, P2</td></tr>
+<tr><td><code>S2-V1</code></td><td>Version B: score + instant feedback</td><td>S2, P2</td></tr>
+<tr><td><code>S2-V2</code></td><td>Version C: score + feedback + leaderboard</td><td>S2, P2</td></tr>
+<tr><td><code>S2-V3</code></td><td>Version D: goal, badges, meaning cards</td><td>S2, P2</td></tr>
+<tr><td><code>S3-HQ</code></td><td>Bright light, no music</td><td>S3</td></tr>
+<tr><td><code>S3-HM</code></td><td>Bright light, music</td><td>S3</td></tr>
+<tr><td><code>S3-LQ</code></td><td>Dim light, no music</td><td>S3</td></tr>
+<tr><td><code>S3-LM</code></td><td>Dim light, music</td><td>S3</td></tr>
+<tr><td><code>S4-D</code></td><td>Distinct labels, no scan check</td><td>S4</td></tr>
+<tr><td><code>S4-DS</code></td><td>Distinct labels, scan check</td><td>S4</td></tr>
+<tr><td><code>S4-L</code></td><td>Look-alike labels, no scan check</td><td>S4</td></tr>
+<tr><td><code>S4-LS</code></td><td>Look-alike labels, scan check</td><td>S4</td></tr>
+<tr><td><code>S5-B</code>, <code>S5-V1</code>, <code>S5-V2</code>, <code>S5-V3</code></td><td>Versions A, B, C, D (as in S2)</td><td>S5</td></tr>
+<tr><td><code>S6-FREE</code></td><td>Shared list, no score</td><td>S6</td></tr>
+<tr><td><code>S6-COOP</code></td><td>Team score and team goal</td><td>S6</td></tr>
+<tr><td><code>S6-COMP</code></td><td>Own score and place</td><td>S6</td></tr>
+</tbody></table>
+<h2 id="the-warehouse-and-the-task">The warehouse and the task</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Address</td><td>Where a product sits, e.g. <code>3-17</code>: aisle 3, place 17, floor level; upper levels <code>3-17-2</code> and so on (without the "-1" for the floor since 29 Nov 2026). S-shaped numbering: along an aisle the numbers rise, odd on the left, even on the right. Shown on the board under the beam and at the crosshair</td></tr>
+<tr><td>Bin</td><td>A storage place (960 in 6 aisles). The data keep an internal bin ID and the address the person saw (<code>label</code>)</td></tr>
+<tr><td>Pick list / order</td><td>The lines of one round. Practice lists 1, 2, 3 (5 lines used). Measured lists of 30 lines: S1 101–104, S2 105–109, S3 110–113, S4 114–117, S5 118–122. S6 lists 123–125 have 40 lines. The lists of a study are of equal difficulty</td></tr>
+<tr><td>Line</td><td>One product at one address, with a quantity</td></tr>
+<tr><td>Dispatch</td><td>The blue strip in front of the loading dock, where a round starts and ends (green until 29 Nov 2026). A round ends when you walk into it with everything picked</td></tr>
+<tr><td>Pallet, carton</td><td>Each place holds a pallet with cartons in a real interlocked pattern; a pick takes the cartons off. Every pallet starts each round with at least twice what its list takes</td></tr>
+<tr><td>Reserve pallet</td><td>The full pallets on the upper levels. Not for picking: a click shows "Reserve pallet: not for picking" and is not an error</td></tr>
+<tr><td>Too far away</td><td>A click at a pickable pallet more than 6 m away: "Too far away: walk closer to pick". Not an error</td></tr>
+<tr><td>Delivery scene</td><td>The neutral end of every round: the cartons on the outbound pallet, "Delivered - round complete", Next after about 5 s; the same in every condition</td></tr>
+<tr><td>Break offer</td><td>After each round's questions (not after the last round): Continue or a 1-minute break with a countdown</td></tr>
+<tr><td>Practice / baseline / main / bonus round</td><td>The <code>kind</code> of a round. Practice is not analysed; baseline = Version A in S2 and S5, always first</td></tr>
+<tr><td>Detour</td><td>Distance walked ÷ shortest possible distance</td></tr>
+<tr><td>Distinct slip</td><td>A wrong pick, not counting repeat clicks on the same wrong box within 2 seconds. Errors are analysed this way</td></tr>
+<tr><td>Safety cap</td><td>A round ends by itself after 7 minutes at most. Not told to participants in advance</td></tr>
+<tr><td>Slotting</td><td>Which product sits where. Only variant 0 exists so far</td></tr>
+<tr><td>Hall</td><td>The distribution hall around the racks: walls, ceiling and lamps from the Fab Factory Environment Collection, a receiving dock (doors 1-3), a pack-and-ship area and an outbound dock (doors 4-8). Since the world freeze of 9 Dec 2026 the only hall (layout <code>v2-uflow-blockout</code> in the data)</td></tr>
+<tr><td>Hall workers</td><td>Six people with name badges (Daniel, Jonas, Peter, Lena, Maria, Elham) who work in the hall on a fixed timetable. They never guide the player; only Elham reacts, to a delivery</td></tr>
+<tr><td>Timetable (workers)</td><td>Who walks where and when, the same for everyone: it starts with each round. Its version is in every session file (<code>settings.workers_schedule</code>, <code>world_event</code>)</td></tr>
+<tr><td>World freeze</td><td>9 Dec 2026 (gate G10): the hall and the people stay the same for the whole data collection. Any later change needs a new build and an entry in the ethics change list</td></tr>
+</tbody></table>
+<h2 id="working-conditions-and-errors-s3-s4">Working conditions and errors (S3, S4)</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Light level</td><td>S3: "high" = the usual light; "low" (dim) = all hall lights at 30 %, with the same fixed exposure, so the picture really is darker</td></tr>
+<tr><td>Quiet / music</td><td>S3: "quiet" = no hall sound, only footsteps and the device sounds; "music" = the same plus one calm instrumental track ("November Snow", CC0) through a loudspeaker filter, as if from the hall's loudspeakers</td></tr>
+<tr><td>Scan check</td><td>S4: in rounds with it, a box must be scanned first (aim, right mouse button or Q) before a left click takes it. A wrong scan (buzz, "Wrong product") is a caught error, not a wrong pick; a click without a scan says "Scan first"</td></tr>
+<tr><td>Caught error</td><td>A wrong scan in a round with the scan check: the wrong box was found before it was taken</td></tr>
+<tr><td>Look-alike labels</td><td>S4: a label set in which the two boxes of each pair of neighbouring places share one colour band and logo; only the printed name differs. The cards do not name it; participants are not told in advance</td></tr>
+</tbody></table>
+<h2 id="game-elements-s2-s5">Game elements (S2, S5)</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Score</td><td>10 points per right item + a speed bonus of up to 10 (minus 1 per 2 seconds since the last item). Also the rule in the S6 score rounds</td></tr>
+<tr><td>Instant feedback</td><td>"+N" pop-up, scanner flash, amber ×, chime or low tone (Versions B, C)</td></tr>
+<tr><td>Leaderboard</td><td>Top 10 of earlier players. During a round it compares scores after the same number of items ("TOP 10 after K of N items"); the result screen shows final scores</td></tr>
+<tr><td>Trail</td><td>An earlier player's running score after each item, stored with their board entry</td></tr>
+<tr><td>Frozen set</td><td>The P2 pilot scores fixed before S2 starts, with their runs for the ghost; S5 uses the same set. Pilot data, so kept out of Git (plan A10): <code>C:\UW_StudyData\S2</code> on the packaging PC; <code>Tools/package.ps1 -Study</code> copies it into the study build as <code>Data/Studies/S2/leaderboard_pilot.csv</code> + <code>paths/</code></td></tr>
+<tr><td>Ghost</td><td>Version C: a glowing figure "LEADER k/N" that replays the best earlier run on that player's own route</td></tr>
+<tr><td>Goal</td><td>Version D: Relaxed 4:30, Steady 3:30 or Fast 2:45, chosen before the round</td></tr>
+<tr><td>Badges</td><td>Version D: First ten, Halfway, Clean sweep, On target</td></tr>
+<tr><td>Meaning card</td><td>Version D: who the order is for (fictional) and a thank-you after</td></tr>
+<tr><td>Bonus round</td><td>One more optional order at the end of S2, S5 and P2, in a version the person picks. The choice measures motivation</td></tr>
+<tr><td>Octalysis</td><td>Gamification framework with 8 "core drives" (Chou, 2015); the S2 versions are designed and rated with it</td></tr>
+</tbody></table>
+<h2 id="teams-s6">Teams (S6)</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Host PC</td><td>The PC that hosts an S6 session: Player 1, blue vest, player slot 1. It keeps the shared list and decides who gets a line. Started with the shortcut "UW team host" (or <code>play.ps1 -AsHost</code>). Its session starts first; its file is the time reference</td></tr>
+<tr><td>Joining PC</td><td>The other PC: Player 2, orange vest, player slot 2. Started with the shortcut "UW team join", which asks once for the host PC's address and stores it in the lab file (or <code>play.ps1 -Join &lt;address&gt;</code>)</td></tr>
+<tr><td>Start shortcuts</td><td>"UW team host" and "UW team join": desktop shortcuts on each lab PC to <code>UW team host.cmd</code> and <code>UW team join.cmd</code>, which every build has next to <code>UEWarehouse.exe</code> (decided 2 Dec 2026, D59)</td></tr>
+<tr><td>Team ID</td><td>A random ID <code>T-</code> + 10 hex characters made by the host, the same in both PCs' files, so the two files of a team belong together. It contains no code</td></tr>
+<tr><td>Player slot</td><td>1 = host PC, 2 = joining PC (<code>player_slot</code> in <code>team_join</code>)</td></tr>
+<tr><td>Shared list</td><td>One list of 40 lines per S6 round for both players. Either player may take any open line; the first click wins. The scanner shows the next five open lines</td></tr>
+<tr><td>Claim lost</td><td><code>claim_lost</code> event: this player clicked a line, but the other player's request reached the host first. Each one is a <strong>conflict</strong> (both went for the same line)</td></tr>
+<tr><td>Taken</td><td>A click on a line the other player already picked: "Player N already took this line". Not an error</td></tr>
+<tr><td>Teammate pick</td><td><code>teammate_pick</code> event: the other player picked a line (its cartons left the pallet on this PC too). Own picks are <code>pick</code> events</td></tr>
+<tr><td>Team score / own score</td><td><code>S6-COOP</code>: one team score and a team goal; <code>S6-COMP</code>: each player's own score and "1st / 2nd / level". <code>team_score</code> logs both after every S6 round, also when nothing was shown</td></tr>
+<tr><td>Team goal</td><td><code>S6-COOP</code>: Relaxed, Steady or Fast (200, 160, 125 s, provisional until the S6 pilot), agreed by talking; Player 1 enters it for odd team numbers, Player 2 for even ones</td></tr>
+<tr><td>Clock offset</td><td><code>clock_sync.offset_ms</code> in the joining PC's file: the host's clock minus this PC's clock. Add it to the joining file's <code>utc</code> times to put both files on the host's time line</td></tr>
+<tr><td>Team left</td><td><code>team_left</code> event: the other PC is gone. The session then ends (<code>partner_left</code> on the host PC, <code>host_left</code> on the joining PC)</td></tr>
+<tr><td>Know each other</td><td>Setup tick "S6: the two players know each other", Yes or No, on both PCs; required</td></tr>
+<tr><td>Team test</td><td>A short S6 test session with <code>TEST-</code> codes on both lab PCs before the first pair of a day</td></tr>
+</tbody></table>
+<h2 id="questionnaires">Questionnaires</h2>
+<table><thead><tr><th>ID</th><th>Name</th></tr></thead><tbody>
+<tr><td><code>background</code></td><td>Age band, gaming hours, warehouse experience, gender (optional)</td></tr>
+<tr><td><code>hexad</code></td><td>HEXAD gamification user types (24 items)</td></tr>
+<tr><td><code>comfort</code></td><td>Comfort rating 0–20, in the style of the Fast Motion Sickness Scale (FMS)</td></tr>
+<tr><td><code>tlx</code></td><td>NASA Task Load Index, raw: workload on 6 scales</td></tr>
+<tr><td><code>sus</code></td><td>System Usability Scale (10 items)</td></tr>
+<tr><td><code>imi</code></td><td>Intrinsic Motivation Inventory, interest/enjoyment (7 items)</td></tr>
+<tr><td><code>core_drives</code></td><td>One self-written item per Octalysis core drive (8 items)</td></tr>
+<tr><td><code>mood</code></td><td>S3: two items, 1–9: unhappy–happy (valence) and calm–excited (arousal), the two Self-Assessment Manikin dimensions with words instead of the pictures</td></tr>
+<tr><td><code>geq_social</code></td><td>S6: the <strong>GEQ Social Presence Module</strong> of the Game Experience Questionnaire (IJsselsteijn, de Kort &amp; Poels, 2013): 17 items about the other player, 0 = not at all … 4 = extremely, word for word. Three scores: empathy, negative feelings, behavioural involvement</td></tr>
+<tr><td><code>team_fairness</code></td><td>S6: one self-written item, "The work was shared fairly between us.", 0–4</td></tr>
+<tr><td><code>ranking</code></td><td>Versions A–D in order of preference (S2, S5)</td></tr>
+<tr><td><code>team_ranking</code></td><td>S6: the three kinds of rounds in order of preference</td></tr>
+<tr><td><code>pxi</code></td><td>Player Experience Inventory, 5 psychosocial constructs (15 items)</td></tr>
+<tr><td><code>open_comments</code>, <code>pilot_feedback</code></td><td>Free text</td></tr>
+<tr><td>Check-in</td><td>Comfort 8–11, or 5+ above the last rating: the experimenter checks in quietly</td></tr>
+<tr><td>Stop offer</td><td>Comfort 12 or more: the game offers Stop / Take a break first / Continue</td></tr>
+</tbody></table>
+<h2 id="data-and-technology">Data and technology</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Presenter tools</td><td>For showing the game in talks and demos, switched on per PC in its lab settings: a short DEMO tour, an autopilot, an overview camera and a few keys. Never used in front of participants; such sessions are marked and are never data</td></tr>
+<tr><td>Session file</td><td>One JSON Lines file per session (<code>Saved/UWSessions/…jsonl</code>), one event per line. The master copy. S6: one per PC</td></tr>
+<tr><td>Data dictionary</td><td><code>Data/DATA_DICTIONARY.md</code>: every event and field</td></tr>
+<tr><td>Cloud copy</td><td>A live copy of every session line in Cloudflare D1 databases (EU), sent through a small web service (Worker <code>uw-ingest</code>). One database per study since 5 Dec 2026 (D57): <code>uw-s1</code> … <code>uw-s6</code> hold the real and pilot sessions of their study (P1 → S1, P2 → S2); <code>uw-sessions</code> keeps the session list, the leaderboards and the <code>TEST-</code> sessions (deleted from the cloud after 30 days)</td></tr>
+<tr><td>Write key</td><td>The secret that lets a game send to the cloud copy. Never in Git or documents</td></tr>
+<tr><td>Lab file</td><td><code>Saved/UWLab/lab_settings.txt</code> on each lab PC: write key and PIN (and, on a PC that joins S6, the host PC's address). Never in Git</td></tr>
+<tr><td>Status page</td><td>Live list of sessions for the experimenter, with comfort marks</td></tr>
+<tr><td>Backfill</td><td><code>Tools/cloud_backfill.py</code>: sends lines that did not reach the cloud</td></tr>
+<tr><td>Test build / study build</td><td>Test build: no lock, console on, for testing. Study build: setup locked behind Ctrl+Shift+E + PIN, no console, made only from committed code, right before data collection</td></tr>
+<tr><td>Test build in Drive</td><td>Every packaged test build also goes as a folder into Sasan's private Google Drive (<code>UW builds (private)\Test build (latest)</code>); <code>Tools/play.ps1</code> takes it over on PCs with Google Drive for desktop (<code>Tools/sync_test_build.ps1</code>). Never the <code>Saved</code> folder; never a study build</td></tr>
+<tr><td><code>BuildInfo.json</code></td><td>In every packaged build: study or test, Git commit, label</td></tr>
+<tr><td>Freeze</td><td>The build fixed for the ethics drafts on 28 Nov 2026: tag <code>freeze-2026-11-28</code>. Since 1 Dec 2026 there is no development freeze (D51): everything is built on <code>main</code></td></tr>
+<tr><td>M1</td><td>Milestone "S1 and S2 built", 1 Dec 2026: tag <code>s2-built-2026-12-01</code></td></tr>
+<tr><td>Override</td><td>"Start at" with a reason on the setup (after a crash): the session continues from that round; logged</td></tr>
+<tr><td>Excluded note</td><td>Ctrl+Shift+X during a session: marks it for exclusion from the analysis, no reason, nothing on screen</td></tr>
+<tr><td>Text size</td><td>100-150 % for all screens and the HUD; setup field and pause menu; logged</td></tr>
+<tr><td>Bot</td><td>The test bot that plays a whole session by itself to check the build (<code>Tools/run_slice_bot.ps1</code>); the team bot plays S6 in two windows on one PC (<code>Tools/run_team_bot.ps1</code>)</td></tr>
+<tr><td><code>session_check.py</code>, <code>team_check.py</code></td><td>Checkers in the skill <code>uw-unreal-editing</code>: one session file; the two files of one S6 team together</td></tr>
+<tr><td>EEG, Emotiv, LSL</td><td>Optional brain-activity recording with the lab's Emotiv headset, in any session (S6 to confirm); Lab Streaming Layer sends the game's event markers to EmotivPRO (built). Ctrl+Shift+M marks a moment that may disturb the EEG</td></tr>
+<tr><td>Resting measurement (baseline)</td><td>EEG sessions only, before the welcome: 1 min eyes open on a cross, 1 min eyes closed, a soft tone (markers 13-15)</td></tr>
+</tbody></table>
+<h2 id="ethics-package">Ethics package</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>One application</td><td>S1–S6 in one ethics application (Sasan, 1 Dec 2026). Drafts v0.6 of 2 Dec 2026</td></tr>
+<tr><td>Parts 01–05</td><td>01 checklist answers and study protocol, 02 information sheets and consent forms, 03 data management plan, 04 recruitment, lab protocol and debrief, 05 questionnaires</td></tr>
+<tr><td>Sheets and forms (Part 02)</td><td>Information sheet B and consent form C: S1, S2, S5. Sheet H and form I: S3, S4, S6 (S6: one form per person, with the pair statements I-2). Note D and form E: pilots</td></tr>
+<tr><td>Part 06</td><td>Questions grouped: A Prof. Fatahi, B data protection officer, C ethics committee, D Sasan (decisions D1–D66)</td></tr>
+<tr><td>07–09</td><td>E-mail drafts: to Prof. Fatahi, to the data protection officer, cover e-mail to the ethics committee</td></tr>
+<tr><td>DPO</td><td>The university's data protection officer</td></tr>
+<tr><td>Change lists</td><td><code>99 Work/Ethics change list (build sprint).md</code> (applied) and <code>(after freeze).md</code> (rows 1–31, applied in the drafts v0.6); a later protocol change gets a new row first</td></tr>
+</tbody></table>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+</body>
+</html>

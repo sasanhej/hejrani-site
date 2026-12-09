@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing checklist - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html" aria-current=page>Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="testing-checklist">Testing checklist</h1>
+<p>For colleagues who test the game with the test build (<a href="Play-the-game.html">Play the game</a>). Play like a participant would, then report what you noticed. Short notes are fine.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>
+Use a test code: <code>TEST-</code> plus your initials and a number (<code>TEST-AB-01</code>). A new code or number for each session. In S6 each player uses their own code.
+</li><li>
+Note the build: the date of the zip, or the <code>label</code> and <code>git_sha</code> lines in <code>Windows\UEWarehouse\BuildInfo.json</code> (the shared zip of 5 Dec 2026, <code>UW test build S1-S6 (803c233).zip</code> = commit <code>803c233</code>, all six studies; milestone M1 = <code>34bf1ef</code>, S1 and S2 only).
+</li><li>
+Note your screen size and whether you use a laptop or a desktop.
+</li></ul>
+<h2 id="what-to-look-at">What to look at</h2>
+<p><strong>Start and setup</strong></p>
+<ul><li>
+Does the setup accept your code and refuse a name or a wrong format?
+</li><li>
+Is the welcome screen and the tutorial clear?
+</li><li>
+Does the whole setup fit on your screen (Start session visible without scrolling)? Does <strong>Credits</strong> open and come back with your entries kept?
+</li></ul>
+<p><strong>Moving and picking</strong></p>
+<ul><li>
+Is turning with the mouse comfortable? Any dizziness or "jumps"? Rate honestly in the comfort question.
+</li><li>
+Does the mouse stay inside the game window (no pointer at the screen edge, no click on a second monitor)?
+</li><li>
+Can you read the addresses, the box labels, the scanner and the paper list?
+</li><li>
+Did a click on the right pallet ever do nothing? Note the round and the rough time (every click is logged, so Sasan can check it). Try <strong>Enter</strong> as the pick key once.
+</li><li>
+Do the cartons come off the pallet? Does a click on an upper-level pallet show "Reserve pallet: not for picking"? Does a click from far away show "Too far away: walk closer to pick"?
+</li><li>
+Does the round end when you walk into the blue DISPATCH strip, with the "Delivered - round complete" scene?
+</li></ul>
+<p><strong>Each aid (S1)</strong></p>
+<ul><li>
+Paper list: does scrolling with the mouse wheel work? Does it move down by itself as you pick?
+</li><li>
+Scanner: one line at a time; beep for right, buzz for wrong.
+</li><li>
+Shelf lights: is the green light easy to find? Does it flash red on a wrong box?
+</li><li>
+Floor path: do the chevrons lead to the right rack?
+</li></ul>
+<p><strong>Game elements (S2, S5)</strong></p>
+<ul><li>
+Version B: score, "+N" pop-up, speed-bonus meter, chime.
+</li><li>
+Version C: the "TOP 10 after K of N items" board; the glowing LEADER figure; your place on the result screen.
+</li><li>
+Version D: goal choice, time left, progress bar, badges, the story cards.
+</li><li>
+Bonus round: is the choice clear?
+</li><li>
+S5: with your S2 number, is the order of B, C and D the same as in S2?
+</li></ul>
+<p><strong>Light and music (S3)</strong></p>
+<ul><li>
+Dim rounds: dark enough to feel like poor lighting, but still safe to play (no strain)? Can you read the addresses and the hanging boards?
+</li><li>
+Rounds without music have no hall sound (only footsteps and the scanner): does that feel odd?
+</li><li>
+Music rounds: is the level comfortable? Does it sound as if it came from the hall's loudspeakers?
+</li><li>
+The two mood questions after each round: clear?
+</li></ul>
+<p><strong>Scan check and labels (S4)</strong></p>
+<ul><li>
+Does scanning feel natural? Right mouse button or Q: which do you use?
+</li><li>
+Click once <strong>without</strong> scanning: the crosshair should say "Scan first: right mouse button (or Q)".
+</li><li>
+Scan a <strong>wrong</strong> box once on purpose: a buzz and "Wrong product" (a caught error, not a wrong pick).
+</li><li>
+Look-alike rounds: do neighbouring boxes look alike enough from a step away?
+</li></ul>
+<p><strong>Teams of 2 (S6)</strong> (two people on two PCs; or two windows on one PC for a quick look)</p>
+<ul><li>
+Does joining work? Do you see the other player's figure walk smoothly (no jumping, no delay you notice)?
+</li><li>
+The scanner: does it update at once when the other player takes a line? Is the greyed "taken by Player N" line clear?
+</li><li>
+Click a line the other player took a moment ago: "Player N already took this line" (not counted as a mistake)?
+</li><li>
+Round end: does it end for both at the same time, after both delivered?
+</li><li>
+Team score round: the HUD "Team score" with both players' points; the right player enters the team goal; the result screen.
+</li><li>
+Own score round: "1st / 2nd / level".
+</li><li>
+Pause (P) in a round: the other player goes on; the text says so.
+</li><li>
+The team questionnaire after each round (17 GEQ items on one page and one item on sharing the work): too long after every round?
+</li><li>
+Optional: stop the session on one PC in the middle (pause, "Stop the study", or close the window). The host PC should say "The other player has left"; the joining PC should end its session within about 15 seconds.
+</li></ul>
+<p><strong>Questions, comfort, stopping</strong></p>
+<ul><li>
+Are the questions and screens clear? Typos? Does Back work? Do you get a reminder for an empty row?
+</li><li>
+Comfort question after every round. Try once: answer 12 or more and check that the stop offer appears (then choose Continue).
+</li><li>
+Esc pauses. Try the text size in the pause menu once. Try "Stop the study" once at the end of a test.
+</li><li>
+After a round's questions: does the 1-minute break work (countdown, End break)?
+</li></ul>
+<p><strong>Sound and smoothness</strong></p>
+<ul><li>
+Is the sound level comfortable? Hall sound, footsteps, the cardboard "take", button ticks, scanner beep and buzz, the S2 chime, the S3 music.
+</li><li>
+Any stutter, freeze or crash?
+</li></ul>
+<p><strong>Overall</strong></p>
+<ul><li>
+How long did the session feel? Which step was too long or confusing?
+</li><li>
+Anything a participant would trip over?
+</li></ul>
+<h2 id="how-to-report-a-problem">How to report a problem</h2>
+<p>One problem per report. Write:</p>
+<table><thead><tr><th>What</th><th>Example</th></tr></thead><tbody>
+<tr><td>Build</td><td>Zip of 28 Nov 2026, or <code>label</code> from <code>BuildInfo.json</code></td></tr>
+<tr><td>Code and study</td><td><code>TEST-AB-01</code>, S2, number 3</td></tr>
+<tr><td>S6 only</td><td>Host or joining PC, and the other player's code</td></tr>
+<tr><td>Round</td><td>Round 4, Version C (or "the card said: …")</td></tr>
+<tr><td>What happened</td><td>"Clicked the lit box twice, nothing was picked"</td></tr>
+<tr><td>What you expected</td><td>"The box should be picked"</td></tr>
+<tr><td>When</td><td>Rough time of day, and when in the round</td></tr>
+<tr><td>Screenshot</td><td>Windows: Win + Shift + S, or Print Screen. Test sessions only</td></tr>
+</tbody></table>
+<p>Send it to Sasan in the chat or e-mail you already use with him. (Planned: tickets in Azure Boards. Not set up yet.)</p>
+<h2 id="where-the-session-files-are">Where the session files are</h2>
+<p>Inside the unzipped test build (with <code>play.ps1</code>: inside <code>C:\UW\Saved\Builds\Phase0\Windows</code>):</p>
+<table><thead><tr><th>What</th><th>Folder</th></tr></thead><tbody>
+<tr><td>Session files</td><td><code>Windows\UEWarehouse\Saved\UWSessions\</code> named <code>&lt;UTC date&gt;-&lt;UTC time&gt;-&lt;code&gt;-&lt;6 random characters&gt;.jsonl</code>, for example <code>20261128-130512-TEST-AB-01-3f9a1c.jsonl</code></td></tr>
+<tr><td>Game log (crashes, errors)</td><td><code>Windows\UEWarehouse\Saved\Logs\UEWarehouse.log</code> (older runs: <code>UEWarehouse-backup-….log</code>)</td></tr>
+<tr><td>Crash reports</td><td><code>Windows\UEWarehouse\Saved\Crashes\</code></td></tr>
+</tbody></table>
+<p>In S6 each PC has its own session file: send both.</p>
+<h2 id="how-to-send-them">How to send them</h2>
+<ul><li>
+Zip the session files of your test (and the log after a crash). Only those files, never the whole <code>Saved</code> folder (it can hold the lab file).
+</li><li>
+Put the zip into the Google Drive folder Sasan shares with you, or attach it to your message.
+</li><li>
+<strong>Only <code>TEST-</code> sessions.</strong> Never send a real participant's file (<code>P…</code> or <code>PIL-…</code> codes) by Drive, e-mail or chat, and never give one to an AI tool. Real files stay on the lab PCs, the encrypted backup and the cloud copy (<a href="Lab-procedure.html">Lab procedure</a>).
+</li><li>
+In the lab: no photos or screenshots of participants or their screens. Technical notes only.
+</li></ul>
+<h2 id="for-sasan-before-sharing-a-build-zip">For Sasan: before sharing a build zip</h2>
+<ul><li>
+The zip never includes the lab file <code>Saved\UWLab\lab_settings.txt</code> (it holds the cloud write key). Without it, testers' sessions stay on their PCs. If the write key was ever shared, a new key is set before the lab install.
+</li><li>
+Leave out <code>Saved\UWSessions</code>, <code>Saved\UWLeaderboard</code> and <code>Saved\Logs</code> of earlier runs.
+</li><li>
+The Drive copy for Sasan's own PCs needs nothing by hand: <code>Tools\package.ps1</code> puts every test build into <code>My Drive\UW builds (private)\Test build (latest)</code>, always without the <code>Saved</code> folder.
+</li></ul>
+<h2 id="for-sasan-and-claude-automatic-checks">For Sasan and Claude: automatic checks</h2>
+<p>Run these after a change and before a play-test, never while someone plays. Close the Unreal editor first. The bot scripts are in <code>C:\UW\Tools</code>; each run checks its session files with <code>session_check.py</code>. <code>session_check.py</code> and <code>team_check.py</code> are in the skill <code>uw-unreal-editing</code> (folder <code>scripts</code>; on Sasan's PC <code>C:\uw-claude-skills\plugins\uw-unreal-editing\skills\uw-unreal-editing\scripts</code>).</p>
+<table><thead><tr><th>Check</th><th>Command</th><th>Passes when</th></tr></thead><tbody>
+<tr><td>Single-player bot, S1–S5 (also P1, P2)</td><td><code>Tools\run_slice_bot.ps1 -Study S3</code> (and <code>-Number n</code>, <code>-Packaged</code> for the packaged test build, <code>-Shots</code> for screenshots)</td><td>The session file has 0 FAIL; the bot reports 0 aim mismatches, 0 path blocks, 0 path failures</td></tr>
+<tr><td>Team bot, S6</td><td><code>Tools\run_team_bot.ps1</code>: two game windows on this PC, one hosts, one joins over <code>127.0.0.1</code>, both played by the bot</td><td>Both files pass <code>session_check.py</code> and together <code>team_check.py</code>; both bots 0 aim mismatches, path blocks and path failures (bumps into the other figure are counted apart)</td></tr>
+<tr><td>… with conflicts</td><td><code>-Conflicts</code>: Player 2 races Player 1 for the same line every third line; the host holds requests 300 ms</td><td>At least one conflict; every one logged as <code>claim_lost</code>; no line picked twice</td></tr>
+<tr><td>… a PC leaving</td><td><code>-LeaveTest host</code> or <code>-LeaveTest join</code>: stops that window mid-session</td><td>The other window ends its session properly (<code>partner_left</code> or <code>host_left</code>, with a <code>team_left</code> event)</td></tr>
+<tr><td>… other options</td><td><code>-Packaged</code> (the packaged test build), <code>-Shots</code> (the joining window saves screenshots), <code>-HostNumber n</code> (another team number, so another order)</td><td>As above</td></tr>
+<tr><td>Two files of one team</td><td><code>python -I team_check.py FILE_A FILE_B</code>; without files: the newest pair in <code>C:\UW\Saved\UWSessions</code>; <code>--folder DIR</code> for another folder</td><td>Same team ID, slots 1 and 2, the same plan; no line picked on both PCs; every pick arrived on the other PC; scores agree; clock sync present and plausible. Exit code 0 = no FAIL</td></tr>
+</tbody></table>
+<p>After any multiplayer change the single-player bots S1–S5 must pass unchanged.</p>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+</body>
+</html>

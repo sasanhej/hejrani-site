@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickology - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html" aria-current=page>Home</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="pickology">Pickology</h1>
+<p><em>The public pages of the project wiki of Pickology (internally "UW"), a research game in a PhD project at Constructor University, Bremen. They are generated from the team's wiki; access details, internal addresses and team members' details are left out. <strong>The pages describe the study design in full: if you might take part in one of the studies, please do not read on</strong> (the sign-up asks whether you have read them).</em></p>
+<h2 id="what-uw-is">What UW is</h2>
+<p>Pickology is a research game for Sasan Hejrani's PhD (International Logistics, Constructor University, Bremen). You walk through a virtual warehouse in first person, pick the items of an order from the shelves and bring them to a dispatch area. Between rounds the game changes the picking aid, the game elements, the light and sound, the labels or the team rules, and it records what happens.</p>
+<ul><li>
+Unreal Engine 5.8, C++ with Slate screens. Windows, mouse and keyboard.
+</li><li>
+A warehouse with 960 storage places in 6 aisles, inside a distribution hall: a receiving dock (doors 1-3) on one side, a pack-and-ship area and an outbound dock (doors 4-8) on the other. Goods sit on pallets in real carton patterns; you pick cartons from the floor level.
+</li><li>
+Six hall workers go about their jobs on a fixed timetable: unloading a trailer, checking deliveries, packing, loading, dispatching. They do the same things at the same round time for everyone and never point the way. The hall and the people are final since the world freeze of 9 Dec 2026.
+</li><li>
+Orders (pick lists) of 30 lines in measured rounds, 5 lines in practice rounds. S6: one shared list of 40 lines for two players.
+</li><li>
+S6 is played by two people on the two lab PCs: one PC hosts, the other joins over the lab network.
+</li><li>
+Data: one session file per session on the PC (the master copy), plus a live copy in the cloud (one database per study, in the EU). <strong>Codes only, never names.</strong>
+</li></ul>
+<h2 id="the-studies">The studies</h2>
+<table><thead><tr><th>Study</th><th>What it asks</th><th>Who</th><th>When (estimate)</th></tr></thead><tbody>
+<tr><td>P0 dry runs</td><td>Do flow, timing and data work? Do the two lab PCs reach each other (S6)?</td><td>Sasan, colleagues, the helper; <code>TEST-</code> codes</td><td>Jan 2027</td></tr>
+<tr><td>P1 (pilot of S1)</td><td>Round length, list balance, questionnaire time, comfort</td><td>8–10 students, <code>PIL-</code> codes</td><td>Early Feb 2027</td></tr>
+<tr><td><strong>S1 Picking support</strong></td><td>How do a scanner, shelf lights and a floor path change speed, errors, workload and detours, compared with a paper list?</td><td>~44 students</td><td>Mid-Feb to ~19 Mar 2027</td></tr>
+<tr><td>P2 (pilot of S2)</td><td>Real scores for the S2 leaderboard, goal times, fixes</td><td>8–10 other students, <code>PIL-</code> codes</td><td>Alongside S1</td></tr>
+<tr><td><strong>S2 Gamification</strong></td><td>Do score, leaderboard, goals and badges change enjoyment, motivation and performance? What do they cost?</td><td>The S1 participants who return (36)</td><td>Apr to early May 2027</td></tr>
+<tr><td>S5 Persistence (optional)</td><td>Does the effect hold in a second gamified session? The S2 versions again, in the person's S2 order</td><td>S2 participants who return (~24–30)</td><td>May or Sep 2027</td></tr>
+<tr><td>Pilots of S3, S4, S6</td><td>S3: the dim light level. S4: the look-alike error rate. S6: team goal times</td><td>S3, S4: 4–6 new students each; S6: to confirm</td><td>After the approval; not scheduled yet</td></tr>
+<tr><td><strong>S3 Working conditions</strong></td><td>How do dim light and music change speed, errors, workload and mood?</td><td>28–32 new students</td><td>Not scheduled yet</td></tr>
+<tr><td><strong>S4 Errors and attention</strong></td><td>How do look-alike labels and a scan check change errors, speed and workload?</td><td>28–32 new students</td><td>Not scheduled yet</td></tr>
+<tr><td><strong>S6 Teams of 2</strong></td><td>When two pickers share one order list, how do they split the work, and how do a team score or an own score change team results, fairness and enjoyment?</td><td>12–20 pairs of new students (24–40)</td><td>Not scheduled yet</td></tr>
+</tbody></table>
+<p>Dates follow from the ethics approval. Only S1 → S2 → S5 is a series of sessions; S3, S4 and S6 have one session each with new students. Details: <a href="Studies-and-rounds.html">Studies and rounds</a>.</p>
+<h2 id="status-5-dec-2026">Status (5 Dec 2026)</h2>
+<ul><li>
+<strong>All six studies S1–S6 and the pilots P1/P2 are built and playable on <code>main</code></strong> (latest <code>803c233</code>). S3, S4 and S5 were built on 1 Dec 2026, S6 (two PCs) on 2 Dec 2026. Milestone M1 "S1 and S2 built" was reached on 1 Dec 2026 (tag <code>s2-built-2026-12-01</code>).
+</li><li>
+<strong>Current builds (5 Dec 2026, <code>803c233</code>):</strong> the test build and the study build; the zip for testers is <code>UW test build S1-S6 (803c233).zip</code>.
+</li><li>
+<strong>No build freeze, no side branches</strong> (decided 1 Dec 2026, D51). Everything is built on <code>main</code>; the study build is packaged again right before data collection. The freeze of 28 Nov 2026 (tag <code>freeze-2026-11-28</code>) is history. A change that touches the study protocol gets a row in the ethics change list first.
+</li><li>
+<strong>One ethics application for S1–S6</strong> (Sasan, 1 Dec 2026: no amendments later). The S1–S6 ethics pass is done: drafts v0.6 of 2 Dec 2026, Word versions rebuilt. The package is not shared with anyone yet and stays unchanged until Sasan meets Prof. Fatahi: a short meeting request was sent to him on 5 Dec 2026 (one meeting to present the work and discuss the ethics application, one in person at the university from 15 Dec 2026). Then the e-mail to the data protection officer (08); Prof. Fatahi (the supervisor applies) submits with the cover e-mail (09). Dates follow from the approval.
+</li><li>
+<strong>Decided on 2 Dec 2026:</strong> in S6 both PCs get the team number; each lab PC gets two start shortcuts ("UW team host", "UW team join"); one cloud database per study; both experimenters at every S6 session.
+</li><li>
+<strong>Cloud copy: one database per study, built 5 Dec 2026</strong> (<code>803c233</code>). <code>uw-s1</code> … <code>uw-s6</code> (EU) hold the real and pilot sessions of their study (P1 → S1, P2 → S2). <code>uw-sessions</code> keeps the list of all sessions, the leaderboards and the <code>TEST-</code> sessions; test sessions are deleted from the cloud after 30 days. The session files on the PCs keep everything.
+</li><li>
+<strong>Still to do:</strong> Prof. Fatahi's reply and the two meetings; Sasan sends the permission e-mail to the authors of the GEQ team questionnaire; the two-person S6 play-test (moved to the lab check P0: the work laptop blocks .exe files); after the approval: lab install and P0 dry runs (including the two lab PCs reaching each other for S6), the pilots (P2 gives the S2 leaderboard set and goal times, the S6 pilot the S6 goal times), pre-registration on OSF, the study build.
+</li><li>
+<strong>EEG</strong> is an optional add-on in every session, with the lab's Emotiv headset. The game sends event markers to EmotivPRO (built and tested) and runs a resting measurement of about 2.5 minutes at the start of EEG sessions. Whether EEG is offered in S6 is still to confirm.
+</li></ul>
+<h2 id="who-is-who">Who is who</h2>
+<table><thead><tr><th>Who</th><th>Role</th></tr></thead><tbody>
+<tr><td>Sasan Hejrani</td><td>PhD candidate. Builds the game, lead experimenter</td></tr>
+<tr><td>Prof. Dr. Omid Fatahi Valilai</td><td>Supervisor and principal investigator</td></tr>
+<tr><td>A research associate of Prof. Fatahi's group</td><td>Co-experimenter (lab helper)</td></tr>
+<tr><td>Claude (Anthropic)</td><td>AI assistant for code and drafts; works with test data only</td></tr>
+</tbody></table>
+<p>Contact: see the project's main page.</p>
+<h2 id="pages">Pages</h2>
+<ul><li>
+<a href="Play-the-game.html">Play the game</a>: start the test build (also S6 with two PCs), setup screen, controls, what is special in S3–S6, what happens in a session
+</li><li>
+<a href="Studies-and-rounds.html">Studies and rounds</a>: every round of S1–S6, comfort question, questionnaires
+</li><li>
+<a href="Testing-checklist.html">Testing checklist</a>: what to look at, how to report a problem, how to send session files, the automatic checks
+</li><li>
+<a href="Lab-procedure.html">Lab procedure</a>: short version of the lab protocol, with S3/S4 notes and S6 in the lab
+</li><li>
+<a href="Glossary.html">Glossary</a>: codes, condition IDs, terms
+</li></ul>
+<h2 id="about-these-pages">About these pages</h2>
+<ul><li>
+Generated from the team's wiki (one Markdown page each) by the project's publish script; the team's version also holds access details and internal addresses.
+</li><li>
+Rules for every page: plain English; no personal data; no secrets; participant codes only.
+</li></ul>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play the game - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Play-the-game.html" aria-current=page>Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="play-the-game">Play the game</h1>
+<p>How to play the <strong>test build</strong> on your own PC. The test build has no PIN and takes test codes (<code>TEST-...</code>). The lab PCs use the locked study build: see <a href="Lab-procedure.html">Lab procedure</a>. A test build from 2 Dec 2026 or later has all six studies; S6 needs two players (two PCs, or two windows on one PC for a quick look).</p>
+<h2 id="1-get-and-start-the-test-build">1. Get and start the test build</h2>
+<p><strong>From a zip</strong> (colleagues):</p>
+<ol><li>
+Ask Sasan for the link to the test build zip (Windows only, about 1.3 GB). Since 5 Dec 2026 it is <code>UW test build S1-S6 (803c233).zip</code>, with all six studies. The older M1 zip of 1 Dec 2026 has S1 and S2 only.
+</li><li>
+Unzip it into a normal local folder, for example <code>C:\UW-test</code>. Avoid OneDrive or Google Drive folders: the game writes its files next to itself.
+</li><li>
+Start <code>Windows\UEWarehouse.exe</code>. For S6, start with one of the two start files next to it instead (section 5).
+</li><li>
+The <strong>Experimenter setup</strong> screen opens. (In the study build you would first see "Please wait for the experimenter".)
+</li></ol>
+<p><strong>With <code>play.ps1</code></strong> (a PC with the Git clone in <code>C:\UW</code>, pulled, and Google Drive for desktop signed in to Sasan's UW Google account): the newest test build is kept as a folder in Sasan's private Drive, <code>My Drive\UW builds (private)\Test build (latest)</code>. Every test build goes there by itself when it is packaged. <code>Tools\play.ps1</code> copies it to <code>C:\UW\Saved\Builds\Phase0\Windows</code> whenever Drive's copy is newer (or the game is missing), then starts the game with the setup filled in:</p>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File C:\UW\Tools\play.ps1 -Study S3 -Code TEST-AB-01 -Number 1</code></pre>
+<table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>-Study</code>, <code>-Code</code>, <code>-Number</code></td><td>Study, test code (only <code>TEST-</code> codes) and participant number (default 1)</td></tr>
+<tr><td><code>-StartAt</code></td><td>A round number or condition ID: plays only that round, for example <code>-StartAt S4-LS</code></td></tr>
+<tr><td><code>-AsHost</code></td><td>S6: this PC hosts the session (Player 1). Prints this PC's addresses</td></tr>
+<tr><td><code>-Join &lt;address&gt;</code></td><td>S6: this PC joins the host at that address (Player 2). <code>127.0.0.1</code> for a second window on the same PC</td></tr>
+<tr><td><code>-Refresh</code></td><td>Copies the test build from Drive again, even if it is not newer</td></tr>
+<tr><td><code>-Build &lt;folder&gt;</code></td><td>Another build folder (default <code>C:\UW\Saved\Builds\Phase0\Windows</code>)</td></tr>
+</tbody></table>
+<p>The setup opens with study, code, number, "Start at" and a test consent filled in (signed; no contact list, no EEG; open data yes; took part before yes); click <strong>Start session</strong>. The options work only with <code>TEST-</code> codes and only in the test build.</p>
+<p>So far the game has been tested only on Sasan's PC (Windows 11, gaming laptop). Minimum hardware: unconfirmed. Close other heavy programs. It should run smoothly at 60 frames per second; if it stutters, note it in your report.</p>
+<h2 id="2-the-setup-screen">2. The setup screen</h2>
+<table><thead><tr><th>Field</th><th>What to enter</th></tr></thead><tbody>
+<tr><td><strong>Study ID</strong></td><td><code>S1</code> to <code>S6</code>, <code>P1</code> or <code>P2</code></td></tr>
+<tr><td><strong>Participant code</strong></td><td><code>TEST-</code> plus your initials and a number, for example <code>TEST-AB-01</code>. Letters, digits and hyphens only (at most 24 after <code>TEST-</code>). Never a name. In S6 each player has their own code</td></tr>
+<tr><td><strong>Participant number</strong></td><td>1 or higher. It picks the order of the rounds (S1, S3 and S4 have 4 orders; S2, S5 and S6 have 6; number 5 in S1 = order 1 again). <strong>S5:</strong> the person's S2 number, so the order is the same as in S2. <strong>S6:</strong> the team number; the host PC's number sets the order for both (in the lab both PCs get the same team number)</td></tr>
+<tr><td><strong>Consent form signed</strong></td><td>Yes (a session cannot start without it)</td></tr>
+<tr><td><strong>Contact list, EEG, Open data</strong></td><td>Yes or No each; any answer is fine for a test. Open data is not asked in the pilots</td></tr>
+<tr><td><strong>Took part before</strong></td><td>S2 only. Yes skips the background questions</td></tr>
+<tr><td><strong>S6: the two players know each other</strong></td><td>S6 only: Yes or No, on both PCs. The session does not start without it</td></tr>
+<tr><td><strong>Start at</strong></td><td>Leave empty for a whole session. A round number or condition ID (<code>3</code>, <code>S2-V2</code>, <code>S3-LM</code>) plays only that round in the test build (no questions; the game closes after it). With a <strong>reason</strong> in the box next to it ("game restarted"), it is the experimenter's override after a crash: the session continues from that round as usual</td></tr>
+<tr><td><strong>Mouse speed (%)</strong></td><td>Leave 60. Allowed 20–200. Lower it if turning makes you dizzy</td></tr>
+<tr><td><strong>View (degrees)</strong></td><td>Leave 100. Allowed 70–120</td></tr>
+<tr><td><strong>Text size (%)</strong></td><td>Leave 100. 100–150 for anyone who reads small text badly; also in the pause menu</td></tr>
+</tbody></table>
+<p>Then click <strong>Start session</strong>. <strong>Quit game</strong> closes the game; <strong>Credits</strong> shows who made what is in the game. A red line above the buttons explains what is wrong if the session does not start. A red line also warns when the drive has less than 5 GB free.</p>
+<p>Use a new code or a new number for each test, so the sessions are easy to tell apart.</p>
+<h2 id="3-controls">3. Controls</h2>
+<table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>
+<tr><td>Look around</td><td>Mouse (turning is smoothed and limited, to reduce motion sickness). During a round the game keeps the mouse inside its window</td></tr>
+<tr><td>Walk</td><td>W A S D or the arrow keys (walking speed is fixed, the same for everyone)</td></tr>
+<tr><td>Pick at the pallet under the crosshair</td><td>Left click, E or Enter. The crosshair shows the address; the cartons come off the pallet</td></tr>
+<tr><td>Scan a box (S4, rounds with the scan check)</td><td>Right mouse button or Q, then left click to take it</td></tr>
+<tr><td>Scroll the paper list</td><td>Mouse wheel (paper rounds only)</td></tr>
+<tr><td>Pause</td><td>Esc or P (during a round). In S6 it pauses only you</td></tr>
+<tr><td>Answer questions</td><td>Mouse clicks; Back and Continue buttons</td></tr>
+</tbody></table>
+<ul><li>
+<strong>Where to pick:</strong> only the floor level. The upper levels hold full reserve pallets; a click there shows "Reserve pallet: not for picking" for a moment (not an error). The product label, the address and (in shelf-light rounds) the light hang on a board under the beam above each place.
+</li><li>
+<strong>Reach:</strong> a click at a pickable pallet more than 6 m away shows "Too far away: walk closer to pick" (not an error). Walk closer.
+</li><li>
+<strong>Deliver:</strong> when every line is picked, walk back into the blue <strong>DISPATCH</strong> strip in front of the loading dock, where you started. The round ends there: your cartons appear on the outbound pallet and the screen says "Delivered - round complete"; <strong>Next</strong> after a few seconds.
+</li><li>
+<strong>Pause menu:</strong> Resume, <strong>Stop the study</strong> (asks once more), and comfort settings: mouse speed, view and text size. Every change is logged.
+</li><li>
+A click that hits no pallet shows "No box here: aim at the box itself".
+</li></ul>
+<h2 id="4-what-is-special-in-s3-s4-and-s5">4. What is special in S3, S4 and S5</h2>
+<p><strong>S3: light and music.</strong> Each round has bright or dim light, and music or no music; the card before the round says which.</p>
+<ul><li>
+Dim: all hall lights at about 30 % of bright, with the same fixed exposure, so the picture really is darker. Addresses and boards should still be readable at 100 % text size.
+</li><li>
+No music: no hall sound at all, only your footsteps and the device sounds. Music: the same plus one calm instrumental track ("November Snow", CC0), filtered so that it sounds as if it came from the hall's loudspeakers.
+</li><li>
+After each round two mood questions (1–9).
+</li></ul>
+<p><strong>S4: the scan check.</strong> Some rounds have it; the card says so.</p>
+<ul><li>
+Aim at the box, press the <strong>right mouse button</strong> (or <strong>Q</strong>) to scan it: a beep for the right box. Then <strong>left click</strong> to take it.
+</li><li>
+A wrong box: a buzz and "Wrong product". It is a caught error, not a wrong pick; a wrong box cannot be taken.
+</li><li>
+A left click without a scan: "Scan first: right mouse button (or Q)"; nothing is taken (not an error).
+</li><li>
+In rounds without the scan check the scan key does nothing; one click takes the box, as in S1.
+</li><li>
+Some rounds use look-alike labels: the two boxes of neighbouring places share one colour band and logo; only the printed name differs. The cards do not say which rounds (participants are not told).
+</li></ul>
+<p><strong>S5</strong> is S2 again: Version A, then B, C and D in the person's S2 order, then the bonus round. Enter the S2 number.</p>
+<h2 id="the-people-in-the-hall">The people in the hall</h2>
+<p>Six workers wear the same hi-vis vest and a badge with their first name and job:</p>
+<table><thead><tr><th>Name</th><th>Job</th><th>Where and what</th></tr></thead><tbody>
+<tr><td>Daniel</td><td>Receiving</td><td>Unloads a trailer at the receiving dock by hand and hands Jonas the delivery note</td></tr>
+<tr><td>Jonas</td><td>Receiving</td><td>At the check-in desk: types, checks a pallet, scans, brings the note to Peter</td></tr>
+<tr><td>Peter</td><td>Dock supervisor</td><td>At the planning board by the dock office</td></tr>
+<tr><td>Lena</td><td>Packing</td><td>At the pack bench near the far end of the blue strip: packs and puts parcels into the roll cage</td></tr>
+<tr><td>Maria</td><td>Loading</td><td>Brings wrapped pallets on a hand pallet truck into a trailer at the outbound dock</td></tr>
+<tr><td>Elham</td><td>Dispatch</td><td>At the order pallet by the blue strip, with a handheld scanner; steps to the pallet when you deliver</td></tr>
+</tbody></table>
+<p>They follow a timetable that starts with each round, so everyone sees the same thing at the same moment. They stay behind the yellow guardrails, never look at or walk to the shelves you pick from, and never react to your choices. Only Elham reacts, and only to a delivery.</p>
+<h2 id="5-s6-two-players-two-pcs">5. S6: two players, two PCs</h2>
+<p><strong>Start.</strong> Two Windows PCs on the same network. Home Wi-Fi or a phone hotspot is fine; a university network may block the game's port. The first time, Windows may ask about the firewall: allow the game on <strong>private networks</strong> (UDP port 7777).</p>
+<ol><li>
+<strong>Host PC</strong> (Player 1): <code>play.ps1 -Study S6 -Code TEST-AB-01 -Number 1 -AsHost</code>, or the start file <code>UW team host.cmd</code> next to <code>UEWarehouse.exe</code>. It shows this PC's addresses; use the one starting with 192.168. or 10. Click <strong>Start session</strong> here first.
+</li><li>
+<strong>Joining PC</strong> (Player 2): <code>play.ps1 -Study S6 -Code TEST-CD-01 -Number 1 -Join 192.168.x.y</code>, or the start file <code>UW team join.cmd</code> (it asks once for the host's address and remembers it). Click <strong>Start session</strong> after the host. "Start the session on the host PC first" or "still connecting to the host PC": wait a few seconds and click again.
+</li><li>
+Tick "S6: the two players know each other" on both PCs.
+</li></ol>
+<p>A game started without host or join does not start S6: the setup says that it is a team study. <strong>One PC, two windows</strong> (a quick look only): the same two commands on one PC, the second with <code>-Join 127.0.0.1</code> and another code. Switch with Alt+Tab; you can check joining, the second figure, the scanner and the texts.</p>
+<p><strong>The other player.</strong> The same figure on both PCs, in a dark polo shirt and cap (so it never looks like one of the hall workers), with a "Player 1" tag in <strong>blue</strong> (host) or a "Player 2" tag in <strong>orange</strong> above it, never the code. You don't see your own tag. You cannot walk through each other. You may talk at any time.</p>
+<p><strong>The shared scanner.</strong> One shared list of 40 lines per round; there is no paper list in S6.</p>
+<ul><li>
+The header says "SHARED LIST · n OPEN · YOU a · TEAM b". Below it the next five open lines along the route (address, quantity, product), the first one large.
+</li><li>
+Either player may take any open line; the first click wins.
+</li><li>
+A line the other player just took is greyed for a moment in their colour ("taken by Player 2").
+</li><li>
+A click on a line the other player already took: "Player N already took this line". Not a mistake.
+</li></ul>
+<p><strong>Round start and end.</strong> A round starts when both have pressed <strong>Start round</strong>. It ends when every line is picked and each player has brought their own cartons to DISPATCH (a player without picks is done at once). The delivery scene shows the team's pallet. The next round starts when both have finished their questions; the faster player waits at the next card.</p>
+<p><strong>Team score and own score.</strong> Points follow the S2 rule: 10 per line plus a speed bonus of up to 10.</p>
+<table><thead><tr><th>Round</th><th>On screen</th></tr></thead><tbody>
+<tr><td>Shared list</td><td>No score (it is logged, not shown)</td></tr>
+<tr><td>Team score</td><td>"Team score" and your points and the other player's, on the HUD and the result screen. Before the round the two agree on a team goal (Relaxed, Steady or Fast; provisional times 3:20, 2:40, 2:05 until an S6 pilot); Player 1 enters it for odd team numbers, Player 2 for even ones, and the other PC's card says who</td></tr>
+<tr><td>Own score</td><td>Your score, the other player's, and "1st / 2nd / level"</td></tr>
+</tbody></table>
+<p><strong>Pause and stop.</strong> P or Esc pauses only you: the other player goes on and the team's clock runs ("Paused for you. Player N goes on: the clock runs."). If one player stops the study or closes the game, the session ends on both PCs: the host PC shows "The other player has left"; the joining PC ends its session within about 15 seconds.</p>
+<h2 id="6-what-happens-in-a-session">6. What happens in a session</h2>
+<ol><li>
+<strong>EEG sessions only:</strong> a short resting measurement first (1 minute looking at a cross, 1 minute with the eyes closed, a soft tone at the end).
+</li><li>
+<strong>Welcome</strong> screen with your code.
+</li><li>
+<strong>Questions at the start:</strong> S1, S3, S4 and S6 background (4 items); S2 player types (HEXAD, 24 items) and, for new people only, background; S5 none.
+</li><li>
+<strong>Tutorial:</strong> five cards (moving, reading an address, picking, your order, delivering). Back and Next.
+</li><li>
+<strong>Practice:</strong> S1 has two practice rounds of 5 lines (scanner, then paper list); S3 two (bright, no music); S4 two (without, then with the scan check); S2 and S5 one (5 lines, Version A); S6 one, played together on a shared list without a score. After each practice round: the <strong>comfort question</strong> (0–20).
+</li><li>
+<strong>NASA-TLX page:</strong> what the six workload scales mean (once per session).
+</li><li>
+<strong>Measured rounds:</strong> four in S1–S5 (in S2 and S5: Version A, then three versions), three in S6. Each: a card that says what is new in this round → the round (30 lines; S6: 40 shared lines) → the delivery scene → a result screen → comfort question → short questionnaire → (not after the last round) <strong>Continue</strong> or a <strong>1-minute break</strong> with a countdown and "End break".
+</li><li>
+<strong>S2 and S5 only: bonus round offer.</strong> Play one more order in a version you choose, or finish.
+</li><li>
+<strong>Final questions</strong> (S1, S3, S4: comments; S2: ranking of the versions, PXI, comments; S5: ranking, comments; S6: ranking of the three kinds of rounds, comments; pilots: one extra pilot question).
+</li><li>
+<strong>Thank you.</strong> In the test build, "Back to setup (experimenter)" returns to the setup screen, and <strong>Credits</strong> shows the credits.
+</li></ol>
+<p>A whole session takes about 40–55 minutes (S1), 45–65 minutes (S2), 45–55 minutes (S3, S4), 35–50 minutes (S5) or 30–40 minutes plus waiting for the other player (S6), plus any breaks. A round usually takes 2.5–4 minutes. What each round shows: <a href="Studies-and-rounds.html">Studies and rounds</a>.</p>
+<h2 id="7-where-your-data-goes">7. Where your data goes</h2>
+<ul><li>
+Your session file is written to <code>Windows\UEWarehouse\Saved\UWSessions\</code> inside the unzipped folder (with <code>play.ps1</code>: <code>C:\UW\Saved\Builds\Phase0\Windows\UEWarehouse\Saved\UWSessions\</code>), one line per event, while you play.
+</li><li>
+Test builds for testers never carry the lab file with the cloud write key, so your sessions stay on your PC. The file on your PC is the master.
+</li><li>
+<strong>S6:</strong> each PC writes its own file. The two files are linked by a random team ID (<code>T-…</code>), never by a code.
+</li><li>
+The Drive copy of the test build never includes the game's <code>Saved</code> folder: session files, logs and lab settings stay on the PC that played.
+</li><li>
+S2 and S5 scores of test codes go to a separate <strong>test</strong> leaderboard, never to the study's leaderboard.
+</li><li>
+How to send your files: <a href="Testing-checklist.html">Testing checklist</a>.
+</li></ul>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+</body>
+</html>
