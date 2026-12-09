@@ -55,7 +55,7 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 </li></ol>
 <h2 id="install-once-per-study-build-on-both-lab-pcs">Install (once per study build, on both lab PCs)</h2>
 <ol><li>
-Copy the <strong>study build</strong> to a local folder outside any synced folder. There is no development freeze (D51, 1 Dec 2026): the study build is packaged from committed code right before data collection. Study builds have no Unreal console and no debug keys, and they lock the setup. They never go to Google Drive.
+Copy the <strong>study build</strong> to a local folder outside any synced folder. There is no development freeze (D51, 1 Dec 2026): the study build is packaged from committed code right before data collection. Study builds have no developer console and no debug keys, and they lock the setup. They never go to Google Drive.
 </li><li>
 Set up the <strong>lab file</strong> <code>Saved/UWLab/lab_settings.txt</code> in the build's folder. It holds the cloud write key and the experimenter PIN of that PC, and <code>EegMarkers=1</code> on a PC used for EEG sessions. Sasan sets it up; the values are never in the repository, a document or on paper.
 </li><li>
@@ -184,7 +184,7 @@ Close the game on both PCs: Ctrl+Shift+E + PIN, then <strong>Quit game</strong>.
 </li><li>
 Copy the day's session files from both PCs to the encrypted backup; check them with <code>session_check.py</code>.
 </li><li>
-<strong>After an S6 day: the two-file check.</strong> Check the two files of each team together with <code>team_check.py</code> (skill <code>uw-unreal-editing</code>, folder <code>scripts</code>): <code>python -I team_check.py &lt;host file&gt; &lt;joining file&gt;</code>. It checks that both files belong to the same team (the same random team ID, slots 1 and 2, the same plan), no line was picked twice, every pick arrived on the other PC, the scores agree, and the joining file has its clock offset to the host PC. Lab log: the team number and "check passed" or what failed; no names. (On which PC it runs and which folder it gets: to confirm, timed in P0.)
+<strong>After an S6 day: the two-file check.</strong> Check the two files of each team together with <code>team_check.py</code> (skill the project's editing skill, folder <code>scripts</code>): <code>python -I team_check.py &lt;host file&gt; &lt;joining file&gt;</code>. It checks that both files belong to the same team (the same random team ID, slots 1 and 2, the same plan), no line was picked twice, every pick arrived on the other PC, the scores agree, and the joining file has its clock offset to the host PC. Lab log: the team number and "check passed" or what failed; no names. (On which PC it runs and which folder it gets: to confirm, timed in P0.)
 </li><li>
 <strong>Cloud check:</strong> <code>python Tools/cloud_backfill.py --dry-run</code> lists any session not fully in the cloud. Run it again without <code>--dry-run</code> (plus <code>--boards</code> on P2 days), then <code>--dry-run</code> once more: everything must be complete.
 </li><li>

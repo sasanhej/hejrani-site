@@ -9,8 +9,10 @@
 /erwin-art/*      https://erwin-art.hejrani.com/:splat   301
 /erwin-cubism     https://erwin-cubism.hejrani.com/       301
 /erwin-cubism/*   https://erwin-cubism.hejrani.com/:splat 301
-/unrealwarehouse    https://unrealwarehouse.hejrani.com/       301
-/unrealwarehouse/*  https://unrealwarehouse.hejrani.com/:splat 301
+/pickology          https://pickology.hejrani.com/             301
+/pickology/*        https://pickology.hejrani.com/:splat       301
+/unrealwarehouse    https://pickology.hejrani.com/             301
+/unrealwarehouse/*  https://pickology.hejrani.com/:splat       301
 
 # Old root about page now lives on the fractal subdomain
 /about             https://fractal.hejrani.com/about          301
