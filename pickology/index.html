@@ -136,6 +136,16 @@ h2{
 
 .dl{display:inline-flex; align-items:center; gap:.5rem; font-family:var(--mono); font-size:.85rem; margin-top:1.1rem}
 
+.video{position:relative; aspect-ratio:16/9; max-width:960px; background:var(--ink); border:1px solid var(--rule)}
+.video button{all:unset; cursor:pointer; display:block; position:absolute; inset:0}
+.video img{display:block; width:100%; height:100%; object-fit:cover}
+.video .play{position:absolute; left:78%; top:50%; width:88px; height:88px; margin:-44px 0 0 -44px; border-radius:50%; background:rgba(200,144,26,.94); box-shadow:0 6px 24px rgba(0,0,0,.35); transition:transform .15s}
+.video .play::after{content:""; position:absolute; left:35px; top:26px; border-style:solid; border-width:18px 0 18px 30px; border-color:transparent transparent transparent var(--ink)}
+.video button:hover .play, .video button:focus-visible .play{transform:scale(1.08)}
+.video button:focus-visible{outline:3px solid var(--signal); outline-offset:3px}
+.video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.video-note{color:var(--steel); font-size:.95rem; max-width:960px; margin-top:.9rem; line-height:1.55}
+@media (max-width:600px){ .video .play{left:50%; width:64px; height:64px; margin:-32px 0 0 -32px} .video .play::after{left:25px; top:18px; border-width:14px 0 14px 22px} }
 .gallery{display:grid; gap:1.6rem 1.4rem; grid-template-columns:1fr}
 @media (min-width:700px){ .gallery{grid-template-columns:repeat(2,1fr)} }
 @media (min-width:1000px){ .gallery{grid-template-columns:repeat(3,1fr)} }
@@ -179,7 +189,7 @@ footer{
   <p class="thesis rise d2">A picking floor we can <b>rebuild every morning.</b></p>
   <p class="sub rise d3">Pickology is a full-scale warehouse floor rebuilt inside a game engine, so we can hand the same order-picking task to different picking aids, game designs and working conditions, and measure what each one changes, before any of them touch a real shift.</p>
   <p class="sub rise d3" style="margin-top:.8rem"><a href="wiki/" style="border-bottom:1px solid var(--rule)">Project wiki</a>: how the game is played, the six studies, the lab procedure and a glossary.</p>
-  <p class="sub rise d3" style="margin-top:.4rem"><a href="https://youtu.be/lzfHOL8U1ng" target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">Demo video</a> (11 min): the game plays a narrated tour of every study by itself.</p>
+  <p class="sub rise d3" style="margin-top:.4rem"><a href="#demo" style="border-bottom:1px solid var(--rule)">Demo video</a> (11 min): the game plays a narrated tour of every study by itself.</p>
 
   <div class="floor">
     <svg viewBox="0 0 1000 380" role="img" aria-label="Top-down diagram of a warehouse floor plan with a picker's route drawn between the entrance, three racks, and the pack station">
@@ -256,6 +266,17 @@ footer{
   </div>
 </section>
 
+<section id="demo">
+  <h2>Demo video</h2>
+  <div class="video" data-yt="lzfHOL8U1ng">
+    <button type="button" aria-label="Play the demo video (loads the YouTube player)">
+      <img src="assets/demo-poster.jpg" alt="Pickology demo video" width="1280" height="720" loading="lazy">
+      <span class="play" aria-hidden="true"></span>
+    </button>
+  </div>
+  <p class="video-note">11 minutes, narrated, with subtitles. The game plays the tour by itself: a flight through the hall, the experimenter setup, a practice round with a delivery, then one short round of every condition of S1 to S4, followed by S6, the data and how to find the wiki. Pressing play loads the player from YouTube (youtube-nocookie.com); until then this page sends nothing to YouTube. <a href="https://youtu.be/lzfHOL8U1ng" target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">Watch on YouTube</a></p>
+</section>
+
 <section>
   <h2>Inside the game</h2>
   <div class="gallery">
@@ -272,7 +293,6 @@ footer{
     <figure><img src="assets/shots/work-note-handover.jpg" alt="A scene at the dock" loading="lazy" width="960" height="540"><figcaption><b>A scene at the dock</b>A delivery note changes hands at the receiving dock while the picker works.</figcaption></figure>
     <figure><img src="assets/shots/session-comfort.jpg" alt="Comfort first" loading="lazy" width="960" height="540"><figcaption><b>Comfort first</b>After every round the picker rates their comfort from 0 to 20; a high rating offers a break or a stop at once.</figcaption></figure>
   </div>
-  <p class="dl"><a href="https://youtu.be/lzfHOL8U1ng" target="_blank" rel="noopener">▶ Watch the demo video (11 min, narrated, with subtitles)</a></p>
   <p class="dl"><a href="wiki/Picture-tour.html">→ The full picture tour: the hall, the people, one session step by step, each study</a></p>
 </section>
 
@@ -377,5 +397,6 @@ footer{
 </footer>
 
 </div>
+<script>/* Demo video: the YouTube player loads only when the visitor presses play. */document.querySelectorAll(".video[data-yt]").forEach(function(v){v.querySelector("button").addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+v.getAttribute("data-yt")+"?autoplay=1&rel=0";f.title="Pickology demo video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";v.replaceChildren(f);});});</script>
 </body>
 </html>
