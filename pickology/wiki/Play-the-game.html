@@ -201,6 +201,49 @@ S2 and S5 scores of test codes go to a separate <strong>test</strong> leaderboar
 </li><li>
 How to send your files: <a href="Testing-checklist.html">Testing checklist</a>.
 </li></ul>
+<h2 id="8-presenter-tools-talks-and-demos">8. Presenter tools (talks and demos)</h2>
+<p>For showing the game in a talk or to visitors: a short tour through every condition, an <strong>autopilot</strong> that walks and picks by itself, and a few keys to move on quickly. <strong>Never in front of participants:</strong> study builds do not have the presenter tools at all, and every presenter session is marked in its file and is never data (no leaderboard entry, no ghost run, no cloud copy).</p>
+<p><strong>Switch them on</strong> (once per PC, test build only), either way:</p>
+<ul><li>
+With <code>play.ps1</code>: the line below writes <code>PresenterTools=1</code> into the test build's lab file and opens the setup ready for the tour.
+</li></ul>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File C:\UW\Tools\play.ps1 -Presenter</code></pre>
+<ul><li>
+By hand (a test build from a zip): add the line <code>PresenterTools=1</code> to <code>Windows\UEWarehouse\Saved\UWLab\lab_settings.txt</code> (create the file if it is missing), then start the game.
+</li></ul>
+<p><strong>Start the tour.</strong> The setup now has a <strong>Start demo (presenter)</strong> button. With <code>play.ps1 -Presenter</code> the fields are ready: just click it. By hand, type <code>DEMO</code> into Study ID (the box shows <code>slice</code> at first) and click it; code and number can stay empty:</p>
+<table><thead><tr><th>Field</th><th>What to use</th></tr></thead><tbody>
+<tr><td>Study ID</td><td><code>DEMO</code>: the DEMO tour, a practice round and then 16 short rounds, one per condition of S1 to S4 (the same tour as the demo video). An empty box also means DEMO</td></tr>
+<tr><td>Participant code</td><td>Empty becomes <code>TEST-DEMO-01</code>. Any other <code>TEST-</code> code works too; real participant codes are refused</td></tr>
+<tr><td>Participant number</td><td>Empty becomes <code>1</code></td></tr>
+</tbody></table>
+<p>Any study (S1 to S6) can be presented the same way: type its ID instead of DEMO. If the PC has an experimenter PIN, the button asks for it before the tour starts.</p>
+<p><img src="images/presenter-setup.jpg" alt="The setup in presenter mode: the Start demo (presenter) button next to Start session" loading="lazy"> <em>The setup as a presenter finds it: <strong>Start demo (presenter)</strong> sits under <strong>Start session</strong>. Here Study ID still shows <code>slice</code>: type <code>DEMO</code> there, leave code and number empty, and click Start demo.</em></p>
+<p><strong>The presenter keys.</strong> None of them is a participant key, and they work only in presenter sessions. <strong>F1</strong> (or <strong>K</strong>) shows this list in the game:</p>
+<table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Left Shift (hold)</td><td>Run at double speed; with the autopilot on: turbo</td></tr>
+<tr><td>G or PageUp</td><td>Autopilot on or off. It walks to each pallet, takes the right box and delivers at the end. Walking yourself (W A S D or the arrows) takes over at once</td></tr>
+<tr><td>F</td><td>Finish the round: the autopilot picks the rest in turbo and delivers</td></tr>
+<tr><td>End</td><td>End the round now (it shows "Round ended by the presenter")</td></tr>
+<tr><td>N or PageDown</td><td>The main button of the screen on show (Next, Start round, Continue). In questionnaires: a fixed neutral answer, then on</td></tr>
+<tr><td>Shift+N</td><td>Skip the rest of the questionnaire block</td></tr>
+<tr><td>T</td><td>Hold the round clock, and T again to let it run (single player only)</td></tr>
+<tr><td>H</td><td>Hide or show the HUD (for clean screenshots)</td></tr>
+<tr><td>F1 or K</td><td>Show or hide this list</td></tr>
+</tbody></table>
+<p><img src="images/presenter-keys.jpg" alt="The presenter key list (F1) over the hall during the practice round" loading="lazy"> <em>F1 shows the presenter keys over the game; F1 again hides them. The round goes on underneath.</em></p>
+<p><img src="images/presenter-autopilot.jpg" alt="The autopilot at work in the practice round, with the presenter chip at the top" loading="lazy"> <em>The autopilot at work. The chip at the top says that this is a presenter session and what the autopilot is doing; otherwise the audience sees the normal round.</em></p>
+<ul><li>
+<strong>A presentation clicker works:</strong> its forward button sends PageDown (= N, the next screen) and its back button PageUp (= G, the autopilot on or off).
+</li><li>
+<strong>A quick talk:</strong> N through the screens, G in the first round and let it run, then End (or F) in each later round after a short look.
+</li><li>
+<strong>S6 (two PCs):</strong> both PCs start presenter sessions; End works on the host PC and ends the round for both. T works in single-player sessions only.
+</li><li>
+The experimenter keys keep working as in any session: <strong>Ctrl+Shift+E</strong> (setup and quit; in the study build with the PIN), <strong>Ctrl+Shift+M</strong> (a marker for a moment that may disturb the EEG) and <strong>Ctrl+Shift+X</strong> (mark the session as excluded). Letter keys do nothing while a text box has the focus or Ctrl or Alt is held.
+</li><li>
+The session file says it all: <code>session_start.presenter_tools</code> = true, one <code>presenter</code> event per key action, and <code>presenter_end</code> as the end reason of rounds ended with End. The analysis drops these sessions.
+</li></ul>
 </main>
 <footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
 </body>

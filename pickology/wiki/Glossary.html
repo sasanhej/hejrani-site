@@ -168,7 +168,7 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 </tbody></table>
 <h2 id="data-and-technology">Data and technology</h2>
 <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Presenter tools</td><td>For showing the game in talks and demos, switched on per PC in its lab settings: a short DEMO tour, an autopilot, an overview camera and a few keys. Never used in front of participants; such sessions are marked and are never data</td></tr>
+<tr><td>Presenter tools</td><td>For showing the game in talks and demos, switched on per PC in its lab settings: a short DEMO tour (code <code>TEST-DEMO-01</code>), an autopilot and a few keys; see <a href="Play-the-game.html#8-presenter-tools-talks-and-demos">Play the game, section 8</a>. Never used in front of participants; such sessions are marked and are never data</td></tr>
 <tr><td>Session file</td><td>One JSON Lines file per session (<code>Saved/UWSessions/…jsonl</code>), one event per line. The master copy. S6: one per PC</td></tr>
 <tr><td>Data dictionary</td><td><code>Data/DATA_DICTIONARY.md</code>: every event and field</td></tr>
 <tr><td>Cloud copy</td><td>A live copy of every session line in Cloudflare D1 databases (EU), sent through a small web service (Worker <code>uw-ingest</code>). One database per study since 5 Dec 2026 (D57): <code>uw-s1</code> … <code>uw-s6</code> hold the real and pilot sessions of their study (P1 → S1, P2 → S2); <code>uw-sessions</code> keeps the session list, the leaderboards and the <code>TEST-</code> sessions (deleted from the cloud after 30 days)</td></tr>
