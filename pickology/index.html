@@ -142,11 +142,11 @@ h2{
 .cta a.main{background:var(--ink); color:var(--concrete)}
 .cta a.main:hover, .cta a.main:focus-visible{background:var(--signal); border-color:var(--signal); color:var(--ink)}
 .cta-note{color:var(--muted); font-size:.85rem; margin:.7rem 0 0; max-width:60ch}
-.wiki{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule)}
-.wiki a{display:block; padding:1.15rem 1.2rem 1.25rem; background:var(--concrete); transition:background .15s}
-.wiki a:hover, .wiki a:focus-visible{background:#F2F3F2}
+.wiki{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:.75rem}
+.wiki a{display:block; padding:1.15rem 1.2rem 1.25rem; border:1px solid var(--rule); background:var(--concrete); transition:background .15s, border-color .15s}
+.wiki a:hover, .wiki a:focus-visible{background:#F2F3F2; border-color:var(--signal)}
 .wiki b{display:block; font-family:var(--display); font-size:1.05rem; color:var(--ink); margin-bottom:.35rem}
-.wiki b::after{content:" 92"; color:var(--signal)}
+.wiki b::after{content:" →"; color:var(--signal)}
 .wiki span{display:block; color:var(--steel); font-size:.9rem; line-height:1.5}
 .video{position:relative; aspect-ratio:16/9; max-width:960px; background:var(--ink); border:1px solid var(--rule)}
 .video button{all:unset; cursor:pointer; display:block; position:absolute; inset:0}
