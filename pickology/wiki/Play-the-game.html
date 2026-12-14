@@ -131,7 +131,7 @@ Some rounds use look-alike labels: the two boxes of neighbouring places share on
 <tr><td>Jonas</td><td>Receiving</td><td>At the check-in desk: types, checks a pallet, scans, brings the note to Peter</td></tr>
 <tr><td>Peter</td><td>Dock supervisor</td><td>At the planning board by the dock office</td></tr>
 <tr><td>Lena</td><td>Packing</td><td>At the pack bench near the far end of the blue strip: packs and puts parcels into the roll cage</td></tr>
-<tr><td>Maria</td><td>Loading</td><td>Brings wrapped pallets on a hand pallet truck into a trailer at the outbound dock</td></tr>
+<tr><td>Maria</td><td>Loading</td><td>Brings wrapped pallets on a hand pallet truck into a trailer at the outbound dock, and others back out</td></tr>
 <tr><td>Elham</td><td>Dispatch</td><td>At the order pallet by the blue strip, with a handheld scanner; steps to the pallet when you deliver</td></tr>
 </tbody></table>
 <p>They follow a timetable that starts with each round, so everyone sees the same thing at the same moment. They stay behind the yellow guardrails, never look at or walk to the shelves you pick from, and never react to your choices. Only Elham reacts, and only to a delivery.</p>
@@ -240,7 +240,7 @@ By hand (a test build from a zip): add the line <code>PresenterTools=1</code> to
 </li><li>
 <strong>S6 (two PCs):</strong> both PCs start presenter sessions; End works on the host PC and ends the round for both. T works in single-player sessions only.
 </li><li>
-The experimenter keys keep working as in any session: <strong>Ctrl+Shift+E</strong> (setup and quit; in the study build with the PIN), <strong>Ctrl+Shift+M</strong> (a marker for a moment that may disturb the EEG) and <strong>Ctrl+Shift+X</strong> (mark the session as excluded). Letter keys do nothing while a text box has the focus or Ctrl or Alt is held.
+The experimenter keys keep working as in any session. Letter keys do nothing while a text box has the focus or Ctrl or Alt is held.
 </li><li>
 The session file says it all: <code>session_start.presenter_tools</code> = true, one <code>presenter</code> event per key action, and <code>presenter_end</code> as the end reason of rounds ended with End. The analysis drops these sessions.
 </li></ul>

@@ -156,8 +156,8 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td><code>sus</code></td><td>System Usability Scale (10 items)</td></tr>
 <tr><td><code>imi</code></td><td>Intrinsic Motivation Inventory, interest/enjoyment (7 items)</td></tr>
 <tr><td><code>core_drives</code></td><td>One self-written item per Octalysis core drive (8 items)</td></tr>
-<tr><td><code>mood</code></td><td>S3: two items, 1–9: unhappy–happy (valence) and calm–excited (arousal), the two Self-Assessment Manikin dimensions with words instead of the pictures</td></tr>
-<tr><td><code>geq_social</code></td><td>S6: the <strong>GEQ Social Presence Module</strong> of the Game Experience Questionnaire (IJsselsteijn, de Kort &amp; Poels, 2013): 17 items about the other player, 0 = not at all … 4 = extremely, word for word. Three scores: empathy, negative feelings, behavioural involvement</td></tr>
+<tr><td><code>mood</code></td><td>S3: two items, 1–9: pleasure (valence) and arousal, the two Self-Assessment Manikin dimensions with words instead of the pictures</td></tr>
+<tr><td><code>geq_social</code></td><td>S6: the <strong>GEQ Social Presence Module</strong> of the Game Experience Questionnaire (IJsselsteijn, de Kort &amp; Poels, 2013): 17 items about the other player, rated 0 to 4. Three scores: empathy, negative feelings, behavioural involvement</td></tr>
 <tr><td><code>team_fairness</code></td><td>S6: one self-written item, "The work was shared fairly between us.", 0–4</td></tr>
 <tr><td><code>ranking</code></td><td>Versions A–D in order of preference (S2, S5)</td></tr>
 <tr><td><code>team_ranking</code></td><td>S6: the three kinds of rounds in order of preference</td></tr>
@@ -176,17 +176,16 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td>Lab file</td><td><code>Saved/UWLab/lab_settings.txt</code> on each lab PC: write key and PIN (and, on a PC that joins S6, the host PC's address). Never in Git</td></tr>
 <tr><td>Status page</td><td>Live list of sessions for the experimenter, with comfort marks</td></tr>
 <tr><td>Backfill</td><td><code>Tools/cloud_backfill.py</code>: sends lines that did not reach the cloud</td></tr>
-<tr><td>Test build / study build</td><td>Test build: no lock, console on, for testing. Study build: setup locked behind Ctrl+Shift+E + PIN, no console, made only from committed code, right before data collection</td></tr>
+<tr><td>Test build / study build</td><td>Test build: no lock, console on, for testing. Study build: setup locked behind an experimenter key and a PIN, no console, made only from committed code, right before data collection</td></tr>
 <tr><td>Test build in Drive</td><td>Every packaged test build also goes as a folder into Sasan's private Google Drive (<code>UW builds (private)\Test build (latest)</code>); <code>Tools/play.ps1</code> takes it over on PCs with Google Drive for desktop (<code>Tools/sync_test_build.ps1</code>). Never the <code>Saved</code> folder; never a study build</td></tr>
 <tr><td><code>BuildInfo.json</code></td><td>In every packaged build: study or test, Git commit, label</td></tr>
 <tr><td>Freeze</td><td>The build fixed for the ethics drafts on 28 Nov 2026: tag <code>freeze-2026-11-28</code>. Since 1 Dec 2026 there is no development freeze (D51): everything is built on <code>main</code></td></tr>
 <tr><td>M1</td><td>Milestone "S1 and S2 built", 1 Dec 2026: tag <code>s2-built-2026-12-01</code></td></tr>
 <tr><td>Override</td><td>"Start at" with a reason on the setup (after a crash): the session continues from that round; logged</td></tr>
-<tr><td>Excluded note</td><td>Ctrl+Shift+X during a session: marks it for exclusion from the analysis, no reason, nothing on screen</td></tr>
 <tr><td>Text size</td><td>100-150 % for all screens and the HUD; setup field and pause menu; logged</td></tr>
 <tr><td>Bot</td><td>The test bot that plays a whole session by itself to check the build (<code>Tools/run_slice_bot.ps1</code>); the team bot plays S6 in two windows on one PC (<code>Tools/run_team_bot.ps1</code>)</td></tr>
 <tr><td><code>session_check.py</code>, <code>team_check.py</code></td><td>Checkers in the skill the project's editing skill: one session file; the two files of one S6 team together</td></tr>
-<tr><td>EEG, Emotiv, LSL</td><td>Optional brain-activity recording with the lab's Emotiv headset, in any session (S6 to confirm); Lab Streaming Layer sends the game's event markers to EmotivPRO (built). Ctrl+Shift+M marks a moment that may disturb the EEG</td></tr>
+<tr><td>EEG, Emotiv, LSL</td><td>Optional brain-activity recording with the lab's Emotiv headset, in any session (S6 to confirm); Lab Streaming Layer sends the game's event markers to EmotivPRO (built).</td></tr>
 <tr><td>Resting measurement (baseline)</td><td>EEG sessions only, before the welcome: 1 min eyes open on a cross, 1 min eyes closed, a soft tone (markers 13-15)</td></tr>
 </tbody></table>
 <h2 id="ethics-package">Ethics package</h2>
