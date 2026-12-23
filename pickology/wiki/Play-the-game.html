@@ -69,7 +69,7 @@ The <strong>Experimenter setup</strong> screen opens. (In the study build you wo
 <table><thead><tr><th>Field</th><th>What to enter</th></tr></thead><tbody>
 <tr><td><strong>Study ID</strong></td><td><code>S1</code> to <code>S6</code>, <code>P1</code> or <code>P2</code></td></tr>
 <tr><td><strong>Participant code</strong></td><td><code>TEST-</code> plus your initials and a number, for example <code>TEST-AB-01</code>. Letters, digits and hyphens only (at most 24 after <code>TEST-</code>). Never a name. In S6 each player has their own code</td></tr>
-<tr><td><strong>Participant number</strong></td><td>1 or higher. It picks the order of the rounds (S1, S3 and S4 have 4 orders; S2, S5 and S6 have 6; number 5 in S1 = order 1 again). <strong>S5:</strong> the person's S2 number, so the order is the same as in S2. <strong>S6:</strong> the team number; the host PC's number sets the order for both (in the lab both PCs get the same team number)</td></tr>
+<tr><td><strong>Participant number</strong></td><td>1 or higher. A blue line below shows the order it gives, for example "Number 1 = order 1 of 4: PAPER, SCAN, PATH, PBL" (since 23 Dec 2026). It picks the order of the rounds (S1, S3 and S4 have 4 orders; S2, S5 and S6 have 6; number 5 in S1 = order 1 again). <strong>S5:</strong> the person's S2 number, so the order is the same as in S2. <strong>S6:</strong> the team number; the host PC's number sets the order for both (in the lab both PCs get the same team number)</td></tr>
 <tr><td><strong>Consent form signed</strong></td><td>Yes (a session cannot start without it)</td></tr>
 <tr><td><strong>Contact list, EEG, Open data</strong></td><td>Yes or No each; any answer is fine for a test. Open data is not asked in the pilots</td></tr>
 <tr><td><strong>Took part before</strong></td><td>S2 only. Yes skips the background questions</td></tr>
@@ -87,12 +87,15 @@ The <strong>Experimenter setup</strong> screen opens. (In the study build you wo
 <tr><td>"… after the consent form is signed", "Record the person's choices", "record whether this person took part before"</td><td>Set every Yes or No field</td></tr>
 <tr><td>"Pilot studies (P1, P2) use pilot codes", "PIL- codes are for the pilot studies"</td><td><code>PIL-</code> codes belong to P1 and P2 only. <code>TEST-</code> codes work everywhere</td></tr>
 <tr><td>"This is a team study"</td><td>S6 was started without a partner PC. Close the game and use the S6 start files (section 5)</td></tr>
+<tr><td>"No connection to the host PC"</td><td>Start the host PC first and check its address, then close this game and start <code>UW team join</code> again</td></tr>
+<tr><td>"the host PC has team number …, this PC …"</td><td>Type the same team number on both PCs</td></tr>
+<tr><td>"the host PC starts at round …"</td><td>Put the same round into <strong>Start at</strong> on both PCs, or leave both empty</td></tr>
 <tr><td>"start the session on the host PC first", "still connecting to the host PC"</td><td>Wait a few seconds and click <strong>Start session</strong> again</td></tr>
 <tr><td>"the host PC shows hall …, this PC hall …"</td><td>The two PCs run different versions. Start the same build on both</td></tr>
 <tr><td>"… is not a round of this plan"</td><td>The number counts the practice rounds too. Or type a condition ID such as <code>S2-V2</code></td></tr>
 <tr><td>"… is an override (after a crash): give a reason"</td><td>"Start at" with a real code, or in a study build, needs a reason in the box next to it</td></tr>
 <tr><td>"Code … already has a session in study …"</td><td>Check the day sheet. Click again only for a planned restart after a crash</td></tr>
-<tr><td>"EEG = Yes, but EmotivPRO is not listening"</td><td><a href="EEG-sessions.html">EEG sessions, section 5</a>. For a test without EEG, set EEG to No</td></tr>
+<tr><td>"EEG = Yes, but EmotivPRO is not listening", "… markers are switched off on this PC", "… cannot send markers"</td><td><a href="EEG-sessions.html">EEG sessions, sections 5 and 8</a>. For a test without EEG, set EEG to No</td></tr>
 <tr><td>"The frozen leaderboard set … is missing"</td><td>This build cannot run S2 or S5 with real codes. Tell Sasan</td></tr>
 </tbody></table>
 <h2 id="3-controls">3. Controls</h2>
@@ -104,6 +107,7 @@ The <strong>Experimenter setup</strong> screen opens. (In the study build you wo
 <tr><td>Scan a box (S4, rounds with the scan check)</td><td>Right mouse button or Q (or the right Ctrl key, for arrow-key players), then left click to take it</td></tr>
 <tr><td>Scroll the paper list</td><td>Mouse wheel (paper rounds only)</td></tr>
 <tr><td>Pause</td><td>Esc or P (during a round). In S6 it pauses only you</td></tr>
+<tr><td>Stop on any other page</td><td>Esc: "Stop the study?" (since 23 Dec 2026; before, Esc did nothing between the rounds)</td></tr>
 <tr><td>Answer questions</td><td>Mouse clicks; Back and Continue buttons</td></tr>
 </tbody></table>
 <ul><li>
@@ -179,7 +183,7 @@ A click on a line the other player already took: "Player N already took this lin
 <tr><td>Team score</td><td>"Team score" and your points and the other player's, on the HUD and the result screen. Before the round the two agree on a team goal (Relaxed, Steady or Fast; provisional times 3:20, 2:40, 2:05 until an S6 pilot); Player 1 enters it for odd team numbers, Player 2 for even ones, and the other PC's card says who</td></tr>
 <tr><td>Own score</td><td>Your score, the other player's, and "1st / 2nd / level"</td></tr>
 </tbody></table>
-<p><strong>Pause and stop.</strong> P or Esc pauses only you: the other player goes on and the team's clock runs ("Paused for you. Player N goes on: the clock runs."). If one player stops the study, the session ends on both PCs: the other PC shows "The other player has left", in a round at once, otherwise at its next card. If a game is closed or a PC fails, the host PC shows the same message, and the joining PC ends its session within about 15 seconds. After the last round nobody has to wait: each player finishes the last questions alone. (Repaired on 23 Dec 2026. In older builds, also in the test build <code>fd96699</code> and the zip of 22 Dec 2026, a pause on the host PC stopped both players, and the other PC noticed a stop only when the game was closed.)</p>
+<p><strong>Pause and stop.</strong> P or Esc pauses only you: the other player goes on and the team's clock runs ("Paused for you. Player N goes on: the clock runs."). If one player stops the study, the session ends on both PCs: the other PC shows "The other player has left", in a round at once, otherwise at its next card. If a game is closed or a PC fails, the host PC shows the same message, and the joining PC ends its session within about 15 seconds. After the last round nobody has to wait: each player finishes the last questions alone. (Several faults of S6 were repaired on 23 Dec 2026: <a href="How-it-is-built.html">How it is built, section 5</a>. Use the test build <code>d6450d3</code> or a newer one for S6.)</p>
 <h2 id="6-what-happens-in-a-session">6. What happens in a session</h2>
 <p>In EEG sessions a short resting measurement comes first (1 minute looking at a cross, 1 minute with the eyes closed, a soft tone at the end). Then:</p>
 <ol><li>

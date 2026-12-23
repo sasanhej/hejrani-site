@@ -76,7 +76,7 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <table><thead><tr><th>Check</th><th>What it does</th></tr></thead><tbody>
 <tr><td><strong>Automatic tests</strong> (25)</td><td>Small tests of single parts. Examples: are the pick lists of a study equally long? Can the path aid lead through a rack? Does a worker walk through a wall? Is a name refused as a code?</td></tr>
 <tr><td><strong>Test bots</strong></td><td>A bot plays a whole session of any study by itself: setup, practice, every round, one wrong pick on purpose, a pause, all questions. It must reach every pallet of its lists and may never get stuck. For S6 two bots play together, also with conflicts, with a long pause, and with one player who stops or drops out</td></tr>
-<tr><td><strong>File check</strong></td><td>After each bot run a checker reads the session file: no missing line, a proper start and end, sensible values. For S6 a second checker compares the files of the two PCs</td></tr>
+<tr><td><strong>File check</strong></td><td>After each bot run a checker reads the session file: no missing line, a proper start and end, sensible values. A second one recalculates every round from the raw events: order, lines, mistakes, time, points, place, badges, questions (since 23 Dec 2026). For S6 a second checker compares the files of the two PCs</td></tr>
 <tr><td><strong>Pictures</strong></td><td>Camera tours take the same pictures of the hall and the workers before and after a change of the look</td></tr>
 <tr><td><strong>People</strong></td><td>Play-tests by Sasan and colleagues: <a href="Testing-checklist.html">Testing checklist</a>. Bots find broken things; only people notice what is unclear, tiring or odd</td></tr>
 <tr><td><strong>Before a study</strong></td><td>All checks run again. The version for the lab is packaged only if none fails, and only from saved code, so that every result can be traced to the exact version</td></tr>
@@ -105,8 +105,17 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td>22 Dec 2026</td><td>VR mode: the game stays open if the headset stops</td><td>Zip and newer</td></tr>
 <tr><td>22 Dec 2026</td><td>Planning board in the dock office; new introductions of two questionnaires</td><td>Newest test build</td></tr>
 <tr><td>23 Dec 2026</td><td>PXI questions in random order</td><td>Newest test build</td></tr>
-<tr><td>23 Dec 2026</td><td>S6 asks the enjoyment questions after each round</td><td>The next build</td></tr>
-<tr><td>23 Dec 2026</td><td>S6 repaired: a pause stops only the player who pauses (before, a pause on the host PC stopped both), the pause stays in the round time, and "Stop the study" ends the session on both PCs at once</td><td>The next build</td></tr>
+<tr><td>23 Dec 2026</td><td>S6 asks the enjoyment questions after each round</td><td>Test build <code>d6450d3</code> and newer</td></tr>
+<tr><td>23 Dec 2026</td><td><strong>The game checked from end to end in the engine: 45 faults found and repaired.</strong> The ones a tester or participant notices:</td><td>Test build <code>d6450d3</code> and newer</td></tr>
+<tr><td></td><td>– the tutorial named the wrong side: even places are on the left, odd ones on the right</td><td></td></tr>
+<tr><td></td><td>– S3: the mood questions now say what 1 and 9 mean</td><td></td></tr>
+<tr><td></td><td>– Esc works on every page ("Stop the study?"), not only in a round</td><td></td></tr>
+<tr><td></td><td>– S6: a pause stops only the player who pauses; a stop ends the session on both PCs; a second team on the same running games; the same team number and start round are checked; a third window is refused</td><td></td></tr>
+<tr><td></td><td>– S5: the extra-round offer explains the versions as in S2; S4: "Too far away" also for a scan</td><td></td></tr>
+<tr><td></td><td>– after a time limit the leaderboard shows final scores, and Version D no longer thanks for a full delivery</td><td></td></tr>
+<tr><td></td><td>– double clicks can no longer skip a reminder, clear an answer, end a break or confirm a warning</td><td></td></tr>
+<tr><td></td><td>– daylight through gaps in the hall's walls, and a dark shadow left by the floor arrows, are gone</td><td></td></tr>
+<tr><td></td><td>– the sounds of the steps stay in memory; before, the game read them from the disk again and again while walking</td><td></td></tr>
 </tbody></table>
 <p>Which version was played is in the first line of every session file.</p>
 <h2 id="6-who-builds-it-and-what-can-be-shared">6. Who builds it, and what can be shared</h2>

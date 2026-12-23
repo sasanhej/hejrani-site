@@ -64,7 +64,7 @@ During the session it sends a number for every important event. Each marker is a
 <table><thead><tr><th>Event numbers</th><th>Meaning</th></tr></thead><tbody>
 <tr><td>10, 11, 12</td><td>EEG session starts; session ends; test marker</td></tr>
 <tr><td>13, 14, 15</td><td>Resting measurement: eyes open, eyes closed, end</td></tr>
-<tr><td>20–29</td><td>Screens: welcome, round card, instructions, result, start and end of questions, a page of answers sent, comfort rating, stop offer, last screen</td></tr>
+<tr><td>20–29</td><td>Screens: welcome, round card, instructions, result, start and end of questions, a page of answers sent, comfort rating, stop offer (28, the moment it opens), last screen</td></tr>
 <tr><td>30, 31, 32</td><td>Round starts; round ends; order delivered</td></tr>
 <tr><td>40, 41, 42</td><td>Correct pick; wrong pick; the same wrong box clicked again</td></tr>
 <tr><td>43, 44</td><td>List opened; list closed</td></tr>
@@ -144,7 +144,7 @@ Take the felt pads out of the sensors, rinse and dry the sensors, and wash the c
 </li></ul>
 <h2 id="8-if-something-does-not-work">8. If something does not work</h2>
 <table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody>
-<tr><td>The setup shows no EEG line</td><td>EEG markers are off on this PC: <code>EegMarkers=1</code> is missing in the lab file</td></tr>
+<tr><td>The setup shows no EEG line, or stops with "EEG markers are switched off on this PC"</td><td><code>EegMarkers=1</code> is missing in the lab file of this PC</td></tr>
 <tr><td>"NOTHING is listening"</td><td>Is the recording running? Connect the inlet again (section 5, step 3)</td></tr>
 <tr><td>"NOT available"</td><td>The file <code>lsl.dll</code> is missing or broken in the game's folder. Tell Sasan. The session can run without EEG</td></tr>
 <tr><td>The game stops at "EmotivPRO is not listening"</td><td>Connect it and press <strong>Start session</strong> again. A second press without the connection starts the session without markers in the recording</td></tr>
