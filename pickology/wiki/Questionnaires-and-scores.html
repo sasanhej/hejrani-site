@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pickology.hejrani.com/wiki/Questionnaires-and-scores">
+<script>/* Older addresses of this site forward to pickology.hejrani.com (same page). */(function(l){var h=l.hostname;if(h!=="pickology.hejrani.com"&&(/\.hejrani\.com$/.test(h)||/^[^.]+\.pages\.dev$/.test(h)))l.replace("https://pickology.hejrani.com"+l.pathname.replace(/^\/pickology(?=\/|$)/,"")+l.search+l.hash)})(location)</script>
+<title>Questionnaires and scores - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .3rem;border:1px solid var(--rule);background:#dde1de}
+p:has(> img) + p em:only-child{color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html" aria-current=page>Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="questionnaires-and-scores">Questionnaires and scores</h1>
+<p><em>What each questionnaire in the game measures, where it comes from, what we changed, and how its answers become a score. For the supervisor, other researchers and anyone who reads the results. Which study asks what, and when: <a href="Studies-and-rounds.html">Studies and rounds</a>. Facts come from the questionnaire file <code>Data/Questionnaires/questionnaires.json</code> (version 8 of 23 Dec 2026) and the project's codebook.</em></p>
+<h2 id="1-overview">1. Overview</h2>
+<table><thead><tr><th>Questionnaire</th><th>Measures</th><th>Questions, scale</th><th>Score</th><th>A higher score means</th></tr></thead><tbody>
+<tr><td>Comfort rating</td><td>Motion sickness, for safety</td><td>1, from 0 to 20</td><td>The number itself</td><td>Feels more sick</td></tr>
+<tr><td>NASA-TLX, raw</td><td>Workload of the round</td><td>6, from 0 to 100 in steps of 5</td><td>Mean of the six</td><td>More demanding. The performance question runs from "Perfect" to "Failure", so here too higher means worse</td></tr>
+<tr><td>System Usability Scale (SUS)</td><td>How easy the round's picking aid was to use (S1)</td><td>10, from 1 to 5</td><td>0 to 100 with the standard SUS formula</td><td>Easier to use</td></tr>
+<tr><td>Intrinsic Motivation Inventory (IMI), interest/enjoyment</td><td>How much the round was enjoyed (S2, S5, S6)</td><td>7, from 1 to 7</td><td>Mean; questions 3 and 4 are turned round first</td><td>More enjoyment</td></tr>
+<tr><td>Octalysis core drives</td><td>Which kinds of motivation a person noticed in the round (S2, S5)</td><td>8, from 1 to 7</td><td>Each question alone, never added up</td><td>The drive was noticed more</td></tr>
+<tr><td>Mood</td><td>Pleasure and arousal in the round (S3)</td><td>2, from 1 to 9</td><td>Each question alone</td><td>More pleasant; more activated</td></tr>
+<tr><td>GEQ Social Presence Module</td><td>Playing with the other person (S6)</td><td>17, from 0 to 4</td><td>Three means: empathy (6 questions), behavioural involvement (6), negative feelings (5)</td><td>More of the named feeling</td></tr>
+<tr><td>Sharing the work</td><td>Was the work shared fairly? (S6)</td><td>1, from 0 to 4</td><td>The number itself</td><td>Fairer</td></tr>
+<tr><td>Player types (Hexad)</td><td>What a person likes in games in general (S2)</td><td>24, from 1 to 7</td><td>Six means of 4 questions: philanthropist, socialiser, free spirit, achiever, disruptor, player</td><td>Fits this type better</td></tr>
+<tr><td>Player Experience Inventory (PXI)</td><td>The game as a whole at the end (S2)</td><td>15, from -3 to +3</td><td>Five means of 3 questions: meaning, curiosity, mastery, autonomy, immersion</td><td>Agrees more</td></tr>
+<tr><td>Ranking of the versions or rounds</td><td>Which version was liked most (S2, S5, S6)</td><td>1 task</td><td>Place 1 to 4 (S6: 1 to 3)</td><td>Place 1 = liked most</td></tr>
+<tr><td>Background</td><td>Age group, gaming hours, warehouse work, gender</td><td>4, choices</td><td>Counts per answer</td><td>–</td></tr>
+<tr><td>Open comments, pilot question</td><td>Free text</td><td>1 each</td><td>Read by a person</td><td>–</td></tr>
+</tbody></table>
+<h2 id="2-rules-on-the-screen">2. Rules on the screen</h2>
+<ul><li>
+<strong>After each round</strong> the comfort rating comes first, then the other questions about this round. All of them are answered inside the game, on the same PC.
+</li><li>
+<strong>Skipping:</strong> every question may be left open, except the comfort rating, which is there for safety. If a question on a page is empty, the game reminds the person once and then accepts it.
+</li><li>
+<strong>Order of the questions:</strong> the Hexad, the core drives and the PXI come in a random order for each person, and the person sees the same order every time. The cards of a ranking are in random order too. All other questionnaires keep the order of their source.
+</li><li>
+<strong>The NASA-TLX page:</strong> once per session, after the practice, one page explains the six scales.
+</li><li>
+<strong>Changing an answer:</strong> after <strong>Back</strong> a person can answer again; the last answer counts.
+</li></ul>
+<h2 id="3-how-blanks-are-treated">3. How blanks are treated</h2>
+<ul><li>
+A blank is never counted as zero. It stays missing.
+</li><li>
+A mean score needs at least 70 % of its questions: 5 of 7 for the IMI, 5 of 6 for the NASA-TLX, 3 of 4 for a Hexad type, all 3 for a PXI scale. This limit is still to be confirmed before the pre-registration.
+</li><li>
+<strong>SUS only:</strong> a blank counts as 3, the middle of the scale, if at least 7 of the 10 sentences are answered. With fewer answers there is no SUS score for that round. The results also say how many blanks each aid had, and the analysis is repeated without this rule (decided 22 Dec 2026).
+</li></ul>
+<h2 id="4-where-they-come-from-and-what-we-changed">4. Where they come from and what we changed</h2>
+<p>The published questionnaires were compared with their sources between 27 Nov and 23 Dec 2026. "This round" is the round the person has just played.</p>
+<table><thead><tr><th>Questionnaire</th><th>Source</th><th>Changes</th></tr></thead><tbody>
+<tr><td>Comfort rating</td><td>Fast Motion Sickness Scale (Keshavarz &amp; Hecht, 2011)</td><td>On the screen after each round, not spoken once a minute. The top of the scale is called "strong sickness". A shorter instruction in plain English</td></tr>
+<tr><td>NASA-TLX</td><td>Hart &amp; Staveland (1988); raw version: Hart (2006)</td><td>"The task" became "this round". Without the weighting step, as usual for the raw version. Our own short introduction</td></tr>
+<tr><td>SUS</td><td>Brooke (1996), wording as in Lewis (2018)</td><td>"This system" became the aid of the round, for example "the scanner". "Awkward" added as an explanation of "cumbersome" (Finstad, 2006). The introduction gives Brooke's advice in plain words: answer quickly; choose 3 if you cannot answer</td></tr>
+<tr><td>IMI</td><td>Ryan (1982); McAuley, Duncan &amp; Tammen (1989)</td><td>"This activity" became "this round". Only the interest/enjoyment part, which is the inventory's measure of intrinsic motivation</td></tr>
+<tr><td>Mood</td><td>The two dimensions of the Self-Assessment Manikin (Bradley &amp; Lang, 1994)</td><td>Our own two questions with words. The original uses pictures; this is not the original scale</td></tr>
+<tr><td>GEQ Social Presence Module</td><td>IJsselsteijn, de Kort &amp; Poels (2013); de Kort, IJsselsteijn &amp; Poels (2007); Poels, de Kort &amp; IJsselsteijn (2007)</td><td>Word for word; one added line says that "the other" is the other player</td></tr>
+<tr><td>Hexad</td><td>Tondello, Mora, Marczewski &amp; Nacke (2019), the modified version</td><td>Word for word; the names of the two ends of the scale are ours</td></tr>
+<tr><td>PXI</td><td>Vanden Abeele et al. (2020)</td><td>Word for word; our own introduction ("the game today")</td></tr>
+<tr><td>Core drives, sharing the work, background, rankings</td><td>Written for this project</td><td>The core drives follow the Octalysis framework (Chou, 2015)</td></tr>
+</tbody></table>
+<p><strong>Rights.</strong> The PXI is published under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> and the Hexad paper under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="noopener">CC BY-NC-ND 4.0</a>. The IMI is free for academic research, the SUS is free to use with its citation, and the NASA-TLX is in the public domain. The authors of the GEQ allowed its use in this study (6 Dec 2026). That permission is for use, not for publishing the questions, so the public pages do not show them. They do not show the questions of the IMI either.</p>
+<h2 id="5-the-core-drive-questions">5. The core-drive questions</h2>
+<p>After each round of S2 and S5, eight sentences ask which of the eight core drives of Octalysis a person noticed. They were written for this project and have not been validated, so they are only described and never decide a hypothesis. The pilot of S2 (P2) tries them out.</p>
+<table><thead><tr><th>Core drive</th><th>Sentence ("In this round …")</th></tr></thead><tbody>
+<tr><td>1 Epic meaning</td><td>… my work felt like it mattered for something bigger than the task.</td></tr>
+<tr><td>2 Accomplishment</td><td>… I felt I was making progress and getting better.</td></tr>
+<tr><td>3 Creativity and feedback</td><td>… I could try my own way of working and quickly saw how well it worked.</td></tr>
+<tr><td>4 Ownership</td><td>… I earned or collected something that felt like mine.</td></tr>
+<tr><td>5 Social influence</td><td>… I felt connected to, or compared with, other people.</td></tr>
+<tr><td>6 Scarcity and impatience</td><td>… I felt I had to act before time or a chance ran out.</td></tr>
+<tr><td>7 Curiosity</td><td>… I was curious about what would happen next.</td></tr>
+<tr><td>8 Avoiding loss</td><td>… I worked to avoid losing something or making a mistake.</td></tr>
+</tbody></table>
+<p>The versions themselves are also rated on the same eight drives, before any study. That rating says what a version is built to trigger; these questions say what people notice.</p>
+<h2 id="6-what-the-scores-cannot-say">6. What the scores cannot say</h2>
+<ul><li>
+<strong>PXI:</strong> only 5 of its 10 scales are asked, so it is not the complete validated questionnaire. It rates all versions together and cannot compare Version B with Version C.
+</li><li>
+<strong>Hexad:</strong> nobody gets one "player type". The six scores are used only to explore whether some people react differently to the versions.
+</li><li>
+<strong>Mood, core drives and sharing the work</strong> are single questions. They are rougher than a scale with several questions.
+</li><li>
+<strong>Everything here is self-report.</strong> The game's own measures (time, slips, detours) stand next to it: <a href="From-data-to-results.html">From data to results</a>.
+</li></ul>
+<h2 id="7-versions-of-the-question-file">7. Versions of the question file</h2>
+<p>So far only testers and test bots have answered; no version has been used with a participant.</p>
+<table><thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead><tbody>
+<tr><td>1, 2</td><td>27 Nov 2026</td><td>First version for S1 and S2; the page that explains the NASA-TLX</td></tr>
+<tr><td>3</td><td>28 Nov and 1 Dec 2026</td><td>Each questionnaire on one screen (the Hexad on three); mood questions for S3</td></tr>
+<tr><td>4, 5</td><td>2 Dec 2026</td><td>S6: GEQ module, sharing the work, ranking of the three rounds</td></tr>
+<tr><td>6</td><td>14 Dec 2026</td><td>The comfort rating says what 0 and 20 mean; the Hexad is the modified version of 2019</td></tr>
+<tr><td>7</td><td>22 Dec 2026</td><td>New introductions of the SUS and the NASA-TLX</td></tr>
+<tr><td>8</td><td>23 Dec 2026</td><td>The PXI questions come in a random order per person</td></tr>
+</tbody></table>
+<p>Also on 23 Dec 2026: S6 asks the seven enjoyment questions of the IMI after each round (S6 study file, version 2).</p>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
+</body>
+</html>

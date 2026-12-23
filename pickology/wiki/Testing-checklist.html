@@ -35,7 +35,7 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html" aria-current=page>Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html" aria-current=page>Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
 <main class="wrap">
 <h1 id="testing-checklist">Testing checklist</h1>
 <p>For colleagues who test the game with the test build (<a href="Play-the-game.html">Play the game</a>). Play like a participant would, then report what you noticed. Short notes are fine.</p>
@@ -43,9 +43,11 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <ul><li>
 Use a test code: <code>TEST-</code> plus your initials and a number (<code>TEST-AB-01</code>). A new code or number for each session. In S6 each player uses their own code.
 </li><li>
-Note the build: the date of the zip, or the <code>label</code> and <code>git_sha</code> lines in <code>Windows\UEWarehouse\BuildInfo.json</code> (the shared zip of 5 Dec 2026, <code>UW test build S1-S6 (803c233).zip</code> = commit <code>803c233</code>, all six studies; milestone M1 = <code>34bf1ef</code>, S1 and S2 only).
+Note the build: the date of the zip, or the <code>label</code> and <code>git_sha</code> lines in <code>Windows\UEWarehouse\BuildInfo.json</code> (the shared zip of 22 Dec 2026, <code>Pickology test build with VR mode 3 (1958e5e, 22 Dec 2026).zip</code> = commit <code>1958e5e</code>, label <code>pre-lab-vr3</code>).
 </li><li>
 Note your screen size and whether you use a laptop or a desktop.
+</li><li>
+What is new, and in which build: <a href="How-it-is-built.html">How it is built and checked, section 5</a>.
 </li></ul>
 <h2 id="what-to-look-at">What to look at</h2>
 <p><strong>Start and setup</strong></p>
@@ -69,6 +71,12 @@ Did a click on the right pallet ever do nothing? Note the round and the rough ti
 Do the cartons come off the pallet? Does a click on an upper-level pallet show "Reserve pallet: not for picking"? Does a click from far away show "Too far away: walk closer to pick"?
 </li><li>
 Does the round end when you walk into the blue DISPATCH strip, with the "Delivered - round complete" scene?
+</li></ul>
+<p><strong>The hall and the people</strong></p>
+<ul><li>
+Do the six workers move naturally (no sliding feet, no walking through things, no sudden jumps)? Note who and when in the round.
+</li><li>
+Does anyone stand in your way or distract you from picking?
 </li></ul>
 <p><strong>Each aid (S1)</strong></p>
 <ul><li>
@@ -126,11 +134,13 @@ Team score round: the HUD "Team score" with both players' points; the right play
 </li><li>
 Own score round: "1st / 2nd / level".
 </li><li>
-Pause (P) in a round: the other player goes on; the text says so.
+Pause (P) in a round, once on each PC: the other player goes on; the text says so.
 </li><li>
-The team questionnaire after each round (17 GEQ items on one page and one item on sharing the work): too long after every round?
+The questions after each round (comfort, NASA-TLX, 7 enjoyment items since 23 Dec 2026, 17 GEQ items on one page and one item on sharing the work): too long after every round?
 </li><li>
-Optional: stop the session on one PC in the middle (pause, "Stop the study", or close the window). The host PC should say "The other player has left"; the joining PC should end its session within about 15 seconds.
+Optional: end the session on one PC in the middle of a round: pause and "Stop the study", or close the window. After a stop, the other PC should say "The other player has left" at once. After a closed window, the host PC says the same; the joining PC ends its session within about 15 seconds.
+</li><li>
+Repaired on 23 Dec 2026. In older builds, also in the test build <code>fd96699</code> and the zip of 22 Dec 2026, a pause on the host PC stopped both players, and the other PC noticed a stop only when the game was closed.
 </li></ul>
 <p><strong>Questions, comfort, stopping</strong></p>
 <ul><li>
@@ -157,7 +167,7 @@ Anything a participant would trip over?
 <h2 id="how-to-report-a-problem">How to report a problem</h2>
 <p>One problem per report. Write:</p>
 <table><thead><tr><th>What</th><th>Example</th></tr></thead><tbody>
-<tr><td>Build</td><td>Zip of 28 Nov 2026, or <code>label</code> from <code>BuildInfo.json</code></td></tr>
+<tr><td>Build</td><td>Zip of 22 Dec 2026, or <code>label</code> from <code>BuildInfo.json</code></td></tr>
 <tr><td>Code and study</td><td><code>TEST-AB-01</code>, S2, number 3</td></tr>
 <tr><td>S6 only</td><td>Host or joining PC, and the other player's code</td></tr>
 <tr><td>Round</td><td>Round 4, Version C (or "the card said: …")</td></tr>
@@ -168,7 +178,7 @@ Anything a participant would trip over?
 </tbody></table>
 <p>Send it to Sasan in the chat or e-mail you already use with him. (Planned: tickets in Azure Boards. Not set up yet.)</p>
 <h2 id="where-the-session-files-are">Where the session files are</h2>
-<p>Inside the unzipped test build (with <code>play.ps1</code>: inside <code>C:\UW\Saved\Builds\Phase0\Windows</code>):</p>
+<p>Inside the unzipped test build (with <code>play.ps1</code>: inside <code>C:\UW\Saved\Builds\Phase0</code>):</p>
 <table><thead><tr><th>What</th><th>Folder</th></tr></thead><tbody>
 <tr><td>Session files</td><td><code>Windows\UEWarehouse\Saved\UWSessions\</code> named <code>&lt;UTC date&gt;-&lt;UTC time&gt;-&lt;code&gt;-&lt;6 random characters&gt;.jsonl</code>, for example <code>20261128-130512-TEST-AB-01-3f9a1c.jsonl</code></td></tr>
 <tr><td>Game log (crashes, errors)</td><td><code>Windows\UEWarehouse\Saved\Logs\UEWarehouse.log</code> (older runs: <code>UEWarehouse-backup-….log</code>)</td></tr>
@@ -194,17 +204,20 @@ Leave out <code>Saved\UWSessions</code>, <code>Saved\UWLeaderboard</code> and <c
 The Drive copy for Sasan's own PCs needs nothing by hand: <code>Tools\package.ps1</code> puts every test build into <code>My Drive\UW builds (private)\Test build (latest)</code>, always without the <code>Saved</code> folder.
 </li></ul>
 <h2 id="for-sasan-and-claude-automatic-checks">For Sasan and Claude: automatic checks</h2>
-<p>Run these after a change and before a play-test, never while someone plays. Close the game editor first. The bot scripts are in <code>C:\UW\Tools</code>; each run checks its session files with <code>session_check.py</code>. <code>session_check.py</code> and <code>team_check.py</code> are in the skill the project's editing skill (folder <code>scripts</code>; on Sasan's PC <code>C:\uw-claude-skills\plugins\the project's editing skill\skills\the project's editing skill\scripts</code>).</p>
+<p>Run these after a change and before a play-test, never while someone plays. Close the game editor first. The scripts are in <code>C:\UW\Tools</code>; put <code>powershell -NoProfile -ExecutionPolicy Bypass -File C:\UW\</code> in front of each command below, for example <code>powershell -NoProfile -ExecutionPolicy Bypass -File C:\UW\Tools\run_slice_bot.ps1 -Study S3</code>. Each bot run checks its session files with <code>session_check.py</code>. <code>session_check.py</code> and <code>team_check.py</code> are in the skill the project's editing skill (folder <code>scripts</code>; on Sasan's PC <code>C:\uw-claude-skills\plugins\the project's editing skill\skills\the project's editing skill\scripts</code>) and, since 9 Dec 2026, in every build under <code>Lab tools\checks</code>.</p>
 <table><thead><tr><th>Check</th><th>Command</th><th>Passes when</th></tr></thead><tbody>
 <tr><td>Single-player bot, S1–S5 (also P1, P2)</td><td><code>Tools\run_slice_bot.ps1 -Study S3</code> (and <code>-Number n</code>, <code>-Packaged</code> for the packaged test build, <code>-Shots</code> for screenshots)</td><td>The session file has 0 FAIL; the bot reports 0 aim mismatches, 0 path blocks, 0 path failures</td></tr>
 <tr><td>Team bot, S6</td><td><code>Tools\run_team_bot.ps1</code>: two game windows on this PC, one hosts, one joins over <code>127.0.0.1</code>, both played by the bot</td><td>Both files pass <code>session_check.py</code> and together <code>team_check.py</code>; both bots 0 aim mismatches, path blocks and path failures (bumps into the other figure are counted apart)</td></tr>
 <tr><td>… with conflicts</td><td><code>-Conflicts</code>: Player 2 races Player 1 for the same line every third line; the host holds requests 300 ms</td><td>At least one conflict; every one logged as <code>claim_lost</code>; no line picked twice</td></tr>
 <tr><td>… a PC leaving</td><td><code>-LeaveTest host</code> or <code>-LeaveTest join</code>: stops that window mid-session</td><td>The other window ends its session properly (<code>partner_left</code> or <code>host_left</code>, with a <code>team_left</code> event)</td></tr>
-<tr><td>… other options</td><td><code>-Packaged</code> (the packaged test build), <code>-Shots</code> (the joining window saves screenshots), <code>-HostNumber n</code> (another team number, so another order)</td><td>As above</td></tr>
-<tr><td>Two files of one team</td><td><code>python -I team_check.py FILE_A FILE_B</code>; without files: the newest pair in <code>C:\UW\Saved\UWSessions</code>; <code>--folder DIR</code> for another folder</td><td>Same team ID, slots 1 and 2, the same plan; no line picked on both PCs; every pick arrived on the other PC; scores agree; clock sync present and plausible. Exit code 0 = no FAIL</td></tr>
+<tr><td>… other options</td><td><code>-Packaged</code> (the packaged test build), <code>-Shots</code> (the joining window saves screenshots), <code>-HostNumber n</code> (another team number, so another order), <code>-Lag 150</code> (a slow network), <code>-JoinAddress &lt;address&gt;</code> (only the joining window here; the host is started by hand on another PC)</td><td>As above</td></tr>
+<tr><td>Two files of one team</td><td><code>python -I team_check.py FILE_A FILE_B</code>; without files: the newest pair in <code>C:\UW\Saved\UWSessions</code>; <code>--folder DIR</code> for another folder</td><td>Same team ID, slots 1 and 2, the same plan, the same hall and workers' timetable; no line picked on both PCs; every pick arrived on the other PC; scores agree; clock sync present and plausible. Exit code 0 = no FAIL</td></tr>
+<tr><td>Presenter tools</td><td><code>Tools\run_presenter_test.ps1</code> (<code>-Packaged</code>, <code>-Shots</code>, <code>-Study S2</code>): plays a presenter session by itself</td><td><code>session_check.py</code> 0 FAIL; the autopilot picked, was never stuck and took no wrong box; the leaderboard files are unchanged</td></tr>
+<tr><td>VR mode without a headset</td><td><code>Tools\run_slice_bot.ps1 -Study S1 -VRFake</code> (VR imitated inside the game) or <code>-VRStandIn</code> (a stand-in for SteamVR; opens a window)</td><td>As the single-player bot, and every page is left through the pointer with 0 misses; with the stand-in also picks with the virtual trigger, walking and a 30-degree turn</td></tr>
+<tr><td>Everything before a study build</td><td><code>Tools\check_all.ps1</code> (<code>-Study</code> adds the study-build rules, <code>-SkipTests</code> leaves out the <code>UW.*</code> tests)</td><td>0 FAIL: event types documented, study files, pick-list routes, workers' timetable, all <code>UW.*</code> tests (25 on 23 Dec 2026)</td></tr>
 </tbody></table>
 <p>After any multiplayer change the single-player bots S1–S5 must pass unchanged.</p>
 </main>
-<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
 </body>
 </html>

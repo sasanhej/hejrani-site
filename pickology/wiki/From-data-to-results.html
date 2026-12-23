@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pickology.hejrani.com/wiki/From-data-to-results">
+<script>/* Older addresses of this site forward to pickology.hejrani.com (same page). */(function(l){var h=l.hostname;if(h!=="pickology.hejrani.com"&&(/\.hejrani\.com$/.test(h)||/^[^.]+\.pages\.dev$/.test(h)))l.replace("https://pickology.hejrani.com"+l.pathname.replace(/^\/pickology(?=\/|$)/,"")+l.search+l.hash)})(location)</script>
+<title>From data to results - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .3rem;border:1px solid var(--rule);background:#dde1de}
+p:has(> img) + p em:only-child{color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html" aria-current=page>From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="from-data-to-results">From data to results</h1>
+<p><em>How a session file becomes a result: the tables, what is left out, the measures, what is compared in each study, and how it is tested. For the supervisor, other researchers and anyone who helps with the analysis. Facts come from the project's codebook, analysis plan and scripts (state of 23 Dec 2026).</em></p>
+<p><em>The analysis plan is a draft. It will be registered on the Open Science Framework (OSF) before the data of a study are collected. Points marked "to confirm" are still open. There are no results yet: everything was tried on test-bot sessions and on simulated data.</em></p>
+<h2 id="1-the-way-of-the-data">1. The way of the data</h2>
+<pre><code>session files (one per person and session)
+   -&gt; checks:   is every file complete?
+   -&gt; tables:   one row per session, round, answer, pick
+   -&gt; models:   the planned comparisons of each study
+   -&gt; report:   estimates with their uncertainty, group results only</code></pre>
+<p>A session file is plain text with one line per event. The line below is from a test-bot session, broken into four lines here. It says that line 1 of a list was picked correctly, 4.554 seconds after the file was opened:</p>
+<pre><code>{&quot;session&quot;:&quot;20261223-041859-TEST-BOT-1-a4f99d&quot;,&quot;seq&quot;:43,&quot;t_ms&quot;:4554,
+ &quot;utc&quot;:&quot;2026-12-23T04:19:03.661Z&quot;,&quot;type&quot;:&quot;pick&quot;,
+ &quot;data&quot;:{&quot;line&quot;:1,&quot;bin&quot;:&quot;C-04-01-01&quot;,&quot;product&quot;:&quot;NutriChoice Brown Flour&quot;,
+         &quot;qty_taken&quot;:4,&quot;correct&quot;:true,&quot;label&quot;:&quot;2-35&quot;}}</code></pre>
+<p><strong>How a file reads from top to bottom:</strong></p>
+<table><thead><tr><th>Part</th><th>Events, in this order</th></tr></thead><tbody>
+<tr><td>Start</td><td><code>session_start</code>, <code>plan</code> (the order of the rounds), in S6 <code>team_join</code>, <code>consent</code>, <code>settings</code>; in EEG sessions the resting measurement (<code>baseline</code>); then the welcome, the first questions and the tutorial</td></tr>
+<tr><td>Before a round</td><td>The card of the round (<code>step_start</code> with <code>condition_card</code>); in Version D also <code>meaning_card</code> and <code>goal_set</code>; in S6 <code>team_wait</code> while one player waits for the other</td></tr>
+<tr><td>The round</td><td><code>round_start</code>, <code>list_open</code>, then again and again <code>next_target</code> and <code>pick</code> (or <code>wrong_pick</code>), at the end <code>list_close</code> and <code>deliver</code>, then <code>round_end</code> with the sums of the round</td></tr>
+<tr><td>After the round</td><td><code>delivery_scene</code>, the result screen, <code>comfort</code>, the answers (<code>questionnaire_answer</code>), <code>break_offer</code></td></tr>
+<tr><td>End</td><td>In S2 and S5 <code>bonus_choice</code>; the last questions; <code>session_end</code> is always the last line of a complete file</td></tr>
+<tr><td>All the time</td><td><code>pos</code> five times a second, <code>perf</code> (frame rate) every 5 seconds, <code>click</code> for every click in a round</td></tr>
+</tbody></table>
+<p>Every line has a running number (<code>seq</code>), so a missing line shows at once.</p>
+<h2 id="2-the-tables">2. The tables</h2>
+<table><thead><tr><th>Table</th><th>One row for</th><th>Used for</th></tr></thead><tbody>
+<tr><td>Sessions</td><td>Each session file</td><td>Which game version, hall, PC and choices; complete or not; left out or not, and why</td></tr>
+<tr><td>Rounds</td><td>Each round</td><td>Condition, position in the order, time, mistakes, walking distance, score, comfort</td></tr>
+<tr><td>Answers</td><td>Each question</td><td>The scores of the questionnaires</td></tr>
+<tr><td>Comfort</td><td>Each comfort rating</td><td>Safety, and whether the game makes people sick</td></tr>
+<tr><td>Picks</td><td>Each pick and wrong pick</td><td>Closer looks at time and mistakes</td></tr>
+<tr><td>Bonus</td><td>Each offer of the extra round</td><td>Did the person play on, and which version?</td></tr>
+<tr><td>Exclusions</td><td>Each session that is left out</td><td>The reason</td></tr>
+</tbody></table>
+<h2 id="3-what-is-left-out">3. What is left out</h2>
+<table><thead><tr><th>Left out</th><th>How it is recognised</th></tr></thead><tbody>
+<tr><td>Test sessions</td><td>The code starts with <code>TEST-</code></td></tr>
+<tr><td>Presenter sessions</td><td>Marked in the file</td></tr>
+<tr><td>Sessions the experimenter marked, for example after a mistake in the procedure</td><td>A mark without a reason in the file</td></tr>
+<tr><td>Sessions with a real code that were not played on the locked study build</td><td>The file names the kind of build</td></tr>
+<tr><td>Practice rounds and the bonus round</td><td>The kind of the round; the bonus round is described separately</td></tr>
+<tr><td>Data of people who asked for deletion</td><td>They are no longer there</td></tr>
+</tbody></table>
+<p>A person who stops early stays in the data with the rounds they finished. If the game crashed and was started again, the two files of that person count as one visit. More rules (for example a minimum number of lines, or a very low frame rate) are to be fixed before the registration.</p>
+<h2 id="4-the-measures">4. The measures</h2>
+<table><thead><tr><th>Measure</th><th>How it is calculated</th></tr></thead><tbody>
+<tr><td><strong>Time per line</strong></td><td>Time of the round without pauses, divided by the number of lines picked. In S6 a pause of one player stays in, because the team's clock runs on</td></tr>
+<tr><td><strong>Mistakes</strong></td><td>Wrong picks per 100 lines. Repeated clicks on the same wrong box within 2 seconds count as one</td></tr>
+<tr><td>Caught errors (S4)</td><td>Wrong scans in rounds with the scan check. There a wrong box cannot be taken</td></tr>
+<tr><td>Detour</td><td>Walked distance divided by the shortest possible walk. Compared only within the same hall</td></tr>
+<tr><td>Questionnaire scores</td><td><a href="Questionnaires-and-scores.html">Questionnaires and scores</a></td></tr>
+<tr><td>Comfort</td><td>The rating after each round</td></tr>
+<tr><td>Playing on</td><td>Share of people who choose the extra round, and the version they choose</td></tr>
+<tr><td>Team measures (S6)</td><td>Time of the team, share of lines per player, conflicts. Distance per player is in the tables, but not yet in the analysis script</td></tr>
+</tbody></table>
+<h2 id="5-what-each-study-compares">5. What each study compares</h2>
+<table><thead><tr><th>Study</th><th>Main measure</th><th>Planned comparisons</th><th>People</th></tr></thead><tbody>
+<tr><td>S1 Picking support</td><td>Time per line</td><td>Paper list, scanner + shelf lights and scanner + floor path, each against the scanner alone</td><td>44</td></tr>
+<tr><td>S2 Gamification</td><td>Enjoyment (IMI) after each round</td><td>Version C against Version B: what does the leaderboard add? Version D against B is a second question. Version A is always first, so comparisons with it are only described</td><td>36</td></tr>
+<tr><td>S5 Persistence</td><td>Change of this enjoyment score from S2 to S5</td><td>Does the difference between Versions C and B get smaller at the second visit?</td><td>The S2 people who return, about 24–30</td></tr>
+<tr><td>S3 Working conditions</td><td>To confirm: time per line or mood</td><td>Light, music, and whether the two work together (to confirm)</td><td>28–32</td></tr>
+<tr><td>S4 Errors and attention</td><td>To confirm: mistakes per 100 lines</td><td>Labels, scan check, and whether the two work together (to confirm)</td><td>28–32</td></tr>
+<tr><td>S6 Teams of 2</td><td>To confirm: time of the team</td><td>Team score and own score, each against the shared list without a score (to confirm)</td><td>12–20 pairs</td></tr>
+</tbody></table>
+<p>Everything else (workload, usability, mood, rankings, the extra round and so on) is a secondary or exploratory result and is named so.</p>
+<p><strong>How sure can a study be?</strong> The numbers of people were checked by simulation. "Medium" means a difference of half a standard deviation of the differences (d_z = 0.5).</p>
+<table><thead><tr><th>Study</th><th>Chance to find an effect that is really there</th></tr></thead><tbody>
+<tr><td>S1, 44 people</td><td>79 % for a medium effect in each of the three comparisons; 48 people reach 80 %</td></tr>
+<tr><td>S2, 36 people</td><td>83 % for a medium effect</td></tr>
+<tr><td>S3 and S4, 32 people</td><td>92 % for a medium main effect; 24 people reach 80 %</td></tr>
+<tr><td>S6, 18 teams</td><td>81 %, but only for a large effect (d_z = 0.8)</td></tr>
+<tr><td>S5, 27 people</td><td>38 %, even if a medium effect from S2 has disappeared completely. So S5 gives a careful estimate, not a firm yes or no</td></tr>
+</tbody></table>
+<p>Small effects need many more people: for d_z = 0.3, S1 would need 120.</p>
+<h2 id="6-how-the-comparisons-are-tested">6. How the comparisons are tested</h2>
+<ul><li>
+<strong>Everyone plays every condition,</strong> so each person is compared with themselves. The orders are balanced, and the model takes out the effect of the position (people get faster with practice).
+</li><li>
+<strong>The model</strong> is a linear mixed model: condition, position of the round and order as fixed effects, the person as a random effect. In S6 the team takes the place of the person, because two players of one team are not independent.
+</li><li>
+<strong>The test</strong> uses standard errors that stay valid when some conditions vary more than others or when people react differently ("cluster-robust", type CR2; decided 9 Dec 2026). The simpler test of the model and paired t-tests are reported next to it as a check.
+</li><li>
+<strong>More than one comparison:</strong> the limit of 5 % is divided by the number of planned comparisons of the study (Bonferroni). In S1 with three comparisons, a result counts below 1.67 %.
+</li><li>
+<strong>Small groups:</strong> with fewer than five people (or teams) nothing is calculated or shown.
+</li></ul>
+<h2 id="7-how-the-analysis-itself-was-checked">7. How the analysis itself was checked</h2>
+<ul><li>
+The scripts ran on test-bot sessions of all six studies.
+</li><li>
+They were tried on simulated data with known effects: 1,000 made-up data sets per study and situation. They found the true effects without bias, and false alarms stayed close to the allowed rate, also with uneven data.
+</li><li>
+A self-test with 88 checks compares the calculations with a second, independent calculation and with the game's own question and study files. It fails if a study asks a questionnaire that no analysis uses.
+</li><li>
+Before each study the scripts are frozen together with the registered plan. Anything done differently later is reported as a change.
+</li></ul>
+<h2 id="8-reading-the-report">8. Reading the report</h2>
+<table><thead><tr><th>Word in the report</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Estimate, interval</td><td>The difference between two conditions, and the range that fits the data</td></tr>
+<tr><td>d_z</td><td>The size of the difference compared with how much people vary</td></tr>
+<tr><td>Family</td><td>How many comparisons share the 5 % limit</td></tr>
+<tr><td>Planned</td><td>Registered before the study; only these decide a hypothesis</td></tr>
+<tr><td>Secondary, sensitivity, exploratory, descriptive</td><td>Further results, repeated checks, first looks, plain description</td></tr>
+<tr><td>Suppressed</td><td>Fewer than five people or teams: not shown</td></tr>
+</tbody></table>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
+</body>
+</html>

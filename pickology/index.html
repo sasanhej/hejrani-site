@@ -11,7 +11,7 @@
 <meta property="og:description" content="A warehouse floor rebuilt in a game engine, built to test gamified order-picking scenarios before they reach a real shift.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pickology.hejrani.com">
-<meta property="og:image" content="https://pickology.hejrani.com/assets/og-image.jpg">
+<meta property="og:image" content="https://pickology.hejrani.com/assets/demo-poster.jpg">
 <style>
 /* Self-hosted fonts (latin subset, SIL OFL 1.1, see fonts/LICENSE.txt) */
 @font-face{font-family:"Archivo"; font-style:normal; font-weight:400 900; font-stretch:62% 125%; font-display:swap; src:url("fonts/archivo-latin.woff2") format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -202,7 +202,7 @@ footer{
   <p class="sub rise d3">Pickology is a full-scale warehouse floor rebuilt inside a game engine, so we can hand the same order-picking task to different picking aids, game designs and working conditions, and measure what each one changes, before any of them touch a real shift.</p>
   <div class="cta rise d3">
     <a class="main" href="wiki/">Project wiki &rarr;</a>
-    <a href="wiki/Picture-tour.html">Picture tour (80 pictures)</a>
+    <a href="wiki/Picture-tour.html">Picture tour (about 75 pictures)</a>
     <a href="#demo">&#9654; Demo video, 11 min</a>
   </div>
   <p class="cta-note rise d3">The wiki explains how the game is played, the six studies, the lab procedure and the terms, with many pictures. It describes the study design in full: if you might take part in one of the studies, please skip it.</p>
@@ -269,7 +269,7 @@ footer{
   <div class="grid">
     <div class="card">
       <h3>The floor</h3>
-      <p>A distribution hall of about 60 × 60 m built in a game engine: almost a thousand storage places, a loading dock, a dispatch strip and six hall workers who follow a fixed timetable, so every participant sees the same hall at the same moment of a round.</p>
+      <p>A distribution hall of 64 × 60 m built in a game engine: 960 storage places in six aisles, a receiving dock and an outbound dock, a dispatch strip and six hall workers who follow a fixed timetable, so every participant sees the same hall at the same moment of a round.</p>
     </div>
     <div class="card">
       <h3>The scenarios</h3>
@@ -277,7 +277,7 @@ footer{
     </div>
     <div class="card">
       <h3>The measurement</h3>
-      <p>Every session writes one event file on the lab PC (the master copy) and a live copy to the cloud as a backup: time per line, walking distance and detours, picking errors, questionnaires and a 0–20 comfort rating after every round. EEG markers are optional.</p>
+      <p>Every session writes one event file on the lab PC (the master copy) and a live copy to the cloud as a backup: time per line, walking distance and detours, picking errors, questionnaires and a 0–20 comfort rating after every round. An EEG recording is optional; the game then sends time markers to it.</p>
     </div>
   </div>
 </section>
@@ -296,12 +296,12 @@ footer{
 <section>
   <h2>Inside the game</h2>
   <div class="gallery">
-    <figure><img src="assets/shots/hall-overview.jpg" alt="The hall" loading="lazy" width="960" height="540"><figcaption><b>The hall</b>A distribution hall of about 60 × 60 m: six aisles of pallet racks, the blue dispatch strip, a receiving dock and a pack-and-ship area.</figcaption></figure>
+    <figure><img src="assets/shots/hall-overview.jpg" alt="The hall" loading="lazy" width="960" height="540"><figcaption><b>The hall</b>A distribution hall of 64 × 60 m: six aisles of pallet racks, the blue dispatch strip, a receiving dock (at the far end) and a pack-and-ship area (hidden behind the racks here).</figcaption></figure>
     <figure><img src="assets/shots/hall-start.jpg" alt="Where a round starts" loading="lazy" width="960" height="540"><figcaption><b>Where a round starts</b>Every round starts at the west end of the dispatch strip. The picker walks the aisles in first person.</figcaption></figure>
-    <figure><img src="assets/shots/session-aim.jpg" alt="Picking" loading="lazy" width="960" height="540"><figcaption><b>Picking</b>Crosshair on the pallet, its address above it, the current order line on the handheld scanner.</figcaption></figure>
+    <figure><img src="assets/shots/session-aim.jpg" alt="Picking" loading="lazy" width="960" height="540"><figcaption><b>Picking</b>The crosshair is on a pallet, with its address below. The handheld scanner confirms the pick in green and already shows the next order line.</figcaption></figure>
     <figure><img src="assets/shots/s1-path.jpg" alt="S1 · floor path" loading="lazy" width="960" height="540"><figcaption><b>S1 · floor path</b>One of four picking aids: arrows on the floor lead to the next pallet.</figcaption></figure>
     <figure><img src="assets/shots/s1-light-near.jpg" alt="S1 · shelf light" loading="lazy" width="960" height="540"><figcaption><b>S1 · shelf light</b>A light marks the right pallet. A wrong box is named on the scanner in red.</figcaption></figure>
-    <figure><img src="assets/shots/s2-ghost.jpg" alt="S2 · leaderboard and ghost" loading="lazy" width="960" height="540"><figcaption><b>S2 · leaderboard and ghost</b>Points, a leaderboard of earlier players and a glowing ghost: the best earlier player on their own route.</figcaption></figure>
+    <figure><img src="assets/shots/s2-ghost.jpg" alt="S2 · leaderboard and ghost" loading="lazy" width="960" height="540"><figcaption><b>S2 · leaderboard and ghost</b>Points, a leaderboard of earlier players (here test players) and a glowing ghost: the best earlier player on their own route.</figcaption></figure>
     <figure><img src="assets/shots/s2-goal.jpg" alt="S2 · own goal" loading="lazy" width="960" height="540"><figcaption><b>S2 · own goal</b>In version D the picker sets their own goal, collects badges and sees who the order is for.</figcaption></figure>
     <figure><img src="assets/shots/s3-dim.jpg" alt="S3 · dim light" loading="lazy" width="960" height="540"><figcaption><b>S3 · dim light</b>Light and music change between rounds; the camera exposure stays the same.</figcaption></figure>
     <figure><img src="assets/shots/s4-scan-first.jpg" alt="S4 · scan check" loading="lazy" width="960" height="540"><figcaption><b>S4 · scan check</b>With the scan check every box is scanned before it is taken, so a wrong box cannot be picked.</figcaption></figure>
@@ -315,11 +315,17 @@ footer{
 <section id="wiki">
   <h2>Project wiki</h2>
   <div class="wiki">
-    <a href="wiki/"><b>Start here</b><span>What Pickology is, the six studies at a glance, who is who and where things are.</span></a>
-    <a href="wiki/Picture-tour.html"><b>Picture tour</b><span>About 80 pictures with explanations: the hall, the people, one session step by step, and every study.</span></a>
-    <a href="wiki/Play-the-game.html"><b>Play the game</b><span>Starting the test build, the setup screen, the controls, and what is special in each study.</span></a>
+    <a href="wiki/"><b>Start here</b><span>What Pickology is, the six studies at a glance, the status of the project and who is who.</span></a>
+    <a href="wiki/Picture-tour.html"><b>Picture tour</b><span>About 75 pictures with explanations: the hall, the people, one session step by step, and every study.</span></a>
+    <a href="wiki/Play-the-game.html"><b>Play the game</b><span>Starting the test build, the setup screen, the controls, what is special in each study, and the VR mode (a trial).</span></a>
     <a href="wiki/Studies-and-rounds.html"><b>Studies and rounds</b><span>S1 to S6: what stays the same in every round, the conditions of each study and their order.</span></a>
+    <a href="wiki/Questionnaires-and-scores.html"><b>Questionnaires and scores</b><span>What each questionnaire measures, where it comes from, and how the answers become a score.</span></a>
+    <a href="wiki/From-data-to-results.html"><b>From data to results</b><span>What is left out, what each study compares, and how it is tested.</span></a>
+    <a href="wiki/Data-and-privacy.html"><b>Data and privacy</b><span>Codes instead of names, where the data are stored, who can see them and how they are deleted.</span></a>
+    <a href="wiki/The-hall-and-its-people.html"><b>The hall and its people</b><span>The building in numbers, what the six workers do and when, and why they are there.</span></a>
+    <a href="wiki/How-it-is-built.html"><b>How it is built and checked</b><span>One program for six studies, the tests and test bots, the versions of the game and what changed when.</span></a>
     <a href="wiki/Lab-procedure.html"><b>Lab procedure</b><span>A session in the lab, step by step: install, ground rules, S3/S4 notes and the two-PC S6 sessions.</span></a>
+    <a href="wiki/EEG-sessions.html"><b>EEG sessions</b><span>The optional EEG recording: the markers from the game, the cap and the steps of a session.</span></a>
     <a href="wiki/Play-the-game.html#8-presenter-tools-talks-and-demos"><b>Presenting the game</b><span>For talks: the DEMO tour (code TEST-DEMO-01), the autopilot and the presenter keys, with pictures.</span></a>
     <a href="wiki/Glossary.html"><b>Glossary</b><span>Codes, condition IDs, the warehouse task and the game elements, in a few plain words each.</span></a>
     <a href="wiki/Testing-checklist.html"><b>Testing checklist</b><span>For testers: what to look at in a new build, how to report a problem and send the session files.</span></a>
@@ -330,8 +336,18 @@ footer{
 <section>
   <h2>Where it stands</h2>
   <div class="status">
-    <p><b>Built.</b> All six studies and their pilots run in the game, tested end to end by test bots that play whole sessions like a person; the hall and its people are final (world freeze, December 2026).</p>
-    <p><b>Next.</b> The ethics application, then lab pilots on the two lab PCs, then the studies themselves. Dates follow from the approval.</p>
+    <p><b>Built.</b> All six studies and their pilots run in the game, tested end to end by test bots that play whole sessions like a person; the hall and its people are final (world freeze, December 2026). Two extras that no study uses: a VR mode for the lab's headset, which is still being tested, and a phone demo (Android) in which the game plays by itself and saves nothing.</p>
+    <p><b>Next.</b> Play-tests of whole sessions by the team, then lab pilots on the two lab PCs, then the studies themselves. No session with participants takes place before the ethics approval, and all dates follow from it.</p>
+  </div>
+</section>
+
+<section id="questions">
+  <h2>Questions</h2>
+  <div class="status">
+    <p><b>Can I play it?</b> There is no public download. Colleagues who test the game get a test version from Sasan (Windows PC, mouse and keyboard). The <a href="#demo">demo video</a> shows every condition of S1 to S4.</p>
+    <p><b>Can I take part?</b> Not yet. The studies have not started and there is no sign-up. The participants will be students. If you might be one of them, please do not read the wiki or watch the video.</p>
+    <p><b>Is it in virtual reality?</b> The studies use a normal screen with mouse and keyboard. A VR mode for the lab's headset is being tried out; it is not part of any study.</p>
+    <p><b>What is recorded in a study?</b> What happens in the game and the answers to the questions, under a code and never under a name; EEG only if the person agrees. No camera and no microphone. More on the page <a href="wiki/Data-and-privacy.html">Data and privacy</a>. This website itself collects no study data.</p>
   </div>
 </section>
 
@@ -342,7 +358,7 @@ footer{
       <span class="pipe-n">01</span>
       <div>
         <h3>Score the scenario</h3>
-        <p>Candidate scenarios are scored against Octalysis's eight core drives and filtered with multi-criteria decision methods — before anyone spends time building one.</p>
+        <p>Candidate scenarios are scored against Octalysis's eight core drives and filtered with multi-criteria decision methods — before anyone spends time building one. So far the four game versions of S2 and the three team modes of S6 have draft scores; they rate the design and are not a result.</p>
       </div>
     </li>
     <li class="pipe-item">
@@ -356,7 +372,7 @@ footer{
       <span class="pipe-n">03</span>
       <div>
         <h3>Run it and measure</h3>
-        <p>Students play the game in the lab, one condition per round, in an order that is balanced across people. The order-picking KPIs, the questionnaires and, if a participant agrees, EEG markers show what each scenario actually changed, not just what it was designed to change.</p>
+        <p>Students play the game in the lab, one condition per round, in an order that is balanced across people. The order-picking KPIs, the questionnaires and, if a participant agrees, an EEG recording show what each scenario actually changed, not just what it was designed to change.</p>
       </div>
     </li>
     <li class="pipe-item">
@@ -382,12 +398,11 @@ footer{
       <img class="person-photo" src="assets/team-michael.jpg" alt="Portrait of Michael Becker" loading="lazy">
       <h3>Michael Becker</h3>
       <p class="role">Built the first version of the warehouse game (until May 2026)</p>
-      <a href="https://linkedin.com" target="_blank" rel="noopener">linkedin.com</a>
     </div>
     <div class="person">
       <img class="person-photo" src="assets/team-mohammadreza.jpg" alt="Portrait of Mohammadreza Rezaei" loading="lazy">
       <h3>Mohammadreza Rezaei</h3>
-      <p class="role">Research associate · co-experimenter: tests the game and runs the lab sessions</p>
+      <p class="role">Research associate · co-experimenter: tests the game and helps run the lab sessions</p>
       <a href="https://www.linkedin.com/in/mohammadreza-rezaei-a1134a338/" target="_blank" rel="noopener">linkedin.com/in/mohammadreza-rezaei</a>
     </div>
   </div>
@@ -425,6 +440,7 @@ footer{
 <footer>
   <span>© 2026 Pickology</span>
   <span>Part of <a href="https://hejrani.com" style="border-bottom:1px solid var(--rule)">hejrani.com</a> · Constructor University</span>
+  <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a>
 </footer>
 
 </div>

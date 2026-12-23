@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pickology.hejrani.com/wiki/EEG-sessions">
+<script>/* Older addresses of this site forward to pickology.hejrani.com (same page). */(function(l){var h=l.hostname;if(h!=="pickology.hejrani.com"&&(/\.hejrani\.com$/.test(h)||/^[^.]+\.pages\.dev$/.test(h)))l.replace("https://pickology.hejrani.com"+l.pathname.replace(/^\/pickology(?=\/|$)/,"")+l.search+l.hash)})(location)</script>
+<title>EEG sessions - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .3rem;border:1px solid var(--rule);background:#dde1de}
+p:has(> img) + p em:only-child{color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html" aria-current=page>EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="eeg-sessions">EEG sessions</h1>
+<p><em>How a session with the EEG headset runs, what the game sends to the recording, and what the recording is for. For the person who runs a lab session and for researchers. EEG is an optional extra: the main research questions do not depend on it.</em></p>
+<p><em>State of 23 Dec 2026: the game's side is built and tested with a receiving program on the same PC. <strong>It has not been tried with the lab's headset yet;</strong> that happens in the dry runs (P0). No participant is recorded before the university's data protection officer has agreed to the EEG recording. Times are estimates, and the lab protocol wins if this page differs from it.</em></p>
+<h2 id="1-in-short">1. In short</h2>
+<ul><li>
+<strong>Who:</strong> only people who said yes to EEG on the consent form. The headset can come off at any time, and the session goes on without it. One EEG participant at a time.
+</li><li>
+<strong>Which studies:</strong> possible in every session; for S6 it is still to be confirmed.
+</li><li>
+<strong>Device:</strong> the lab's Emotiv Flex, a cap with up to 32 sensors on felt pads wet with salt water (saline). The recording program is EmotivPRO.
+</li><li>
+<strong>The game sends time markers</strong> to the recording, for example "round 4 starts" or "correct pick". Later they tell which part of the brain signal belongs to which moment of the game.
+</li><li>
+<strong>Extra time:</strong> up to 30 minutes for the fitting and about 2.5 minutes for the resting measurement.
+</li></ul>
+<h2 id="2-what-the-game-does">2. What the game does</h2>
+<ol><li>
+It opens a marker stream called <code>UW_Markers</code> (Lab Streaming Layer, LSL). This is switched on per PC in the lab file with the line <code>EegMarkers=1</code>.
+</li><li>
+If "EEG" is Yes on the setup screen, the session begins with a <strong>resting measurement</strong>: 1 minute with open eyes on a grey cross, 1 minute with closed eyes, and a soft tone at the end.
+</li><li>
+During the session it sends a number for every important event. Each marker is also a line in the session file (<code>eeg_marker</code>), so that the two recordings can be laid on top of each other later.
+</li></ol>
+<p><strong>The numbers:</strong> 100 × round + event. A correct pick (40) in round 4 is 440. Events that belong to no round have round 0.</p>
+<table><thead><tr><th>Event numbers</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>10, 11, 12</td><td>EEG session starts; session ends; test marker</td></tr>
+<tr><td>13, 14, 15</td><td>Resting measurement: eyes open, eyes closed, end</td></tr>
+<tr><td>20–29</td><td>Screens: welcome, round card, instructions, result, start and end of questions, a page of answers sent, comfort rating, stop offer, last screen</td></tr>
+<tr><td>30, 31, 32</td><td>Round starts; round ends; order delivered</td></tr>
+<tr><td>40, 41, 42</td><td>Correct pick; wrong pick; the same wrong box clicked again</td></tr>
+<tr><td>43, 44</td><td>List opened; list closed</td></tr>
+<tr><td>50, 51, 52</td><td>Pause; goes on; wants to stop</td></tr>
+<tr><td>60–66</td><td>Game elements in S2, S5 and S6: score, leaderboard, goal, badge, meaning card, choice of the extra round, ghost</td></tr>
+<tr><td>90</td><td>The experimenter marked a moment that may disturb the EEG</td></tr>
+</tbody></table>
+<p>Only numbers go over the network, never a code or a name.</p>
+<h2 id="3-before-the-first-eeg-day">3. Before the first EEG day</h2>
+<ol><li>
+EmotivPRO is installed and signed in with the lab's account and a paid licence (the free version cannot export).
+</li><li>
+<strong>Cloud copy off:</strong> in EmotivPRO, Settings → Recording → opt out. EEG recordings stay on the lab PC and in the encrypted backup. Data sharing with the maker stays off too.
+</li><li>
+The PC does not go to sleep during a recording.
+</li><li>
+<code>EegMarkers=1</code> is in the lab file of the PC with the headset, and only there.
+</li><li>
+Try the marker link once with a <code>TEST-</code> session (section 5, steps 1 to 4).
+</li><li>
+Ready on the table: saline, a glass, a pipette, a fresh set of felt pads for each person, a measuring tape, towels, a comb and water.
+</li></ol>
+<h2 id="4-fitting-the-cap-about-15-30-minutes">4. Fitting the cap (about 15–30 minutes)</h2>
+<ol><li>
+Check the consent form: EEG is ticked Yes, and so is the statement about the skin of the head and allergies. Without both, no EEG.
+</li><li>
+Soak the felt pads in saline before the person arrives, squeeze them out and put them into the sensors.
+</li><li>
+Measure the head and take the closest cap size: 54, 56 or 58 cm.
+</li><li>
+Put the cap on: middle sensor (Cz) in the centre, front sensors just above the eyebrows, ears through the holes. Hair is loose and has no conditioner in it.
+</li><li>
+Switch the headset on, connect it in EmotivPRO and open the contact map. <strong>The two reference sensors first,</strong> then all others. Add a few drops of saline through the hole on top of a sensor that is not green. Never soak a pad while the cap is on the head.
+</li><li>
+<strong>Go,</strong> when the references and the sensors Fz, Cz, Pz, F3, F4, P3 and P4 are green and at least 28 of the 32 sensors are green (our own rule, to be adjusted in P0).
+</li><li>
+<strong>Stop after about 30 minutes</strong> without a good signal, or as soon as the person wants to. Then offer the session without EEG.
+</li></ol>
+<p>Say: "The headset may press a little. Tell me at any time if it is uncomfortable. You can ask me to take it off at any time, and we continue without it."</p>
+<h2 id="5-recording-and-session">5. Recording and session</h2>
+<ol><li>
+Start the game, so that its marker stream exists.
+</li><li>
+In EmotivPRO start the recording. Recording name: <code>UW</code>, the study and the code, for example <code>UW S1 P012</code>. Subject ID: the code. <strong>Nothing else,</strong> no name and no birth date. Do not tick "Include baseline": the game has its own resting measurement.
+</li><li>
+Connect the markers, after the recording has started: Settings → Lab Streaming Layer → Inlet → <code>UW_Markers</code> → Connect.
+</li><li>
+On the game's setup screen the EEG line must say "EmotivPRO is listening". Press <strong>Send test marker</strong>: a 12 must appear in the recording.
+</li><li>
+Fill in the setup with EEG = Yes and press <strong>Start session</strong>. If the game says that EmotivPRO is not listening, repeat step 3.
+</li><li>
+During the resting measurement keep the room quiet and do not talk to the person. Give a sign if they did not hear the tone.
+</li><li>
+During the questions after each round, look at the contact map. If a sensor turns orange, add a few drops of saline.
+</li><li>
+If you have to touch the cap during a round, or the person talks, press the experimenter's mark key. Nothing shows on the screen; the analysis can leave this moment out.
+</li><li>
+<strong>If the person wants the headset off:</strong> pause the game, stop and save the recording, take the cap off, and go on without EEG. Write only the round on the day sheet.
+</li><li>
+When the game shows "Thank you", stop the recording. Take the cap off gently and offer a towel, a comb and water.
+</li></ol>
+<h2 id="6-after-the-session">6. After the session</h2>
+<ul><li>
+Take the felt pads out of the sensors, rinse and dry the sensors, and wash the cap with a mild shampoo. No disinfectant on the cap. A wet cap cannot be used for the next person, so plan EEG sessions far enough apart.
+</li><li>
+<strong>At the end of the day:</strong> export every recording as CSV into the encrypted backup, next to the session files. Open each export once and check that the markers are in it. Only then delete the recording in EmotivPRO.
+</li></ul>
+<h2 id="7-what-the-recording-is-for">7. What the recording is for</h2>
+<ul><li>
+<strong>Per round, not per moment.</strong> The plan is to compare whole rounds, as a rough sign of mental load, next to the workload questions. The exact measures are not decided yet. They will be fixed in the analysis plan before the data are looked at.
+</li><li>
+<strong>Always for groups.</strong> A cap like this gives a rough signal. It never says anything about one person.
+</li><li>
+<strong>No mood reading.</strong> The ready-made values of the maker, such as "stress" or "engagement", are not used.
+</li><li>
+<strong>Matching the two recordings:</strong> a script compares the markers in the EEG export with the marker lines in the session file and gives every game event its time in the EEG.
+</li></ul>
+<h2 id="8-if-something-does-not-work">8. If something does not work</h2>
+<table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody>
+<tr><td>The setup shows no EEG line</td><td>EEG markers are off on this PC: <code>EegMarkers=1</code> is missing in the lab file</td></tr>
+<tr><td>"NOTHING is listening"</td><td>Is the recording running? Connect the inlet again (section 5, step 3)</td></tr>
+<tr><td>"NOT available"</td><td>The file <code>lsl.dll</code> is missing or broken in the game's folder. Tell Sasan. The session can run without EEG</td></tr>
+<tr><td>The game stops at "EmotivPRO is not listening"</td><td>Connect it and press <strong>Start session</strong> again. A second press without the connection starts the session without markers in the recording</td></tr>
+<tr><td>A sensor stays orange or red</td><td>Part the hair, add saline, press the sensor lightly. After 30 minutes in total: go on without EEG</td></tr>
+</tbody></table>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
+</body>
+</html>

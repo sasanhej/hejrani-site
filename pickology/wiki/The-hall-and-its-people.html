@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pickology.hejrani.com/wiki/The-hall-and-its-people">
+<script>/* Older addresses of this site forward to pickology.hejrani.com (same page). */(function(l){var h=l.hostname;if(h!=="pickology.hejrani.com"&&(/\.hejrani\.com$/.test(h)||/^[^.]+\.pages\.dev$/.test(h)))l.replace("https://pickology.hejrani.com"+l.pathname.replace(/^\/pickology(?=\/|$)/,"")+l.search+l.hash)})(location)</script>
+<title>The hall and its people - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .3rem;border:1px solid var(--rule);background:#dde1de}
+p:has(> img) + p em:only-child{color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html" aria-current=page>The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="the-hall-and-its-people">The hall and its people</h1>
+<p><em>The virtual warehouse in numbers, the six people who work in it, and why they are there. For readers who want to know what a participant sees and hears around the task. Facts come from the game's code and data files (23 Dec 2026). Many more pictures: <a href="Picture-tour.html">Picture tour</a>.</em></p>
+<h2 id="1-the-building">1. The building</h2>
+<p><img src="images/hall-plan.jpg" alt="The hall from straight above, without its roof" loading="lazy"> <em>The hall from straight above, without its roof. South is at the top, west on the left: the dock doors with three trailers outside, below them the blue dispatch strip, then the racks.</em></p>
+<table><thead><tr><th>What</th><th>Size and number</th></tr></thead><tbody>
+<tr><td>Hall</td><td>64 × 60 m, walls 13.2 m high</td></tr>
+<tr><td>Racks</td><td>Ten rows of pallet racks, 8 m high, set up as five double rows. Each row has three blocks with cross aisles between them</td></tr>
+<tr><td>Aisles</td><td>Six, numbered from west (1) to east (6)</td></tr>
+<tr><td>Storage places</td><td>960, on four levels: 240 on the floor level and 720 above</td></tr>
+<tr><td>Goods</td><td>1,000 products (ten kinds of dry food, such as rice, pasta and beans) with labels made for the game; 960 of them are in the racks, one product per place</td></tr>
+<tr><td>Dispatch strip</td><td>The blue strip along the south side of all the racks, about 37 × 4 m</td></tr>
+<tr><td>Dock doors</td><td>Eight in the south wall: doors 1–3 for receiving, doors 4–8 for outbound goods. Doors 2 and 8 are open with a trailer behind them; a third trailer stands at the closed door 5</td></tr>
+</tbody></table>
+<ul><li>
+<strong>A round's way:</strong> every round starts at the west end of the blue strip and ends when the player walks back into the strip, anywhere along it. So no aisle is at a disadvantage on the way back.
+</li><li>
+<strong>How far a round is:</strong> the shortest possible walk is about 235–243 m for a list of 30 lines and 244–247 m for a list of 40 lines (S6, shared by two players). Within one study the lists differ by at most 2.2 %.
+</li><li>
+<strong>Addresses:</strong> <code>3-17</code> means aisle 3, place 17, on the floor level. The numbers follow one S-shaped walk through all aisles: up aisle 1, down aisle 2, and so on. Along this walk odd places are on the left and even places on the right. Aisles 1 and 6 run along the outside of the racks and have places on the right only, so all their numbers are even.
+</li><li>
+<strong>Pallets:</strong> the cartons lie in the interlocked patterns of real pallets. A pick takes cartons off the pallet. Each round starts with full pallets again: at least twice what the list takes. The pallets on the upper levels are reserves; nobody picks from them.
+</li><li>
+<strong>Yellow guardrails and a conveyor</strong> separate the player's area (racks and dispatch strip) from the docks and the pack area. The player cannot cross them, and the workers stay behind them.
+</li></ul>
+<h2 id="2-the-same-for-everyone">2. The same for everyone</h2>
+<p>The hall is part of the measuring instrument. If it were different for two people, a difference in their results could come from the hall. So it is built from the same data at every start:</p>
+<ul><li>
+the same racks, products, pallets, props and light, and the same fixed camera exposure;
+</li><li>
+the same walking speed for everyone (4 m per second, faster than real walking);
+</li><li>
+the same hall sound, footsteps and device sounds at the same loudness;
+</li><li>
+the same six workers, who do the same things at the same moment of a round.
+</li></ul>
+<p>Only the factor of a study changes: for example the light and the music in S3, or the product labels in S4. Which factor belongs to which study: <a href="Studies-and-rounds.html">Studies and rounds</a>.</p>
+<p><strong>Signal colours are kept for signals.</strong> Green light means "pick here", cyan arrows are the floor path, red means a wrong box, gold is a score, blue is the dispatch strip and violet is the leader's ghost in S2. The hall itself is kept in neutral colours, and the workers and their tools carry none of these colours.</p>
+<h2 id="3-the-six-workers">3. The six workers</h2>
+<p>Each worker belongs to a small timetable that repeats during the round:</p>
+<table><thead><tr><th>Worker</th><th>Where</th><th>What repeats</th><th>One turn</th></tr></thead><tbody>
+<tr><td>Daniel (receiving)</td><td>Receiving dock, door 2</td><td>Takes a carton from the trailer, carries it about 13 m to the receiving pallet, walks back. Four cartons per turn; the pallet grows</td><td>3 min</td></tr>
+<tr><td>Jonas (receiving)</td><td>Check-in desk</td><td>Works at the desk, checks a waiting pallet, takes the delivery note from Daniel (scene H1) and brings it to Peter (scene H2)</td><td>3 min</td></tr>
+<tr><td>Peter (dock supervisor)</td><td>Dock office</td><td>Works at the planning board; meets Jonas at the office door</td><td>3 min</td></tr>
+<tr><td>Maria (loading)</td><td>Outbound dock, door 8</td><td>Pushes a wrapped pallet into the trailer with a hand pallet truck, comes back with the empty truck, later fetches the next pallet out</td><td>3 min 10 s</td></tr>
+<tr><td>Lena (packing)</td><td>Pack bench, near the east end of the strip</td><td>Packs at the bench, carries one parcel to the roll cage</td><td>40 s</td></tr>
+<tr><td>Elham (dispatch)</td><td>Order pallet, near the east end of the strip</td><td>Works at the pallet from two sides, with a handheld scanner</td><td>30 s</td></tr>
+</tbody></table>
+<ul><li>
+<strong>The clock</strong> starts with each round. Every group starts its timetable at a fixed point that depends only on the position of the round in the session. So the third round looks the same for everybody, whatever version they play in it.
+</li><li>
+<strong>The only reaction:</strong> when the player delivers, Elham steps up to the order pallet, works at it and walks back into her timetable.
+</li><li>
+<strong>In S6</strong> both PCs count from the same start, so both players see the same worker at the same place.
+</li><li>
+<strong>Names:</strong> the badges show first names chosen for the game, a job and the company name PICKOLOGY. A badge can be read only from one metre away or closer.
+</li></ul>
+<h2 id="4-why-they-are-there-and-what-they-never-do">4. Why they are there, and what they never do</h2>
+<p>They make the hall look like a place where people work. But movement at the edge of the view can also draw the eye and cause mistakes. So the workers follow strict rules, and automatic tests check most of them:</p>
+<ul><li>
+They never walk into an aisle or onto the dispatch strip.
+</li><li>
+They never look at, point to or walk to a shelf the player picks from.
+</li><li>
+They do not react to right or wrong picks, speed or score.
+</li><li>
+Near the player's area they take only short, calm steps, at most 1 m per second.
+</li></ul>
+<p>Whether participants look at them anyway is one of the points to watch in the pilots.</p>
+<h2 id="5-the-other-player-in-s6">5. The other player in S6</h2>
+<p>In S6 each player also sees the other player: a simple figure in a dark polo shirt and a dark cap, so it cannot be taken for one of the workers. A tag above it says "Player 1" in blue or "Player 2" in orange, never the code. Both players have the same figure, so it says nothing about who the other person is. More: <a href="Play-the-game.html">Play the game, section 5</a>.</p>
+<h2 id="6-world-freeze-and-what-changed-after-it">6. World freeze, and what changed after it</h2>
+<p>On 9 Dec 2026 the hall and its people were declared final for the whole data collection (the "world freeze"). Small repairs came after it, all before any session with a participant:</p>
+<table><thead><tr><th>Date</th><th>Change</th><th>Name in the data</th></tr></thead><tbody>
+<tr><td>9 Dec 2026</td><td>World freeze: the new hall with its six workers replaces the old hall</td><td>Hall <code>v2-uflow-blockout</code>, timetable <code>B3-2026-12-09c</code></td></tr>
+<tr><td>14 Dec 2026</td><td>Maria's truck turns more slowly, and her pallet goes on and off the truck only inside the trailer; Elham walks round the order pallet after a delivery, not through it</td><td>Timetable <code>B3-2026-12-14b</code></td></tr>
+<tr><td>22 Dec 2026</td><td>The planning board in front of Peter is there; before, he worked at an empty wall</td><td>(no new name)</td></tr>
+</tbody></table>
+<p>Every session file holds the name of the hall (<code>settings.layout_id</code>), the version of the timetable (<code>settings.workers_schedule</code>) and the workers' scenes (<code>world_event</code>), so the analysis can see which world a person played in.</p>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
+</body>
+</html>

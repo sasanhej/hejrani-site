@@ -35,13 +35,13 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html" aria-current=page>Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html" aria-current=page>Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
 <main class="wrap">
 <h1 id="studies-and-rounds">Studies and rounds</h1>
-<p><em>Team only: this page names design details that participants learn only at the end of their last session. Facts come from the study files <code>Data/Studies/*.study.json</code>, the questionnaire file <code>Data/Questionnaires/questionnaires.json</code> (version 5), the data dictionary <code>Data/DATA_DICTIONARY.md</code> and the ethics drafts (v0.6 of 2 Dec 2026). If this page and a study file differ, the study file wins.</em></p>
+<p><em>This page names design details that participants learn only at the end of their last session: if you might take part in one of the studies, please do not read on. Facts come from the study files <code>Data/Studies/*.study.json</code>, the questionnaire file <code>Data/Questionnaires/questionnaires.json</code> (version 8), the data dictionary <code>Data/DATA_DICTIONARY.md</code> and the ethics drafts (v0.6 of 2 Dec 2026). If this page and a study file differ, the study file wins.</em></p>
 <h2 id="same-in-every-round">Same in every round</h2>
 <ul><li>
-The same warehouse, hall, docks, lighting, pallets and product layout for everyone, and the same six hall workers doing the same things at the same round time (final since the world freeze of 9 Dec 2026, with small fixes to how two of them move on 14 Dec 2026). Sounds: a recorded warehouse hall, your footsteps, a soft cardboard "take" on every right pick (paper rounds too), soft ticks on buttons.
+The same warehouse, hall, docks, lighting, pallets and product layout for everyone, and the same six hall workers doing the same things at the same round time (<a href="The-hall-and-its-people.html">The hall and its people</a>; final since the world freeze of 9 Dec 2026; after it only fixes to how two of the workers move, 14 Dec 2026, and a planning board at the dock office, 22 Dec 2026). Sounds: a recorded warehouse hall, your footsteps, a soft cardboard "take" on every right pick (paper rounds too), soft ticks on buttons.
 </li><li>
 Only the studied factor changes between conditions: in S3 the light level and the sound (S3 has no hall sound), in S4 the labels and the scan check, in S6 the team rules. Nothing guides the picker except the aid of the round.
 </li><li>
@@ -51,7 +51,7 @@ A round ends at the blue dispatch strip in front of the dock with a neutral scen
 </li><li>
 After each round's questions (not after the last round) the participant chooses <strong>Continue</strong> or a <strong>1-minute break</strong>.
 </li><li>
-EEG sessions (optional in every session; S6 to confirm) start with a resting measurement before the welcome: about 2.5 minutes with its instructions (1 minute eyes open on a cross, 1 minute eyes closed).
+EEG sessions (optional in every session; S6 to confirm) start with a resting measurement before the welcome: about 2.5 minutes with its instructions (1 minute eyes open on a cross, 1 minute eyes closed). More: <a href="EEG-sessions.html">EEG sessions</a>.
 </li><li>
 A wrong box is never taken; the screen says so. Each round uses a different pick list of equal difficulty (shortest routes differ by about 1–2 %). Every study has its own measured lists (only the 5-line practice lists 1–3 are shared), so nobody who takes part twice replays a measured list.
 </li><li>
@@ -77,7 +77,7 @@ A wrong box is never taken; the screen says so. Each round uses a different pick
 </tbody></table>
 <p><strong>Main measure:</strong> time per order line, each aid against "scanner alone". Also errors (counted as distinct slips: a repeat click on the same wrong box within 2 s is not a new slip), detour (walked ÷ shortest distance), workload, usability.</p>
 <h2 id="s2-gamification-also-pilot-p2">S2: gamification (also pilot P2)</h2>
-<p><img src="images/s2-ghost.jpg" alt="Version C: points, the leaderboard (top right) and the glowing ghost of the best earlier player" loading="lazy"> <em>Version C: points, the leaderboard (top right) and the glowing ghost of the best earlier player.</em></p>
+<p><img src="images/s2-ghost.jpg" alt="Version C: points, the leaderboard (top right) and the ghost" loading="lazy"> <em>Version C: points, the leaderboard (top right) and the glowing ghost of the best earlier player, who walks their own route.</em></p>
 <p><img src="images/s2-goal.jpg" alt="Version D: the participant sets their own goal" loading="lazy"> <em>Version D: the participant sets their own goal. All versions and their result screens: <a href="Picture-tour.html">Picture tour, S2</a>.</em></p>
 <p>All S2 rounds use the scanner. <strong>Practice:</strong> 5 lines in Version A (list 2). Then:</p>
 <table><thead><tr><th>Condition ID</th><th>Version</th><th>What is added</th></tr></thead><tbody>
@@ -149,6 +149,7 @@ No questions at the start. <strong>Practice:</strong> 5 lines in Version A (list
 </li><li>
 New measured lists, not the S2 ones, so nobody replays a known order.
 </li></ul>
+<p><strong>Main measure:</strong> how each person's interest/enjoyment (IMI) changes from S2 to S5: does the effect of the versions stay or fade?</p>
 <h2 id="s6-teams-of-2">S6: teams of 2</h2>
 <p>Two people on the two PCs (one hosts, one joins) pick one shared order together. Each player has their own code and their own session file. All rounds use the shared scanner list (no paper list), the usual light and the hall sound.</p>
 <p><strong>Practice (not analysed):</strong> 5 lines together on a shared list without a score (list 2).</p>
@@ -181,7 +182,7 @@ A pause stops the game only for the player who pauses; the team's clock runs. If
 </li><li>
 No bonus round.
 </li></ul>
-<p><strong>Main measures:</strong> team time, the share of lines per player, conflicts and duplicate trips, distance walked per player, scores, the team questionnaire.</p>
+<p><strong>Main measures:</strong> team time, the share of lines per player, conflicts and duplicate trips, distance walked per player, scores; and each player's own answers after every round: enjoyment (IMI), workload, playing together (GEQ) and sharing the work.</p>
 <h2 id="comfort-question-and-stop-offer">Comfort question and stop offer</h2>
 <p><em>The comfort rating after every round, adapted from the Fast Motion Sickness Scale (Keshavarz &amp; Hecht, 2011).</em></p>
 <p>First thing after every round, the practice rounds and the bonus round included: the comfort rating from 0 to 20 (higher = more sick). There is no Skip button.</p>
@@ -198,7 +199,7 @@ No bonus round.
 <tr><td>Comfort 0–20 (<code>comfort</code>)</td><td>1</td><td>Every round, first</td><td>Every round, first</td><td>Every round, first</td><td>Every round, first</td><td>Every round, first</td><td>Every round, first</td></tr>
 <tr><td>NASA-TLX, raw (<code>tlx</code>)</td><td>6</td><td>Each measured round</td><td>Each measured round</td><td>Each measured round</td><td>Each measured round</td><td>Each measured round</td><td>Each measured round</td></tr>
 <tr><td>System Usability Scale (<code>sus</code>)</td><td>10</td><td>Each measured round</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td>IMI interest/enjoyment (<code>imi</code>)</td><td>7</td><td>–</td><td>Each measured round</td><td>–</td><td>–</td><td>Each measured round</td><td>–</td></tr>
+<tr><td>IMI interest/enjoyment (<code>imi</code>)</td><td>7</td><td>–</td><td>Each measured round</td><td>–</td><td>–</td><td>Each measured round</td><td>Each measured round</td></tr>
 <tr><td>Octalysis core drives (<code>core_drives</code>)</td><td>8</td><td>–</td><td>Each measured round</td><td>–</td><td>–</td><td>Each measured round</td><td>–</td></tr>
 <tr><td>Mood (<code>mood</code>)</td><td>2</td><td>–</td><td>–</td><td>Each measured round</td><td>–</td><td>–</td><td>–</td></tr>
 <tr><td>GEQ Social Presence Module (<code>geq_social</code>)</td><td>17</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Each measured round</td></tr>
@@ -211,25 +212,35 @@ No bonus round.
 </tbody></table>
 <p><strong>Per block, in the order on screen:</strong></p>
 <table><thead><tr><th>Study</th><th>Start</th><th>After practice</th><th>After each measured round</th><th>After the bonus round</th><th>End</th></tr></thead><tbody>
+<tr><td>S1, P1</td><td>background</td><td>comfort</td><td>comfort, NASA-TLX, System Usability Scale</td><td>–</td><td>open comments (P1: then the pilot question)</td></tr>
+<tr><td>S2, P2</td><td>background (S2: new participants only), HEXAD</td><td>comfort</td><td>comfort, NASA-TLX, IMI, core drives</td><td>comfort</td><td>ranking, Player Experience Inventory, open comments (P2: then the pilot question)</td></tr>
 <tr><td>S3</td><td>background</td><td>comfort</td><td>comfort, NASA-TLX, mood</td><td>–</td><td>open comments</td></tr>
 <tr><td>S4</td><td>background</td><td>comfort</td><td>comfort, NASA-TLX</td><td>–</td><td>open comments</td></tr>
 <tr><td>S5</td><td>–</td><td>comfort</td><td>comfort, NASA-TLX, IMI, core drives</td><td>comfort</td><td>ranking, open comments</td></tr>
-<tr><td>S6</td><td>background</td><td>comfort</td><td>comfort, NASA-TLX, GEQ Social Presence Module, sharing the work</td><td>–</td><td>ranking of the three rounds, open comments</td></tr>
+<tr><td>S6</td><td>background</td><td>comfort</td><td>comfort, NASA-TLX, IMI, GEQ Social Presence Module, sharing the work</td><td>–</td><td>ranking of the three rounds, open comments</td></tr>
 </tbody></table>
 <ul><li>
-<strong>Mood</strong> (S3): the two dimensions of the Self-Assessment Manikin, pleasure and arousal, 1–9, with words instead of the pictures. Source check pending.
+<strong>NASA-TLX:</strong> after the practice, one page explains the six scales; it comes once per session.
 </li><li>
-<strong>GEQ Social Presence Module</strong> (S6): 17 items about the other player, all on one screen, rated 0 to 4, from the Game Experience Questionnaire; about 1–1.5 minutes. A permission e-mail to the authors is drafted (Sasan sends it).
+<strong>Order of the items:</strong> HEXAD, the core drives and the Player Experience Inventory (since 23 Dec 2026) come in a random order for each person, the same every time this person sees them. The versions or rounds in the two rankings are also shown in random order. All other questions have a fixed order.
+</li><li>
+<strong>HEXAD</strong> (S2, P2): the modified version of 2019 (Tondello et al.), since 14 Dec 2026.
+</li><li>
+<strong>Mood</strong> (S3): the two dimensions of the Self-Assessment Manikin, pleasure and arousal, 1–9, with words instead of the pictures. The two questions were written for this study; sources checked on 14 Dec 2026.
+</li><li>
+<strong>GEQ Social Presence Module</strong> (S6): 17 items about the other player, all on one screen, rated 0 to 4, from the Game Experience Questionnaire; about 1–1.5 minutes. Used with the authors' permission (6 December 2026).
 </li><li>
 <strong>Sharing the work</strong> (S6): one self-written item, "The work was shared fairly between us.", 0–4.
 </li><li>
+<strong>Enjoyment in S6:</strong> the 7 IMI items after each S6 round were added on 23 Dec 2026 (S6 study file version 2). A build older than that does not ask them.
+</li><li>
 Each S6 player answers on their own PC.
 </li></ul>
-<p>Each questionnaire is on one screen (HEXAD on three). Questionnaire time: about 12–17 minutes in S1, 22–26 minutes in S2. Texts: <code>Data/Questionnaires/questionnaires.json</code>.</p>
+<p>Each questionnaire is on one screen, except HEXAD (three screens) and the background questions (one per screen). Questionnaire time: about 12–17 minutes in S1, 22–26 minutes in S2. Texts: <code>Data/Questionnaires/questionnaires.json</code>. What each questionnaire measures, its source and how it is scored: <a href="Questionnaires-and-scores.html">Questionnaires and scores</a>.</p>
 <h2 id="round-numbers-in-the-data">Round numbers in the data</h2>
 <p>The session file counts practice rounds too: in S1 the practice rounds are rounds 1 and 2 and the measured rounds are 3–6; in S2 the practice is round 1, Version A round 2, the versions rounds 3–5 and the bonus round 6. S3 and S4 count as S1, S5 as S2. In S6 the practice is round 1 and the three measured rounds are 2–4. Each round's <code>round_start</code> line says its <code>kind</code> (<code>practice</code>, <code>baseline</code>, <code>main</code>, <code>bonus</code>) and <code>condition_id</code>.</p>
 <h2 id="what-the-game-records">What the game records</h2>
-<p>Positions 5 times a second, every click, picks and wrong picks, paper-list scrolling, comfort settings and text size, frame rate, every answer and the comfort ratings, breaks, the end-of-round scene, EEG markers and the resting measurement (EEG sessions). All under the code. Also: when the game window loses the front place (<code>window_focus</code>) and when the game takes the mouse back (<code>mouse_capture</code>).</p>
+<p>Positions 5 times a second, every click, picks and wrong picks, paper-list scrolling, comfort settings and text size, frame rate, every answer and the comfort ratings, breaks, the end-of-round scene, EEG markers and the resting measurement (EEG sessions). All under the code. Also: when the game window loses the front place (<code>window_focus</code>) and when the game takes the mouse back (<code>mouse_capture</code>), and the timetable of the hall workers (<code>world_event</code>).</p>
 <ul><li>
 <strong>S3:</strong> the light level and the sound of each round (<code>round_start</code>).
 </li><li>
@@ -237,10 +248,10 @@ Each S6 player answers on their own PC.
 </li><li>
 <strong>S6:</strong> each PC writes its own file with the random team ID and the player slot (1 = host, 2 = joining PC). Team events: <code>team_join</code>, <code>team_round</code>, <code>teammate_pick</code>, <code>claim_lost</code>, <code>team_score</code>, <code>clock_sync</code> (joining PC only) and <code>team_left</code>.
 </li></ul>
-<p>Full list: <code>Data/DATA_DICTIONARY.md</code>.</p>
+<p>Full list: <code>Data/DATA_DICTIONARY.md</code>. Who can see the data, and how they are deleted: <a href="Data-and-privacy.html">Data and privacy</a>. What is compared in each study, and how it is tested: <a href="From-data-to-results.html">From data to results</a>.</p>
 <h2 id="ethics">Ethics</h2>
 <p>S1–S6 are in <strong>one ethics application</strong> (Sasan, 1 Dec 2026; drafts v0.6 of 2 Dec 2026). S3, S4 and S6 recruit new students for one session each and give them the full debrief at the end of that session. Only S1 → S2 → S5 is a series of sessions.</p>
 </main>
-<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
 </body>
 </html>

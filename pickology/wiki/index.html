@@ -35,7 +35,7 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html" aria-current=page>Home</a><a href="Picture-tour.html">Picture tour</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html" aria-current=page>Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
 <main class="wrap">
 <h1 id="pickology">Pickology</h1>
 <p><em>The public pages of the project wiki of Pickology (internally "UW"), a research game in a PhD project at Constructor University, Bremen. They are generated from the team's wiki; access details, internal addresses and team members' details are left out. <strong>The pages describe the study design in full: if you might take part in one of the studies, please do not read on</strong> (the sign-up asks whether you have read them).</em></p>
@@ -46,15 +46,17 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <ul><li>
 A game engine (version 5.8), C++ with Slate screens. Windows, mouse and keyboard.
 </li><li>
+Two extras that no study uses: a VR mode for the lab's HTC VIVE Pro 2 headset (still being tested), and an Android demo for phones that only shows the game playing by itself and saves nothing.
+</li><li>
 A warehouse with 960 storage places in 6 aisles, inside a distribution hall: a receiving dock (doors 1-3) on one side, a pack-and-ship area and an outbound dock (doors 4-8) on the other. Goods sit on pallets in real carton patterns; you pick cartons from the floor level.
 </li><li>
-Six hall workers go about their jobs on a fixed timetable: unloading a trailer, checking deliveries, packing, loading, dispatching. They do the same things at the same round time for everyone and never point the way. The hall and the people are final since the world freeze of 9 Dec 2026 (small fixes to how two of them move on 14 Dec 2026).
+Six hall workers go about their jobs on a fixed timetable: unloading a trailer, checking deliveries, packing, loading, dispatching. They do the same things at the same round time for everyone and never point the way. The hall and the people are final since the world freeze of 9 Dec 2026 (after it only small additions: fixes to how two of the workers move, 14 Dec 2026, and a planning board at the dock office, 22 Dec 2026).
 </li><li>
 Orders (pick lists) of 30 lines in measured rounds, 5 lines in practice rounds. S6: one shared list of 40 lines for two players.
 </li><li>
 S6 is played by two people on the two lab PCs: one PC hosts, the other joins over the lab network.
 </li><li>
-Data: one session file per session on the PC (the master copy), plus a live copy in the cloud (one database per study, in the EU). <strong>Codes only, never names.</strong>
+Data: one session file per session on the PC (the master copy), plus a live copy in the cloud (one database per study, in the EU). <strong>Codes only, never names.</strong> More: <a href="Data-and-privacy.html">Data and privacy</a>.
 </li></ul>
 <h2 id="the-studies">The studies</h2>
 <table><thead><tr><th>Study</th><th>What it asks</th><th>Who</th><th>Order</th></tr></thead><tbody>
@@ -70,21 +72,23 @@ Data: one session file per session on the PC (the master copy), plus a live copy
 <tr><td><strong>S6 Teams of 2</strong></td><td>When two pickers share one order list, how do they split the work, and how do a team score or an own score change team results, fairness and enjoyment?</td><td>12–20 pairs of new students (24–40)</td><td>After its pilot</td></tr>
 </tbody></table>
 <p>Dates follow from the ethics approval. Only S1 → S2 → S5 is a series of sessions; S3, S4 and S6 have one session each with new students. Details: <a href="Studies-and-rounds.html">Studies and rounds</a>.</p>
-<h2 id="status-5-dec-2026">Status (5 Dec 2026)</h2>
+<h2 id="status-23-dec-2026">Status (23 Dec 2026)</h2>
 <ul><li>
-<strong>All six studies S1–S6 and the pilots P1/P2 are built and playable on <code>main</code></strong> (latest <code>803c233</code>). S3, S4 and S5 were built on 1 Dec 2026, S6 (two PCs) on 2 Dec 2026. Milestone M1 "S1 and S2 built" was reached on 1 Dec 2026 (tag <code>s2-built-2026-12-01</code>).
+<strong>All six studies S1–S6 and the pilots P1/P2 are built and playable on <code>main</code></strong> (newest game change: 23 Dec 2026). S3, S4 and S5 were built on 1 Dec 2026, S6 (two PCs) on 2 Dec 2026. Milestone M1 "S1 and S2 built" was reached on 1 Dec 2026 (tag <code>s2-built-2026-12-01</code>).
 </li><li>
-<strong>Current builds (5 Dec 2026, <code>803c233</code>):</strong> the test build and the study build; the zip for testers is <code>UW test build S1-S6 (803c233).zip</code>.
+<strong>New since 5 Dec 2026:</strong> the new hall with its six workers (final since 9 Dec), the name Pickology on the game's screens (9 Dec), presenter tools and the DEMO tour for talks (9 Dec), the Android demo and the VR mode (14 Dec; the VR mode was made more robust on 21 and 22 Dec), questionnaire file version 8 (23 Dec), the enjoyment questions after each S6 round (23 Dec), and two repairs in S6: a pause stops only the player who pauses, and "Stop the study" ends the session on both PCs (23 Dec).
+</li><li>
+<strong>Current builds:</strong> the test build is <code>fd96699</code> (23 Dec 2026, questionnaire file version 8; the S6 enjoyment questions and the two S6 repairs of the same day come with the next build). The zip for testers is <code>Pickology test build with VR mode 3 (1958e5e, 22 Dec 2026).zip</code> (questionnaire file version 6). The study build is still <code>803c233</code> of 5 Dec 2026 with the old hall; it is packaged again right before data collection.
 </li><li>
 <strong>No build freeze, no side branches</strong> (decided 1 Dec 2026, D51). Everything is built on <code>main</code>; the study build is packaged again right before data collection. The freeze of 28 Nov 2026 (tag <code>freeze-2026-11-28</code>) is history. A change that touches the study protocol gets a row in the ethics change list first.
 </li><li>
-<strong>One ethics application for S1–S6</strong> (Sasan, 1 Dec 2026: no amendments later). The S1–S6 ethics pass is done: drafts v0.6 of 2 Dec 2026, Word versions rebuilt. The package is not shared with anyone yet and stays unchanged until Sasan meets Prof. Fatahi: a short meeting request was sent to him on 5 Dec 2026 (one meeting to present the work and discuss the ethics application, one in person at the university from 15 Dec 2026). Then the e-mail to the data protection officer (08); Prof. Fatahi (the supervisor applies) submits with the cover e-mail (09). Dates follow from the approval.
+<strong>One ethics application for S1–S6</strong> (Sasan, 1 Dec 2026: no amendments later). The drafts are v0.6 of 2 Dec 2026; the supervisor applies. No session with participants takes place before the approval, and all dates follow from it.
 </li><li>
 <strong>Decided on 2 Dec 2026:</strong> in S6 both PCs get the team number; each lab PC gets two start shortcuts ("UW team host", "UW team join"); one cloud database per study; both experimenters at every S6 session.
 </li><li>
 <strong>Cloud copy: one database per study, built 5 Dec 2026</strong> (<code>803c233</code>). <code>uw-s1</code> … <code>uw-s6</code> (EU) hold the real and pilot sessions of their study (P1 → S1, P2 → S2). <code>uw-sessions</code> keeps the list of all sessions, the leaderboards and the <code>TEST-</code> sessions; test sessions are deleted from the cloud after 30 days. The session files on the PCs keep everything.
 </li><li>
-<strong>Still to do:</strong> Prof. Fatahi's reply and the two meetings; Sasan sends the permission e-mail to the authors of the GEQ team questionnaire; the two-person S6 play-test (moved to the lab check P0: the work laptop blocks .exe files); after the approval: lab install and P0 dry runs (including the two lab PCs reaching each other for S6), the pilots (P2 gives the S2 leaderboard set and goal times, the S6 pilot the S6 goal times), pre-registration on OSF, the study build.
+<strong>Still to do:</strong> play-tests of whole sessions with the test build; the two-person S6 play-test on two PCs (at the latest in the lab check P0); the next lab test of the VR mode; after the approval: lab install and P0 dry runs (including the two lab PCs reaching each other for S6), the pilots (P2 gives the S2 leaderboard set and goal times, the S6 pilot the S6 goal times), pre-registration on OSF, the study build.
 </li><li>
 <strong>EEG</strong> is an optional add-on in every session, with the lab's Emotiv headset. The game sends event markers to EmotivPRO (built and tested) and runs a resting measurement of about 2.5 minutes at the start of EEG sessions. Whether EEG is offered in S6 is still to confirm.
 </li></ul>
@@ -97,16 +101,37 @@ Data: one session file per session on the PC (the master copy), plus a live copy
 </tbody></table>
 <p>Contact: see the project's main page.</p>
 <h2 id="pages">Pages</h2>
+<p><strong>Where to start:</strong></p>
+<table><thead><tr><th>You …</th><th>Read</th></tr></thead><tbody>
+<tr><td>play or test the game</td><td><a href="Play-the-game.html">Play the game</a>, then the <a href="Testing-checklist.html">Testing checklist</a></td></tr>
+<tr><td>run a session in the lab</td><td><a href="Lab-procedure.html">Lab procedure</a>, <a href="EEG-sessions.html">EEG sessions</a>, <a href="Data-and-privacy.html">Data and privacy</a></td></tr>
+<tr><td>want to understand the research</td><td><a href="Studies-and-rounds.html">Studies and rounds</a>, <a href="Questionnaires-and-scores.html">Questionnaires and scores</a>, <a href="From-data-to-results.html">From data to results</a></td></tr>
+<tr><td>want to know how the game works</td><td><a href="The-hall-and-its-people.html">The hall and its people</a>, <a href="How-it-is-built.html">How it is built and checked</a></td></tr>
+<tr><td>only want to look</td><td><a href="Picture-tour.html">Picture tour</a> and the <a href="https://youtu.be/kzuIS-XvHTo" rel="noopener">demo video</a></td></tr>
+</tbody></table>
+<p><strong>All pages:</strong></p>
 <ul><li>
 <a href="Picture-tour.html">Picture tour</a>: the game in pictures: the hall, the people, one session step by step, each study
 </li><li>
-<a href="Play-the-game.html">Play the game</a>: start the test build (also S6 with two PCs), setup screen, controls, what is special in S3–S6, what happens in a session
+<a href="The-hall-and-its-people.html">The hall and its people</a>: the building in numbers, what the six workers do and when, what changed since the world freeze
+</li><li>
+<a href="Play-the-game.html">Play the game</a>: start the test build (also S6 with two PCs), setup screen, controls, what is special in S3–S6, what happens in a session, presenter tools, VR mode
 </li><li>
 <a href="Studies-and-rounds.html">Studies and rounds</a>: every round of S1–S6, comfort question, questionnaires
+</li><li>
+<a href="Questionnaires-and-scores.html">Questionnaires and scores</a>: what each questionnaire measures, its source, what we changed, how the answers become a score
+</li><li>
+<a href="Data-and-privacy.html">Data and privacy</a>: what is recorded and what is not, where the data go, who can see them, how they are deleted
+</li><li>
+<a href="From-data-to-results.html">From data to results</a>: from the session file to the results: tables, what is left out, what each study compares, how it is tested
 </li><li>
 <a href="Testing-checklist.html">Testing checklist</a>: what to look at, how to report a problem, how to send session files, the automatic checks
 </li><li>
 <a href="Lab-procedure.html">Lab procedure</a>: short version of the lab protocol, with S3/S4 notes and S6 in the lab
+</li><li>
+<a href="EEG-sessions.html">EEG sessions</a>: the optional EEG recording: the game's markers, fitting the cap, recording, end of the day
+</li><li>
+<a href="How-it-is-built.html">How it is built and checked</a>: the parts, the tests and test bots, the versions of the game, what changed when
 </li><li>
 <a href="Glossary.html">Glossary</a>: codes, condition IDs, terms
 </li></ul>
@@ -117,6 +142,6 @@ Generated from the team's wiki (one Markdown page each) by the project's publish
 Rules for every page: plain English; no personal data; no secrets; participant codes only.
 </li></ul>
 </main>
-<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
 </body>
 </html>

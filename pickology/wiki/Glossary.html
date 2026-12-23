@@ -35,7 +35,7 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html" aria-current=page>Glossary</a></nav></div></header>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html" aria-current=page>Glossary</a></nav></div></header>
 <main class="wrap">
 <h1 id="glossary">Glossary</h1>
 <h2 id="codes-and-numbers">Codes and numbers</h2>
@@ -61,6 +61,7 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td>S6</td><td>Teams of 2 on two PCs: shared list, team score, own score (built 2 Dec 2026)</td></tr>
 <tr><td>Pilots of S3, S4, S6</td><td>Small pilots before each study (S3: the dim light level; S4: the look-alike error rate; S6: the team goal times). Their study files and codes are still to confirm</td></tr>
 <tr><td><code>slice</code>, <code>smoke</code></td><td>Technical test studies in the build; not for research</td></tr>
+<tr><td><code>DEMO</code></td><td>The tour for talks and demos: a practice round of 3 lines, then 16 rounds of 8 lines, one per condition of S1–S4. Only with the presenter tools and <code>TEST-</code> codes; not a study</td></tr>
 </tbody></table>
 <h2 id="condition-ids">Condition IDs</h2>
 <table><thead><tr><th>ID</th><th>Name</th><th>Study</th></tr></thead><tbody>
@@ -98,14 +99,15 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td>Delivery scene</td><td>The neutral end of every round: the cartons on the outbound pallet, "Delivered - round complete", Next after about 5 s; the same in every condition</td></tr>
 <tr><td>Break offer</td><td>After each round's questions (not after the last round): Continue or a 1-minute break with a countdown</td></tr>
 <tr><td>Practice / baseline / main / bonus round</td><td>The <code>kind</code> of a round. Practice is not analysed; baseline = Version A in S2 and S5, always first</td></tr>
+<tr><td>Time per line</td><td>Time of a round without pauses ÷ lines picked. The main measure of S1</td></tr>
 <tr><td>Detour</td><td>Distance walked ÷ shortest possible distance</td></tr>
 <tr><td>Distinct slip</td><td>A wrong pick, not counting repeat clicks on the same wrong box within 2 seconds. Errors are analysed this way</td></tr>
 <tr><td>Safety cap</td><td>A round ends by itself after 7 minutes at most. Not told to participants in advance</td></tr>
 <tr><td>Slotting</td><td>Which product sits where. Only variant 0 exists so far</td></tr>
 <tr><td>Hall</td><td>The distribution hall around the racks: walls, ceiling and lamps from the Fab Factory Environment Collection, a receiving dock (doors 1-3), a pack-and-ship area and an outbound dock (doors 4-8). Since the world freeze of 9 Dec 2026 the only hall (layout <code>v2-uflow-blockout</code> in the data)</td></tr>
-<tr><td>Hall workers</td><td>Six people with name badges (Daniel, Jonas, Peter, Lena, Maria, Elham) who work in the hall on a fixed timetable. They never guide the player; only Elham reacts, to a delivery</td></tr>
+<tr><td>Hall workers</td><td>Six people with name badges (Daniel, Jonas, Peter, Lena, Maria, Elham) who work in the hall on a fixed timetable. They never guide the player; only Elham reacts, to a delivery. See <a href="The-hall-and-its-people.html">The hall and its people</a></td></tr>
 <tr><td>Timetable (workers)</td><td>Who walks where and when, the same for everyone: it starts with each round. Its version is in every session file (<code>settings.workers_schedule</code>, <code>world_event</code>)</td></tr>
-<tr><td>World freeze</td><td>9 Dec 2026 (gate G10): the hall and the people stay the same for the whole data collection. Any later change needs a new build and an entry in the ethics change list</td></tr>
+<tr><td>World freeze</td><td>9 Dec 2026 (gate G10): the hall and the people stay the same for the whole data collection. Any later change needs a new build and an entry in the ethics change list. Changed since then: how two of the workers move (14 Dec 2026) and a planning board at the dock office (22 Dec 2026)</td></tr>
 </tbody></table>
 <h2 id="working-conditions-and-errors-s3-s4">Working conditions and errors (S3, S4)</h2>
 <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
@@ -131,8 +133,8 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 </tbody></table>
 <h2 id="teams-s6">Teams (S6)</h2>
 <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Host PC</td><td>The PC that hosts an S6 session: Player 1, blue vest, player slot 1. It keeps the shared list and decides who gets a line. Started with the shortcut "UW team host" (or <code>play.ps1 -AsHost</code>). Its session starts first; its file is the time reference</td></tr>
-<tr><td>Joining PC</td><td>The other PC: Player 2, orange vest, player slot 2. Started with the shortcut "UW team join", which asks once for the host PC's address and stores it in the lab file (or <code>play.ps1 -Join &lt;address&gt;</code>)</td></tr>
+<tr><td>Host PC</td><td>The PC that hosts an S6 session: Player 1, blue name tag, player slot 1. It keeps the shared list and decides who gets a line. Started with the shortcut "UW team host" (or <code>play.ps1 -AsHost</code>). Its session starts first; its file is the time reference</td></tr>
+<tr><td>Joining PC</td><td>The other PC: Player 2, orange name tag, player slot 2. Started with the shortcut "UW team join", which asks once for the host PC's address and stores it in the lab file (or <code>play.ps1 -Join &lt;address&gt;</code>)</td></tr>
 <tr><td>Start shortcuts</td><td>"UW team host" and "UW team join": desktop shortcuts on each lab PC to <code>UW team host.cmd</code> and <code>UW team join.cmd</code>, which every build has next to <code>UEWarehouse.exe</code> (decided 2 Dec 2026, D59)</td></tr>
 <tr><td>Team ID</td><td>A random ID <code>T-</code> + 10 hex characters made by the host, the same in both PCs' files, so the two files of a team belong together. It contains no code</td></tr>
 <tr><td>Player slot</td><td>1 = host PC, 2 = joining PC (<code>player_slot</code> in <code>team_join</code>)</td></tr>
@@ -148,20 +150,21 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td>Team test</td><td>A short S6 test session with <code>TEST-</code> codes on both lab PCs before the first pair of a day</td></tr>
 </tbody></table>
 <h2 id="questionnaires">Questionnaires</h2>
+<p>What each one measures, its source and its score: <a href="Questionnaires-and-scores.html">Questionnaires and scores</a>.</p>
 <table><thead><tr><th>ID</th><th>Name</th></tr></thead><tbody>
 <tr><td><code>background</code></td><td>Age band, gaming hours, warehouse experience, gender (optional)</td></tr>
-<tr><td><code>hexad</code></td><td>HEXAD gamification user types (24 items)</td></tr>
+<tr><td><code>hexad</code></td><td>HEXAD gamification user types (24 items), the modified version of 2019 (Tondello et al.); random order per person</td></tr>
 <tr><td><code>comfort</code></td><td>Comfort rating 0–20, in the style of the Fast Motion Sickness Scale (FMS)</td></tr>
 <tr><td><code>tlx</code></td><td>NASA Task Load Index, raw: workload on 6 scales</td></tr>
 <tr><td><code>sus</code></td><td>System Usability Scale (10 items)</td></tr>
-<tr><td><code>imi</code></td><td>Intrinsic Motivation Inventory, interest/enjoyment (7 items)</td></tr>
+<tr><td><code>imi</code></td><td>Intrinsic Motivation Inventory, interest/enjoyment (7 items): S2, S5 and, since 23 Dec 2026, S6</td></tr>
 <tr><td><code>core_drives</code></td><td>One self-written item per Octalysis core drive (8 items)</td></tr>
 <tr><td><code>mood</code></td><td>S3: two items, 1–9: pleasure (valence) and arousal, the two Self-Assessment Manikin dimensions with words instead of the pictures</td></tr>
 <tr><td><code>geq_social</code></td><td>S6: the <strong>GEQ Social Presence Module</strong> of the Game Experience Questionnaire (IJsselsteijn, de Kort &amp; Poels, 2013): 17 items about the other player, rated 0 to 4. Three scores: empathy, negative feelings, behavioural involvement</td></tr>
 <tr><td><code>team_fairness</code></td><td>S6: one self-written item, "The work was shared fairly between us.", 0–4</td></tr>
 <tr><td><code>ranking</code></td><td>Versions A–D in order of preference (S2, S5)</td></tr>
 <tr><td><code>team_ranking</code></td><td>S6: the three kinds of rounds in order of preference</td></tr>
-<tr><td><code>pxi</code></td><td>Player Experience Inventory, 5 psychosocial constructs (15 items)</td></tr>
+<tr><td><code>pxi</code></td><td>S2: Player Experience Inventory, 5 psychosocial constructs (15 items), about all versions together; random order per person since 23 Dec 2026</td></tr>
 <tr><td><code>open_comments</code>, <code>pilot_feedback</code></td><td>Free text</td></tr>
 <tr><td>Check-in</td><td>Comfort 8–11, or 5+ above the last rating: the experimenter checks in quietly</td></tr>
 <tr><td>Stop offer</td><td>Comfort 12 or more: the game offers Stop / Take a break first / Continue</td></tr>
@@ -169,11 +172,17 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <h2 id="data-and-technology">Data and technology</h2>
 <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
 <tr><td>Presenter tools</td><td>For showing the game in talks and demos, switched on per PC in its lab settings: a short DEMO tour (code <code>TEST-DEMO-01</code>), an autopilot and a few keys; see <a href="Play-the-game.html#8-presenter-tools-talks-and-demos">Play the game, section 8</a>. Never used in front of participants; such sessions are marked and are never data</td></tr>
+<tr><td>VR mode</td><td>The game in the lab's HTC VIVE Pro 2 headset (SteamVR), seated, for one player; started with <code>UW VR.cmd</code> or <code>play.ps1 -VR</code>. Not used in any study so far. If the headset stops, the game pauses and the experimenter chooses on the monitor how to go on (<code>headset</code> events)</td></tr>
+<tr><td>Phone demo</td><td>An Android app that plays the DEMO tour by itself, to show the game. Nobody can play in it, and it saves nothing</td></tr>
 <tr><td>Session file</td><td>One JSON Lines file per session (<code>Saved/UWSessions/…jsonl</code>), one event per line. The master copy. S6: one per PC</td></tr>
 <tr><td>Data dictionary</td><td><code>Data/DATA_DICTIONARY.md</code>: every event and field</td></tr>
+<tr><td>Study file</td><td><code>Data/Studies/&lt;study&gt;.study.json</code>: the conditions, orders, pick lists and questionnaires of one study. See <a href="How-it-is-built.html">How it is built and checked</a></td></tr>
+<tr><td>Main measure (primary outcome)</td><td>The one result that decides a study's main question, fixed before the data are collected. See <a href="From-data-to-results.html">From data to results</a></td></tr>
+<tr><td>d_z</td><td>The size of a difference between two conditions, compared with how much this difference varies between people. 0.5 = medium</td></tr>
+<tr><td>Pre-registration</td><td>The analysis plan is put on the Open Science Framework (OSF) before the data are collected</td></tr>
 <tr><td>Cloud copy</td><td>A live copy of every session line in Cloudflare D1 databases (EU), sent through a small web service (Worker <code>uw-ingest</code>). One database per study since 5 Dec 2026 (D57): <code>uw-s1</code> … <code>uw-s6</code> hold the real and pilot sessions of their study (P1 → S1, P2 → S2); <code>uw-sessions</code> keeps the session list, the leaderboards and the <code>TEST-</code> sessions (deleted from the cloud after 30 days)</td></tr>
 <tr><td>Write key</td><td>The secret that lets a game send to the cloud copy. Never in Git or documents</td></tr>
-<tr><td>Lab file</td><td><code>Saved/UWLab/lab_settings.txt</code> on each lab PC: write key and PIN (and, on a PC that joins S6, the host PC's address). Never in Git</td></tr>
+<tr><td>Lab file</td><td><code>Saved/UWLab/lab_settings.txt</code> on each lab PC: write key and PIN, and settings of this PC, such as EEG markers on, presenter tools on, or the host PC's address on a PC that joins S6. Never in Git</td></tr>
 <tr><td>Status page</td><td>Live list of sessions for the experimenter, with comfort marks</td></tr>
 <tr><td>Backfill</td><td><code>Tools/cloud_backfill.py</code>: sends lines that did not reach the cloud</td></tr>
 <tr><td>Test build / study build</td><td>Test build: no lock, console on, for testing. Study build: setup locked behind an experimenter key and a PIN, no console, made only from committed code, right before data collection</td></tr>
@@ -185,7 +194,7 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td>Text size</td><td>100-150 % for all screens and the HUD; setup field and pause menu; logged</td></tr>
 <tr><td>Bot</td><td>The test bot that plays a whole session by itself to check the build (<code>Tools/run_slice_bot.ps1</code>); the team bot plays S6 in two windows on one PC (<code>Tools/run_team_bot.ps1</code>)</td></tr>
 <tr><td><code>session_check.py</code>, <code>team_check.py</code></td><td>Checkers in the skill the project's editing skill: one session file; the two files of one S6 team together</td></tr>
-<tr><td>EEG, Emotiv, LSL</td><td>Optional brain-activity recording with the lab's Emotiv headset, in any session (S6 to confirm); Lab Streaming Layer sends the game's event markers to EmotivPRO (built).</td></tr>
+<tr><td>EEG, Emotiv, LSL</td><td>Optional brain-activity recording with the lab's Emotiv headset, in any session (S6 to confirm); Lab Streaming Layer sends the game's event markers to EmotivPRO (built). See <a href="EEG-sessions.html">EEG sessions</a>.</td></tr>
 <tr><td>Resting measurement (baseline)</td><td>EEG sessions only, before the welcome: 1 min eyes open on a cross, 1 min eyes closed, a soft tone (markers 13-15)</td></tr>
 </tbody></table>
 <h2 id="ethics-package">Ethics package</h2>
@@ -199,6 +208,6 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td>Change lists</td><td><code>99 Work/Ethics change list (build sprint).md</code> (applied) and <code>(after freeze).md</code> (rows 1–31, applied in the drafts v0.6); a later protocol change gets a new row first</td></tr>
 </tbody></table>
 </main>
-<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
 </body>
 </html>

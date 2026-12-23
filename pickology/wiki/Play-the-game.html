@@ -35,18 +35,18 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="Play-the-game.html" aria-current=page>Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html" aria-current=page>Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
 <main class="wrap">
 <h1 id="play-the-game">Play the game</h1>
 <p>How to play the <strong>test build</strong> on your own PC. The test build has no PIN and takes test codes (<code>TEST-...</code>). The lab PCs use the locked study build: see <a href="Lab-procedure.html">Lab procedure</a>. A test build from 2 Dec 2026 or later has all six studies; S6 needs two players (two PCs, or two windows on one PC for a quick look).</p>
 <h2 id="1-get-and-start-the-test-build">1. Get and start the test build</h2>
 <p><strong>From a zip</strong> (colleagues):</p>
 <ol><li>
-Ask Sasan for the link to the test build zip (Windows only, about 1.3 GB). Since 5 Dec 2026 it is <code>UW test build S1-S6 (803c233).zip</code>, with all six studies. The older M1 zip of 1 Dec 2026 has S1 and S2 only.
+Ask Sasan for the link to the test build zip (Windows only, about 2.4 GB, 3 GB unzipped). Since 22 Dec 2026 it is <code>Pickology test build with VR mode 3 (1958e5e, 22 Dec 2026).zip</code>, with all six studies, the new hall with its six workers and the presenter tools. VR is off unless you start <code>UW VR.cmd</code> (section 9).
 </li><li>
 Unzip it into a normal local folder, for example <code>C:\UW-test</code>. Avoid OneDrive or Google Drive folders: the game writes its files next to itself.
 </li><li>
-Start <code>Windows\UEWarehouse.exe</code>. For S6, start with one of the two start files next to it instead (section 5).
+Start <code>Windows\UEWarehouse.exe</code>. For S6, start with one of the two start files next to it instead (section 5). On a PC with SteamVR installed, start <code>Windows\UW desktop.cmd</code>: it keeps VR off. If Windows says that a DLL is missing, run <code>Windows\Engine\Extras\Redist\en-us\vc_redist.x64.exe</code> once.
 </li><li>
 The <strong>Experimenter setup</strong> screen opens. (In the study build you would first see "Please wait for the experimenter".)
 </li></ol>
@@ -54,14 +54,16 @@ The <strong>Experimenter setup</strong> screen opens. (In the study build you wo
 <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File C:\UW\Tools\play.ps1 -Study S3 -Code TEST-AB-01 -Number 1</code></pre>
 <table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>-Study</code>, <code>-Code</code>, <code>-Number</code></td><td>Study, test code (only <code>TEST-</code> codes) and participant number (default 1)</td></tr>
-<tr><td><code>-StartAt</code></td><td>A round number or condition ID: plays only that round, for example <code>-StartAt S4-LS</code></td></tr>
+<tr><td><code>-StartAt</code></td><td>A round number or condition ID: plays only that round, for example <code>-StartAt S4-LS</code> (how rounds are counted: section 2, "Start at")</td></tr>
 <tr><td><code>-AsHost</code></td><td>S6: this PC hosts the session (Player 1). Prints this PC's addresses</td></tr>
 <tr><td><code>-Join &lt;address&gt;</code></td><td>S6: this PC joins the host at that address (Player 2). <code>127.0.0.1</code> for a second window on the same PC</td></tr>
 <tr><td><code>-Refresh</code></td><td>Copies the test build from Drive again, even if it is not newer</td></tr>
 <tr><td><code>-Build &lt;folder&gt;</code></td><td>Another build folder (default <code>C:\UW\Saved\Builds\Phase0\Windows</code>)</td></tr>
+<tr><td><code>-Presenter</code></td><td>Presenter tools and the DEMO tour for talks (section 8); no study or code needed</td></tr>
+<tr><td><code>-VR</code></td><td>Starts with VR mode on (section 9). Without it VR stays off</td></tr>
 </tbody></table>
-<p>The setup opens with study, code, number, "Start at" and a test consent filled in (signed; no contact list, no EEG; open data yes; took part before yes); click <strong>Start session</strong>. The options work only with <code>TEST-</code> codes and only in the test build.</p>
-<p>So far the game has been tested only on Sasan's PC (Windows 11, gaming laptop). Minimum hardware: unconfirmed. Close other heavy programs. It should run smoothly at 60 frames per second; if it stutters, note it in your report.</p>
+<p>The setup opens with study, code, number, "Start at" and a test consent filled in (signed; no contact list, no EEG; open data yes; took part before yes; S6: the two know each other No); click <strong>Start session</strong>. The options work only with <code>TEST-</code> codes and only in the test build.</p>
+<p>So far the game has been played mostly on Sasan's PC (Windows 11, gaming laptop); in VR it ran first on a lab PC on 15 Dec 2026. Minimum hardware: unconfirmed. Close other heavy programs. It should run smoothly at 60 frames per second; if it stutters, note it in your report.</p>
 <h2 id="2-the-setup-screen">2. The setup screen</h2>
 <p><img src="images/session-setup.jpg" alt="The experimenter setup (here filled in by the test bot)" loading="lazy"> <em>The experimenter setup (here filled in by the test bot).</em></p>
 <table><thead><tr><th>Field</th><th>What to enter</th></tr></thead><tbody>
@@ -72,20 +74,34 @@ The <strong>Experimenter setup</strong> screen opens. (In the study build you wo
 <tr><td><strong>Contact list, EEG, Open data</strong></td><td>Yes or No each; any answer is fine for a test. Open data is not asked in the pilots</td></tr>
 <tr><td><strong>Took part before</strong></td><td>S2 only. Yes skips the background questions</td></tr>
 <tr><td><strong>S6: the two players know each other</strong></td><td>S6 only: Yes or No, on both PCs. The session does not start without it</td></tr>
-<tr><td><strong>Start at</strong></td><td>Leave empty for a whole session. A round number or condition ID (<code>3</code>, <code>S2-V2</code>, <code>S3-LM</code>) plays only that round in the test build (no questions; the game closes after it). With a <strong>reason</strong> in the box next to it ("game restarted"), it is the experimenter's override after a crash: the session continues from that round as usual</td></tr>
+<tr><td><strong>Start at</strong></td><td>Leave empty for a whole session. A round number or condition ID (<code>3</code>, <code>S2-V2</code>, <code>S3-LM</code>) plays only that round in the test build (no questions; the game closes after it). The number counts the practice rounds too: the screen's "Round 1 of 4" is number 3 in S1, S3, S4 and P1 and number 2 in S2, S5 and P2; "Round 1 of 3" in S6 is number 2. The Version A round of S2, S5 and P2 works only by its number, 2. With a <strong>reason</strong> in the box next to it ("game restarted"), it is the experimenter's override after a crash: the session continues from that round as usual</td></tr>
 <tr><td><strong>Mouse speed (%)</strong></td><td>Leave 60. Allowed 20–200. Lower it if turning makes you dizzy</td></tr>
 <tr><td><strong>View (degrees)</strong></td><td>Leave 100. Allowed 70–120</td></tr>
 <tr><td><strong>Text size (%)</strong></td><td>Leave 100. 100–150 for anyone who reads small text badly; also in the pause menu</td></tr>
 </tbody></table>
 <p>Then click <strong>Start session</strong>. <strong>Quit game</strong> closes the game; <strong>Credits</strong> shows who made what is in the game. A red line above the buttons explains what is wrong if the session does not start. A red line also warns when the drive has less than 5 GB free.</p>
 <p>Use a new code or a new number for each test, so the sessions are easy to tell apart.</p>
+<p><strong>What the red lines mean.</strong> If the session does not start, the red line says why:</p>
+<table><thead><tr><th>The red line says</th><th>What to do</th></tr></thead><tbody>
+<tr><td>"That is not a participant code"</td><td>For a test: <code>TEST-</code> and then letters, digits or hyphens. In the lab: <code>P</code> + 3–4 digits, in a pilot <code>PIL-</code> + 2 digits. Never a name</td></tr>
+<tr><td>"… after the consent form is signed", "Record the person's choices", "record whether this person took part before"</td><td>Set every Yes or No field</td></tr>
+<tr><td>"Pilot studies (P1, P2) use pilot codes", "PIL- codes are for the pilot studies"</td><td><code>PIL-</code> codes belong to P1 and P2 only. <code>TEST-</code> codes work everywhere</td></tr>
+<tr><td>"This is a team study"</td><td>S6 was started without a partner PC. Close the game and use the S6 start files (section 5)</td></tr>
+<tr><td>"start the session on the host PC first", "still connecting to the host PC"</td><td>Wait a few seconds and click <strong>Start session</strong> again</td></tr>
+<tr><td>"the host PC shows hall …, this PC hall …"</td><td>The two PCs run different versions. Start the same build on both</td></tr>
+<tr><td>"… is not a round of this plan"</td><td>The number counts the practice rounds too. Or type a condition ID such as <code>S2-V2</code></td></tr>
+<tr><td>"… is an override (after a crash): give a reason"</td><td>"Start at" with a real code, or in a study build, needs a reason in the box next to it</td></tr>
+<tr><td>"Code … already has a session in study …"</td><td>Check the day sheet. Click again only for a planned restart after a crash</td></tr>
+<tr><td>"EEG = Yes, but EmotivPRO is not listening"</td><td><a href="EEG-sessions.html">EEG sessions, section 5</a>. For a test without EEG, set EEG to No</td></tr>
+<tr><td>"The frozen leaderboard set … is missing"</td><td>This build cannot run S2 or S5 with real codes. Tell Sasan</td></tr>
+</tbody></table>
 <h2 id="3-controls">3. Controls</h2>
 <p><img src="images/session-aim.jpg" alt="Picking: crosshair on the pallet, its address under the crosshair, the line on the scanner (bottom right), round and clock (top left)" loading="lazy"> <em>Picking: crosshair on the pallet, its address under the crosshair, the line on the scanner (bottom right), round and clock (top left).</em></p>
 <table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>
 <tr><td>Look around</td><td>Mouse (turning is smoothed and limited, to reduce motion sickness). During a round the game keeps the mouse inside its window</td></tr>
 <tr><td>Walk</td><td>W A S D or the arrow keys (walking speed is fixed, the same for everyone)</td></tr>
 <tr><td>Pick at the pallet under the crosshair</td><td>Left click, E or Enter. The crosshair shows the address; the cartons come off the pallet</td></tr>
-<tr><td>Scan a box (S4, rounds with the scan check)</td><td>Right mouse button or Q, then left click to take it</td></tr>
+<tr><td>Scan a box (S4, rounds with the scan check)</td><td>Right mouse button or Q (or the right Ctrl key, for arrow-key players), then left click to take it</td></tr>
 <tr><td>Scroll the paper list</td><td>Mouse wheel (paper rounds only)</td></tr>
 <tr><td>Pause</td><td>Esc or P (during a round). In S6 it pauses only you</td></tr>
 <tr><td>Answer questions</td><td>Mouse clicks; Back and Continue buttons</td></tr>
@@ -134,15 +150,15 @@ Some rounds use look-alike labels: the two boxes of neighbouring places share on
 <tr><td>Maria</td><td>Loading</td><td>Brings wrapped pallets on a hand pallet truck into a trailer at the outbound dock, and others back out</td></tr>
 <tr><td>Elham</td><td>Dispatch</td><td>At the order pallet by the blue strip, with a handheld scanner; steps to the pallet when you deliver</td></tr>
 </tbody></table>
-<p>They follow a timetable that starts with each round, so everyone sees the same thing at the same moment. They stay behind the yellow guardrails, never look at or walk to the shelves you pick from, and never react to your choices. Only Elham reacts, and only to a delivery.</p>
+<p>They follow a timetable that starts with each round, so everyone sees the same thing at the same moment. They stay behind the yellow guardrails, never look at or walk to the shelves you pick from, and never react to your choices. Only Elham reacts, and only to a delivery. When each of them does what: <a href="The-hall-and-its-people.html">The hall and its people</a>.</p>
 <h2 id="5-s6-two-players-two-pcs">5. S6: two players, two PCs</h2>
 <p><strong>Start.</strong> Two Windows PCs on the same network. Home Wi-Fi or a phone hotspot is fine; a university network may block the game's port. The first time, Windows may ask about the firewall: allow the game on <strong>private networks</strong> (UDP port 7777).</p>
 <ol><li>
-<strong>Host PC</strong> (Player 1): <code>play.ps1 -Study S6 -Code TEST-AB-01 -Number 1 -AsHost</code>, or the start file <code>UW team host.cmd</code> next to <code>UEWarehouse.exe</code>. It shows this PC's addresses; use the one starting with 192.168. or 10. Click <strong>Start session</strong> here first.
+<strong>Host PC</strong> (Player 1): <code>play.ps1 -Study S6 -Code TEST-AB-01 -Number 1 -AsHost</code> (begin the line as in section 1: <code>powershell -NoProfile -ExecutionPolicy Bypass -File C:\UW\Tools\play.ps1 …</code>), or the start file <code>UW team host.cmd</code> next to <code>UEWarehouse.exe</code>. It shows this PC's addresses; use the one starting with 192.168. or 10. Click <strong>Start session</strong> here first.
 </li><li>
 <strong>Joining PC</strong> (Player 2): <code>play.ps1 -Study S6 -Code TEST-CD-01 -Number 1 -Join 192.168.x.y</code>, or the start file <code>UW team join.cmd</code> (it asks once for the host's address and remembers it). Click <strong>Start session</strong> after the host. "Start the session on the host PC first" or "still connecting to the host PC": wait a few seconds and click again.
 </li><li>
-Tick "S6: the two players know each other" on both PCs.
+On both PCs, before you click <strong>Start session</strong>: set "S6: the two players know each other" to Yes or No (<code>play.ps1</code> fills in No).
 </li></ol>
 <p>A game started without host or join does not start S6: the setup says that it is a team study. <strong>One PC, two windows</strong> (a quick look only): the same two commands on one PC, the second with <code>-Join 127.0.0.1</code> and another code. Switch with Alt+Tab; you can check joining, the second figure, the scanner and the texts.</p>
 <p><strong>The other player.</strong> The same figure on both PCs, in a dark polo shirt and cap (so it never looks like one of the hall workers), with a "Player 1" tag in <strong>blue</strong> (host) or a "Player 2" tag in <strong>orange</strong> above it, never the code. You don't see your own tag. You cannot walk through each other. You may talk at any time.</p>
@@ -156,31 +172,30 @@ A line the other player just took is greyed for a moment in their colour ("taken
 </li><li>
 A click on a line the other player already took: "Player N already took this line". Not a mistake.
 </li></ul>
-<p><strong>Round start and end.</strong> A round starts when both have pressed <strong>Start round</strong>. It ends when every line is picked and each player has brought their own cartons to DISPATCH (a player without picks is done at once). The delivery scene shows the team's pallet. The next round starts when both have finished their questions; the faster player waits at the next card.</p>
+<p><strong>Round start and end.</strong> A round starts when both have pressed <strong>Start round</strong>. It ends when every line is picked and each player has brought their own cartons to DISPATCH (a player without picks is done at once). The delivery scene shows the team's pallet. After each round each player answers on their own PC: comfort, workload (NASA-TLX), enjoyment (7 items, since 23 Dec 2026), playing together (17 items) and sharing the work (1 item). The next round starts when both have finished their questions; the faster player waits at the next card.</p>
 <p><strong>Team score and own score.</strong> Points follow the S2 rule: 10 per line plus a speed bonus of up to 10.</p>
 <table><thead><tr><th>Round</th><th>On screen</th></tr></thead><tbody>
 <tr><td>Shared list</td><td>No score (it is logged, not shown)</td></tr>
 <tr><td>Team score</td><td>"Team score" and your points and the other player's, on the HUD and the result screen. Before the round the two agree on a team goal (Relaxed, Steady or Fast; provisional times 3:20, 2:40, 2:05 until an S6 pilot); Player 1 enters it for odd team numbers, Player 2 for even ones, and the other PC's card says who</td></tr>
 <tr><td>Own score</td><td>Your score, the other player's, and "1st / 2nd / level"</td></tr>
 </tbody></table>
-<p><strong>Pause and stop.</strong> P or Esc pauses only you: the other player goes on and the team's clock runs ("Paused for you. Player N goes on: the clock runs."). If one player stops the study or closes the game, the session ends on both PCs: the host PC shows "The other player has left"; the joining PC ends its session within about 15 seconds.</p>
+<p><strong>Pause and stop.</strong> P or Esc pauses only you: the other player goes on and the team's clock runs ("Paused for you. Player N goes on: the clock runs."). If one player stops the study, the session ends on both PCs: the other PC shows "The other player has left", in a round at once, otherwise at its next card. If a game is closed or a PC fails, the host PC shows the same message, and the joining PC ends its session within about 15 seconds. After the last round nobody has to wait: each player finishes the last questions alone. (Repaired on 23 Dec 2026. In older builds, also in the test build <code>fd96699</code> and the zip of 22 Dec 2026, a pause on the host PC stopped both players, and the other PC noticed a stop only when the game was closed.)</p>
 <h2 id="6-what-happens-in-a-session">6. What happens in a session</h2>
+<p>In EEG sessions a short resting measurement comes first (1 minute looking at a cross, 1 minute with the eyes closed, a soft tone at the end). Then:</p>
 <ol><li>
-<strong>EEG sessions only:</strong> a short resting measurement first (1 minute looking at a cross, 1 minute with the eyes closed, a soft tone at the end).
-</li><li>
 <strong>Welcome</strong> screen with your code.
 </li><li>
 <strong>Questions at the start:</strong> S1, S3, S4 and S6 background (4 items); S2 player types (HEXAD, 24 items) and, for new people only, background; S5 none.
 </li><li>
 <strong>Tutorial:</strong> five cards (moving, reading an address, picking, your order, delivering). Back and Next.
 </li><li>
-<strong>Practice:</strong> S1 has two practice rounds of 5 lines (scanner, then paper list); S3 two (bright, no music); S4 two (without, then with the scan check); S2 and S5 one (5 lines, Version A); S6 one, played together on a shared list without a score. After each practice round: the <strong>comfort question</strong> (0–20).
+<strong>Practice:</strong> S1 has two practice rounds of 5 lines (scanner, then paper list); S3 two (bright, no music); S4 two (without, then with the scan check); S2 and S5 one (5 lines, Version A); S6 one, played together on a shared list without a score. After each practice round: the <strong>comfort question</strong> (0–20), then <strong>Continue</strong> or a <strong>1-minute break</strong>.
 </li><li>
 <strong>NASA-TLX page:</strong> what the six workload scales mean (once per session).
 </li><li>
 <strong>Measured rounds:</strong> four in S1–S5 (in S2 and S5: Version A, then three versions), three in S6. Each: a card that says what is new in this round → the round (30 lines; S6: 40 shared lines) → the delivery scene → a result screen → comfort question → short questionnaire → (not after the last round) <strong>Continue</strong> or a <strong>1-minute break</strong> with a countdown and "End break".
 </li><li>
-<strong>S2 and S5 only: bonus round offer.</strong> Play one more order in a version you choose, or finish.
+<strong>S2, S5 and P2 only: bonus round offer.</strong> Play one more order in a version you choose, or finish.
 </li><li>
 <strong>Final questions</strong> (S1, S3, S4: comments; S2: ranking of the versions, PXI, comments; S5: ranking, comments; S6: ranking of the three kinds of rounds, comments; pilots: one extra pilot question).
 </li><li>
@@ -200,6 +215,8 @@ The Drive copy of the test build never includes the game's <code>Saved</code> fo
 S2 and S5 scores of test codes go to a separate <strong>test</strong> leaderboard, never to the study's leaderboard.
 </li><li>
 How to send your files: <a href="Testing-checklist.html">Testing checklist</a>.
+</li><li>
+What is recorded in general, and who can see it: <a href="Data-and-privacy.html">Data and privacy</a>.
 </li></ul>
 <h2 id="8-presenter-tools-talks-and-demos">8. Presenter tools (talks and demos)</h2>
 <p>For showing the game in a talk or to visitors: a short tour through every condition, an <strong>autopilot</strong> that walks and picks by itself, and a few keys to move on quickly. <strong>Never in front of participants:</strong> study builds do not have the presenter tools at all, and every presenter session is marked in its file and is never data (no leaderboard entry, no ghost run, no cloud copy).</p>
@@ -209,7 +226,7 @@ With <code>play.ps1</code>: the line below writes <code>PresenterTools=1</code> 
 </li></ul>
 <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File C:\UW\Tools\play.ps1 -Presenter</code></pre>
 <ul><li>
-By hand (a test build from a zip): add the line <code>PresenterTools=1</code> to <code>Windows\UEWarehouse\Saved\UWLab\lab_settings.txt</code> (create the file if it is missing), then start the game.
+By hand (a test build from a zip): add the line <code>PresenterTools=1</code> to <code>Windows\UEWarehouse\Saved\UWLab\lab_settings.txt</code> (create the folder and the file if they are missing), then start the game.
 </li></ul>
 <p><strong>Start the tour.</strong> The setup now has a <strong>Start demo (presenter)</strong> button. With <code>play.ps1 -Presenter</code> the fields are ready: just click it. By hand, type <code>DEMO</code> into Study ID (the box shows <code>slice</code> at first) and click it; code and number can stay empty:</p>
 <table><thead><tr><th>Field</th><th>What to use</th></tr></thead><tbody>
@@ -240,11 +257,40 @@ By hand (a test build from a zip): add the line <code>PresenterTools=1</code> to
 </li><li>
 <strong>S6 (two PCs):</strong> both PCs start presenter sessions; End works on the host PC and ends the round for both. T works in single-player sessions only.
 </li><li>
+<strong>Without a PC:</strong> there is a phone demo for Android. It plays the tour by itself and starts again after about 10 minutes. You only watch; there is nothing to tap, and it keeps no data. It is not used in any study and is not shared publicly; ask Sasan.
+</li><li>
 The experimenter keys keep working as in any session. Letter keys do nothing while a text box has the focus or Ctrl or Alt is held.
 </li><li>
 The session file says it all: <code>session_start.presenter_tools</code> = true, one <code>presenter</code> event per key action, and <code>presenter_end</code> as the end reason of rounds ended with End. The analysis drops these sessions.
 </li></ul>
+<h2 id="9-vr-mode-a-trial-not-part-of-any-study">9. VR mode (a trial, not part of any study)</h2>
+<p>The game can also be played with the lab's VR headset (HTC VIVE Pro 2, through SteamVR). VR is off by default and no study uses it. The first lab test was on 15 Dec 2026; the newest version (22 Dec 2026) has so far been tested only with a software stand-in for the headset.</p>
+<ol><li>
+Start SteamVR and wait until the headset and both controllers are green.
+</li><li>
+Start <code>UW VR.cmd</code> next to <code>UEWarehouse.exe</code>, or add <code>-VR</code> to a <code>play.ps1</code> line.
+</li><li>
+Fill in the setup on the monitor as usual. Put the headset on, sit down, look straight ahead, then click <strong>Start session</strong>. The monitor shows what the player sees.
+</li></ol>
+<table><thead><tr><th>Action</th><th>Controller</th></tr></thead><tbody>
+<tr><td>Look and aim</td><td>Turn your head: the crosshair, or a white dot on pages, shows where you look</td></tr>
+<tr><td>Walk</td><td>Thumb on the left round pad, towards where you want to go</td></tr>
+<tr><td>Turn</td><td>Right round pad, left or right: 30 degrees per push</td></tr>
+<tr><td>Pick, or press a button on a page</td><td>Trigger</td></tr>
+<tr><td>Scan a box (S4, rounds with the scan check)</td><td>Grip button, then the trigger to take it</td></tr>
+<tr><td>Scroll the paper list or a long page</td><td>Right round pad, up or down</td></tr>
+<tr><td>Pause</td><td>Menu button above the pad</td></tr>
+</tbody></table>
+<ul><li>
+Walking is slower than on the monitor (1.5 instead of 4 metres per second).
+</li><li>
+Not in VR: S6, the presenter tools and typing a comment.
+</li><li>
+If no headset is found, the session runs on the monitor.
+</li><li>
+If SteamVR stops during a session, the game stays open. The monitor then offers <strong>Try the headset again</strong>, <strong>Go on on the monitor</strong> and <strong>Stop the session</strong>.
+</li></ul>
 </main>
-<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen.</footer>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
 </body>
 </html>

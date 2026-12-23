@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pickology.hejrani.com/wiki/Data-and-privacy">
+<script>/* Older addresses of this site forward to pickology.hejrani.com (same page). */(function(l){var h=l.hostname;if(h!=="pickology.hejrani.com"&&(/\.hejrani\.com$/.test(h)||/^[^.]+\.pages\.dev$/.test(h)))l.replace("https://pickology.hejrani.com"+l.pathname.replace(/^\/pickology(?=\/|$)/,"")+l.search+l.hash)})(location)</script>
+<title>Data and privacy - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .3rem;border:1px solid var(--rule);background:#dde1de}
+p:has(> img) + p em:only-child{color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html" aria-current=page>Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html">How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="data-and-privacy">Data and privacy</h1>
+<p><em>What the game records, what it never records, where the data go, who can see them, and how a person's data are deleted. For the people who run a session, for the supervisor and for anyone who wants to know what happens to the data. How the data are analysed: <a href="From-data-to-results.html">From data to results</a>.</em></p>
+<p><em>No study session has taken place yet. Until the approval, only testers, the project team and test bots play, always with test codes.</em></p>
+<h2 id="1-in-short">1. In short</h2>
+<ul><li>
+<strong>A code, never a name.</strong> The game knows a person only by a code such as <code>P017</code>. No name, e-mail address or student number is typed into it.
+</li><li>
+<strong>One file per session</strong> on the lab PC. This file is the master copy.
+</li><li>
+<strong>One live copy</strong> of the same lines in a database in the EU, one database per study, so that nothing is lost if a PC breaks.
+</li><li>
+<strong>No camera, no microphone, no recording of the screen.</strong>
+</li><li>
+<strong>Three free choices:</strong> the contact list, EEG and open data. A person can say no to each of them and still take part.
+</li><li>
+<strong>Stopping is always possible,</strong> and a person can ask for their data to be deleted.
+</li></ul>
+<h2 id="2-what-is-recorded">2. What is recorded</h2>
+<table><thead><tr><th>Kind</th><th>What exactly</th><th>Why</th></tr></thead><tbody>
+<tr><td>What the player does</td><td>Position and view direction in the virtual hall, 5 times a second; every click, pick, wrong pick and scan; scrolling of the paper list; pauses and breaks</td><td>Time per line, mistakes, walking distance</td></tr>
+<tr><td>What the game shows</td><td>The conditions of each round, lights, score, leaderboard place, badges, the hall workers' timetable</td><td>To know what the person saw</td></tr>
+<tr><td>Answers</td><td>Every questionnaire answer, how long a page was open, and the free comments</td><td>Workload, enjoyment and the other scores (<a href="Questionnaires-and-scores.html">Questionnaires and scores</a>)</td></tr>
+<tr><td>Comfort</td><td>The rating from 0 to 20 after every round, and what the person chose at a stop offer</td><td>Safety. This is the only question about feeling unwell</td></tr>
+<tr><td>Choices on the consent form</td><td>Signed: yes; contact list, EEG and open data: yes or no</td><td>So that each choice is respected later</td></tr>
+<tr><td>Technical facts</td><td>Text size, mouse speed, screen, graphics card, frame rate, the name the lab gave the PC, the exact version of the game</td><td>A slow or different PC could change the results</td></tr>
+<tr><td>S6 only</td><td>A random team ID, which of the two PCs, whether the two players know each other, who picked which line, points, the difference between the two PCs' clocks</td><td>How the two shared the work</td></tr>
+</tbody></table>
+<p><strong>Never recorded:</strong> names, contact details, voices (also not the talk between the two players in S6), pictures or video of a person, and what else is on the PC. The session file and the databases hold no network addresses.</p>
+<p>The full list of every line and field is the data dictionary, <code>Data/DATA_DICTIONARY.md</code> in the game's repository.</p>
+<h2 id="3-codes-and-names">3. Codes and names</h2>
+<ul><li>
+The code comes from a prepared list. The person gets it on a small <strong>code card</strong>. They need the card for a later session, or if they want their data deleted.
+</li><li>
+The signed consent form has the name but <strong>not</strong> the code. The session file has the code but not the name.
+</li><li>
+Only people who agree to it are on the <strong>contact list</strong>, which holds name, e-mail address and code. It is a separate protected file, kept by Sasan, and it is needed only to invite people again (S1 → S2 → S5).
+</li><li>
+<code>PIL-</code> codes are for pilots, <code>TEST-</code> codes for tests. Test sessions are never analysed.
+</li></ul>
+<h2 id="4-where-the-data-go">4. Where the data go</h2>
+<table><thead><tr><th>Place</th><th>What is there</th><th>How long</th></tr></thead><tbody>
+<tr><td>The lab PC that played</td><td>The session file, written line by line while the person plays</td><td>Until the end of the lab day: first copied and checked, then deleted from the PC</td></tr>
+<tr><td>Encrypted backup</td><td>A copy of every session file, checked against the original</td><td>Set in the data management plan</td></tr>
+<tr><td>Live copy in the cloud (EU)</td><td>The same lines, sent about every 2 seconds over an encrypted connection. One database per study; one more for the list of sessions, the leaderboards and test sessions</td><td>Test sessions: 30 days. Study sessions: set in the data management plan</td></tr>
+<tr><td>EEG recording (only with a yes)</td><td>Brain signals and the game's time markers, in the recording program on a lab PC</td><td><a href="EEG-sessions.html">EEG sessions</a></td></tr>
+</tbody></table>
+<ul><li>
+If the network fails, nothing is lost: the file on the PC is complete, and a script sends the missing lines later.
+</li><li>
+The web service that takes the lines accepts only codes in the right form and refuses anything else.
+</li><li>
+The data management plan is part of the ethics application and not final yet. That is why this page gives no dates.
+</li></ul>
+<h2 id="5-who-can-see-what">5. Who can see what</h2>
+<table><thead><tr><th>Who</th><th>Sees</th></tr></thead><tbody>
+<tr><td>The participant</td><td>Their own screen. In the score versions also the codes and scores of earlier pilot players; in S6 also the other player's figure and picks, never their code</td></tr>
+<tr><td>The experimenter in the lab</td><td>A status page with one line per session: the session's name (date, time and code), whether data arrive, and the latest comfort rating, so that they can help at once. No answers</td></tr>
+<tr><td>The research team: Sasan, the supervisor and the co-experimenter</td><td>The session files, under the code. The databases: Sasan, who holds the account; the co-experimenter as far as the lab work needs it</td></tr>
+<tr><td>Claude, the AI assistant</td><td>Test data only. It helps to maintain the web service, but it does not read what participants or pilots did or answered. No contact list, no consent form and no EEG goes to an AI tool</td></tr>
+<tr><td>Readers of the results</td><td>Group results. A result based on fewer than five people (in S6: five teams) is not shown</td></tr>
+</tbody></table>
+<p><strong>Open data:</strong> only sessions of people who said yes could be published after the project, and only without anything that points to a person. What exactly would be published is still to be decided.</p>
+<h2 id="6-if-a-person-stops-or-wants-their-data-deleted">6. If a person stops or wants their data deleted</h2>
+<ol><li>
+<strong>Stop:</strong> Esc and "Stop the study", or simply saying so. There is no disadvantage. What was recorded up to then is kept, unless the person wants it deleted.
+</li><li>
+<strong>Delete:</strong> the person shows or names their code. The experimenter deletes the session file, Sasan deletes the copy in the cloud on the same day, and a deletion log notes the code, the date, what was deleted and by whom. No name.
+</li><li>
+<strong>S6:</strong> the two players' files are separate, and each person decides about their own. The other player's file still says which lines "the other player" picked, without a code.
+</li></ol>
+<p>Until which day this is possible will be set in the data management plan.</p>
+<h2 id="7-presentations-tests-and-the-phone-demo">7. Presentations, tests and the phone demo</h2>
+<ul><li>
+<strong>Presenter sessions</strong> (talks, visitors) use a test code, send nothing to the cloud and are never analysed.
+</li><li>
+<strong>The phone demo</strong> writes no session file and sends no game data.
+</li><li>
+<strong>Testers:</strong> your sessions stay on your PC until you send them. Only <code>TEST-</code> sessions may be sent by Drive or e-mail: <a href="Testing-checklist.html">Testing checklist</a>.
+</li><li>
+<strong>This website and wiki</strong> collect no study data.
+</li></ul>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
+</body>
+</html>

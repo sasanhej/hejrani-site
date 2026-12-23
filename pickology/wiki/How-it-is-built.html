@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pickology.hejrani.com/wiki/How-it-is-built">
+<script>/* Older addresses of this site forward to pickology.hejrani.com (same page). */(function(l){var h=l.hostname;if(h!=="pickology.hejrani.com"&&(/\.hejrani\.com$/.test(h)||/^[^.]+\.pages\.dev$/.test(h)))l.replace("https://pickology.hejrani.com"+l.pathname.replace(/^\/pickology(?=\/|$)/,"")+l.search+l.hash)})(location)</script>
+<title>How it is built and checked - Pickology wiki</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:300 500;font-display:swap;src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2")}
+:root{--concrete:#E6E8E6;--ink:#16202B;--steel:#3E5266;--muted:#6B7A86;--signal:#C8901A;--rule:#C3CAC6;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-weight:300;
+font-size:clamp(1rem,.95rem + .3vw,1.08rem);line-height:1.6}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}a:hover{border-bottom-color:var(--signal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header{padding:2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-family:var(--mono);font-size:.8rem}
+nav a[aria-current]{border-bottom:2px solid var(--signal)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);text-transform:uppercase;margin:1.6rem 0 .6rem}
+h2{font-weight:700;font-size:1.45rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+h3{font-weight:700;font-size:1.15rem;margin:1.6rem 0 .4rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em;background:#f3f4f3}
+th,td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#dde1de;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:#dde1de;padding:.05em .3em}
+pre{background:#dde1de;padding:.8rem;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--signal);color:var(--steel)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .3rem;border:1px solid var(--rule);background:#dde1de}
+p:has(> img) + p em:only-child{color:var(--steel)}
+footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow"><a href="../">Pickology</a> / wiki</div><nav><a href="index.html">Home</a><a href="Picture-tour.html">Picture tour</a><a href="The-hall-and-its-people.html">The hall and its people</a><a href="Play-the-game.html">Play the game</a><a href="Studies-and-rounds.html">Studies and rounds</a><a href="Questionnaires-and-scores.html">Questionnaires and scores</a><a href="Data-and-privacy.html">Data and privacy</a><a href="From-data-to-results.html">From data to results</a><a href="Testing-checklist.html">Testing checklist</a><a href="Lab-procedure.html">Lab procedure</a><a href="EEG-sessions.html">EEG sessions</a><a href="How-it-is-built.html" aria-current=page>How it is built</a><a href="Glossary.html">Glossary</a></nav></div></header>
+<main class="wrap">
+<h1 id="how-it-is-built-and-checked">How it is built and checked</h1>
+<p><em>The parts of the project, how one program can hold six studies, how it is tested, which versions of the game exist, and what changed when. For new team members, other researchers and curious readers. State of 23 Dec 2026.</em></p>
+<h2 id="1-the-parts">1. The parts</h2>
+<pre><code> data files: studies, questions, pick lists, products, timetable
+        |
+        v
+ the game (one Windows program)
+        |                      |                       |
+        v                      v                       v
+ session file on the PC    live copy in the EU    EEG markers
+ (master copy)             and status page        (only if switched on)
+        |
+        v
+ daily backup and checks -&gt; tables -&gt; models -&gt; results</code></pre>
+<table><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>The game</strong></td><td>Builds the hall from the data files, runs the session from the setup to the last screen, and writes everything down. Made with a game engine and the programming language C++</td></tr>
+<tr><td><strong>Data files</strong></td><td>Say what a study is: its conditions, the order of the rounds, the pick lists, the questions. Plain text files, no programming</td></tr>
+<tr><td><strong>Session file</strong></td><td>One per session, one line per event: <a href="From-data-to-results.html">From data to results</a></td></tr>
+<tr><td><strong>Live copy</strong></td><td>A small web service that stores the same lines in one database per study: <a href="Data-and-privacy.html">Data and privacy</a></td></tr>
+<tr><td><strong>Tools</strong></td><td>Scripts that test, package and start the game, back up a lab day, and check the files</td></tr>
+<tr><td><strong>Analysis</strong></td><td>Scripts that turn session files into tables and results</td></tr>
+</tbody></table>
+<h2 id="2-one-program-many-studies">2. One program, many studies</h2>
+<p>All studies run in the same program. A study is a text file, for example <code>S1.study.json</code>. It says which conditions exist and what is different in each. A shortened example:</p>
+<pre><code>{ &quot;condition_id&quot;: &quot;S1-SCAN&quot;, &quot;list_medium&quot;: &quot;scanner&quot; }
+{ &quot;condition_id&quot;: &quot;S1-PBL&quot;,  &quot;list_medium&quot;: &quot;scanner&quot;, &quot;pick_by_light&quot;: &quot;current_line&quot; }
+{ &quot;condition_id&quot;: &quot;S1-PATH&quot;, &quot;list_medium&quot;: &quot;scanner&quot;, &quot;guidance&quot;: &quot;path&quot; }</code></pre>
+<p>This has two advantages for the research:</p>
+<ul><li>
+<strong>Only the studied factor changes.</strong> Everything that a condition does not name keeps its normal value.
+</li><li>
+<strong>It can be checked.</strong> A script compares every study file with the rules: does every condition exist, is every pick list there, is every order balanced?
+</li></ul>
+<p>The rules of a study are explained in <a href="Studies-and-rounds.html">Studies and rounds</a>, the questions in <a href="Questionnaires-and-scores.html">Questionnaires and scores</a>, the hall in <a href="The-hall-and-its-people.html">The hall and its people</a>.</p>
+<p><strong>S6</strong> needs two PCs. One PC is the host: it keeps the shared list and decides who gets a line when both click at the same moment. The other PC joins it over the local network. Each PC writes its own session file.</p>
+<h2 id="3-how-it-is-checked">3. How it is checked</h2>
+<table><thead><tr><th>Check</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>Automatic tests</strong> (25)</td><td>Small tests of single parts. Examples: are the pick lists of a study equally long? Can the path aid lead through a rack? Does a worker walk through a wall? Is a name refused as a code?</td></tr>
+<tr><td><strong>Test bots</strong></td><td>A bot plays a whole session of any study by itself: setup, practice, every round, one wrong pick on purpose, a pause, all questions. It must reach every pallet of its lists and may never get stuck. For S6 two bots play together, also with conflicts, with a long pause, and with one player who stops or drops out</td></tr>
+<tr><td><strong>File check</strong></td><td>After each bot run a checker reads the session file: no missing line, a proper start and end, sensible values. For S6 a second checker compares the files of the two PCs</td></tr>
+<tr><td><strong>Pictures</strong></td><td>Camera tours take the same pictures of the hall and the workers before and after a change of the look</td></tr>
+<tr><td><strong>People</strong></td><td>Play-tests by Sasan and colleagues: <a href="Testing-checklist.html">Testing checklist</a>. Bots find broken things; only people notice what is unclear, tiring or odd</td></tr>
+<tr><td><strong>Before a study</strong></td><td>All checks run again. The version for the lab is packaged only if none fails, and only from saved code, so that every result can be traced to the exact version</td></tr>
+</tbody></table>
+<p>What the checks cannot show: how a real person feels, how fast people really are, and how the game runs on the lab PCs. The dry runs (P0) and the pilots are for that.</p>
+<h2 id="4-the-versions-of-the-game">4. The versions of the game</h2>
+<table><thead><tr><th>Version</th><th>For whom</th><th>What is different</th></tr></thead><tbody>
+<tr><td><strong>Test build</strong></td><td>Testers and the team</td><td>No lock. Can play a single round. For <code>TEST-</code> codes; the analysis leaves out every session played on it</td></tr>
+<tr><td><strong>Study build</strong></td><td>Participants in the lab</td><td>Locked setup with a PIN, no developer tools, no demo tour. The only version whose data are analysed</td></tr>
+<tr><td><strong>Presenter tools</strong></td><td>Talks and visitors</td><td>A switch in the test build: a tour through all conditions of S1 to S4, an autopilot and a few keys. Never analysed. <a href="Play-the-game.html">Play the game, section 8</a></td></tr>
+<tr><td><strong>VR mode</strong></td><td>Trial with the lab's headset</td><td>The same game in an HTC VIVE Pro 2, seated, one player. Not part of any study, still being tested. Not for S6</td></tr>
+<tr><td><strong>Phone demo</strong></td><td>Visitors</td><td>An Android app that only shows the game playing the tour by itself. Nothing to tap, and it keeps no data. Tested on one phone so far (Samsung Galaxy S24 Ultra), not shared publicly</td></tr>
+</tbody></table>
+<h2 id="5-what-changed-and-when">5. What changed, and when</h2>
+<p>For readers of older pages and for testers who have an older build. "Zip" is the test build for testers of 22 Dec 2026; "newest test build" is the team's build of 23 Dec 2026.</p>
+<table><thead><tr><th>Date</th><th>What changed</th><th>Where it is</th></tr></thead><tbody>
+<tr><td>Until May 2026</td><td>First version of the game, made by Michael Becker</td><td>–</td></tr>
+<tr><td>20–23 Nov 2026</td><td>The rebuild starts: new program, warehouse built from data files, first playable rounds</td><td>All</td></tr>
+<tr><td>27–28 Nov 2026</td><td>Questionnaires in the game, S2 with its versions, live copy, tutorial</td><td>All</td></tr>
+<tr><td>1 Dec 2026</td><td>S1 and S2 complete; S3, S4 and S5 built</td><td>All</td></tr>
+<tr><td>2 Dec 2026</td><td>S6 for two PCs</td><td>All</td></tr>
+<tr><td>5 Dec 2026</td><td>One database per study</td><td>All</td></tr>
+<tr><td>9 Dec 2026</td><td>World freeze: new hall with six workers; presenter tools; the name Pickology on the screen</td><td>Zip and newer</td></tr>
+<tr><td>10 Dec 2026</td><td><a href="https://youtu.be/kzuIS-XvHTo" rel="noopener">Demo video</a></td><td>On YouTube</td></tr>
+<tr><td>14 Dec 2026</td><td>Comfort rating explains 0 and 20; Hexad in the version of 2019; workers move more naturally; first VR mode and phone demo</td><td>Zip and newer</td></tr>
+<tr><td>22 Dec 2026</td><td>VR mode: the game stays open if the headset stops</td><td>Zip and newer</td></tr>
+<tr><td>22 Dec 2026</td><td>Planning board in the dock office; new introductions of two questionnaires</td><td>Newest test build</td></tr>
+<tr><td>23 Dec 2026</td><td>PXI questions in random order</td><td>Newest test build</td></tr>
+<tr><td>23 Dec 2026</td><td>S6 asks the enjoyment questions after each round</td><td>The next build</td></tr>
+<tr><td>23 Dec 2026</td><td>S6 repaired: a pause stops only the player who pauses (before, a pause on the host PC stopped both), the pause stays in the round time, and "Stop the study" ends the session on both PCs at once</td><td>The next build</td></tr>
+</tbody></table>
+<p>Which version was played is in the first line of every session file.</p>
+<h2 id="6-who-builds-it-and-what-can-be-shared">6. Who builds it, and what can be shared</h2>
+<ul><li>
+Sasan Hejrani designs and builds the game with the help of Claude, an AI assistant that writes code and drafts under his direction. The team tests it. Decisions about the studies are made by people.
+</li><li>
+The code is not public at the moment. An open archive is planned for the end of the project. The licensed 3D models cannot be part of it; the game's own code and data can.
+</li><li>
+The 3D models, sounds and music come from libraries that allow this use. The credits screen of the game names them.
+</li></ul>
+</main>
+<footer class="wrap">Generated from the project wiki. Pickology is a research game of a PhD project at Constructor University, Bremen. <a href="https://hejrani.com/datenschutz">Datenschutz (privacy)</a></footer>
+</body>
+</html>
