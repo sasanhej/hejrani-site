@@ -83,14 +83,14 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <p>A person who stops early stays in the data with the rounds they finished. If the game crashed and was started again, the two files of that person count as one visit. More rules (for example a minimum number of lines, or a very low frame rate) are to be fixed before the registration.</p>
 <h2 id="4-the-measures">4. The measures</h2>
 <table><thead><tr><th>Measure</th><th>How it is calculated</th></tr></thead><tbody>
-<tr><td><strong>Time per line</strong></td><td>Time of the round without pauses, divided by the number of lines picked. In S6 a pause of one player stays in, because the team's clock runs on</td></tr>
+<tr><td><strong>Time per line</strong></td><td>Time of the round without pauses and without time in another window, divided by the number of lines picked. In S6 both stay in, because the team's clock runs on</td></tr>
 <tr><td><strong>Mistakes</strong></td><td>Wrong picks per 100 lines. Repeated clicks on the same wrong box within 2 seconds count as one</td></tr>
-<tr><td>Caught errors (S4)</td><td>Wrong scans in rounds with the scan check. There a wrong box cannot be taken</td></tr>
+<tr><td>Caught errors (S4)</td><td>Wrong scans in rounds with the scan check, counted like wrong picks: a repeat on the same box within 2 seconds counts once. There a wrong box cannot be taken</td></tr>
 <tr><td>Detour</td><td>Walked distance divided by the shortest possible walk. Compared only within the same hall</td></tr>
 <tr><td>Questionnaire scores</td><td><a href="Questionnaires-and-scores.html">Questionnaires and scores</a></td></tr>
 <tr><td>Comfort</td><td>The rating after each round</td></tr>
 <tr><td>Playing on</td><td>Share of people who choose the extra round, and the version they choose</td></tr>
-<tr><td>Team measures (S6)</td><td>Time of the team, share of lines per player, conflicts. Distance per player is in the tables, but not yet in the analysis script</td></tr>
+<tr><td>Team measures (S6)</td><td>Time of the team, share of lines per player, conflicts, mistakes of both players together, metres walked by both together per line</td></tr>
 </tbody></table>
 <h2 id="5-what-each-study-compares">5. What each study compares</h2>
 <table><thead><tr><th>Study</th><th>Main measure</th><th>Planned comparisons</th><th>People</th></tr></thead><tbody>
@@ -98,15 +98,16 @@ footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--rule);font
 <tr><td>S2 Gamification</td><td>Enjoyment (IMI) after each round</td><td>Version C against Version B: what does the leaderboard add? Version D against B is a second question. Version A is always first, so comparisons with it are only described</td><td>36</td></tr>
 <tr><td>S5 Persistence</td><td>Change of this enjoyment score from S2 to S5</td><td>Does the difference between Versions C and B get smaller at the second visit?</td><td>The S2 people who return, about 24–30</td></tr>
 <tr><td>S3 Working conditions</td><td>To confirm: time per line or mood</td><td>Light, music, and whether the two work together (to confirm)</td><td>28–32</td></tr>
-<tr><td>S4 Errors and attention</td><td>To confirm: mistakes per 100 lines</td><td>Labels, scan check, and whether the two work together (to confirm)</td><td>28–32</td></tr>
-<tr><td>S6 Teams of 2</td><td>To confirm: time of the team</td><td>Team score and own score, each against the shared list without a score (to confirm)</td><td>12–20 pairs</td></tr>
+<tr><td>S4 Errors and attention</td><td>To confirm: mistakes per 100 lines</td><td>Labels, scan check, and whether the two work together (to confirm)</td><td>48, or 40 if S1 shows many mistakes; at least 32 (to confirm)</td></tr>
+<tr><td>S6 Teams of 2</td><td>To confirm: time of the team</td><td>Team score and own score, each against the shared list without a score; team score against own score as a second question (to confirm)</td><td>18 pairs (to confirm)</td></tr>
 </tbody></table>
 <p>Everything else (workload, usability, mood, rankings, the extra round and so on) is a secondary or exploratory result and is named so.</p>
 <p><strong>How sure can a study be?</strong> The numbers of people were checked by simulation. "Medium" means a difference of half a standard deviation of the differences (d_z = 0.5).</p>
 <table><thead><tr><th>Study</th><th>Chance to find an effect that is really there</th></tr></thead><tbody>
 <tr><td>S1, 44 people</td><td>79 % for a medium effect in each of the three comparisons; 48 people reach 80 %</td></tr>
 <tr><td>S2, 36 people</td><td>83 % for a medium effect</td></tr>
-<tr><td>S3 and S4, 32 people</td><td>92 % for a medium main effect; 24 people reach 80 %</td></tr>
+<tr><td>S3, 32 people</td><td>92 % for a medium effect of light or music; 24 people reach 80 %. Only 31 % for a medium difference in how the two work together</td></tr>
+<tr><td>S4, 48 people</td><td>Depends on how often people pick a wrong box. If look-alike labels double the mistakes: about 80 % at 2 mistakes per 100 lines, 90 % at 3. The scan check is harder to judge: at 3 mistakes per 100 lines 19 to 37 % if it saves every fourth mistake, 86 % or more if it saves every second one</td></tr>
 <tr><td>S6, 18 teams</td><td>81 %, but only for a large effect (d_z = 0.8)</td></tr>
 <tr><td>S5, 27 people</td><td>38 %, even if a medium effect from S2 has disappeared completely. So S5 gives a careful estimate, not a firm yes or no</td></tr>
 </tbody></table>
